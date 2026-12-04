@@ -1,0 +1,24 @@
+% 原 PDF 第 1 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{\textbf{2019 年电路期末}}
+\ExamParagraph{参考答案与解析}
+\ExamParagraph{随题汇编未附本卷参考答案，以下按题图求解。正弦稳态计算中，大写电压、电流表示有效值相量。三相题采用 ABC 正序，角度参考在各题中注明。}
+\ExamHeading{\textbf{一、网孔法}}
+\ExamParagraph{上部、左下、右下网孔的顺时针电流依次取 \(J _{a} , J _{b} , J _{c}\)。电流源给出 \(J _{b} =2 A\)，受控源的控制量  \(I _{2} = J _{a} - J _{c}\)。}
+\ExamParagraph{\(30( J _{a} - J _{b} )+(20-2)( J _{a} - J _{c} )=0\)}
+\ExamParagraph{\(20( J _{c} - J _{a} )+10 J _{c} -5=0\)}
+\ExamParagraph{解得 \(J _{a} =7/4 A\)、\(J _{c} =4/3 A\)。按图中向上的参考方向，\(I = J _{c} - J _{b} =-2/3 A\)，实际向下。}
+\ExamHeading{\textbf{二、节点电压法}}
+\ExamParagraph{取电压源右端为参考，左下节点电压为 \(1 V\)。设顶部与中部节点电压分别为 \(v _{t}\)、\(v _{m}\)。中间电流源与 \(R _{5}\) 串联，向上支路电流固定为 \(2 A\)。}
+\ExamParagraph{\(( v _{t} -1)/3+ v _{t} /4=2\)，\(( v _{m} -1)/3+ v _{m} /2+2=0\)。}
+\ExamParagraph{解得 \(v _{t} =4 V\)、\(v _{m} =-2 V\)，所以 \(I _{6} =(4-1)/3=1 A\)。对左下节点列 KCL，\(I _{1} +(1-4)/3+(1+2)/3=0\)，得 \(I _{1} =0 A\)。}
+\ExamHeading{\textbf{三、支路电流与电压源设定}}
+\ExamParagraph{以下中节点为参考。上中节点电压为 \(U _{S}\)，设左节点电压为 \(v _{L}\)。由图中电流源向右，}
+\ExamParagraph{\(( v _{L} - U _{S} )/30+ v _{L} /10+2=0\)，\(v _{L} = U _{S} /4-15\)}
+\ExamParagraph{\(I =( U _{S} - v _{L} )/30= U _{S} /40+0.5\)。}
+\ExamParagraph{（1）\(U _{S} =20 V\) 时，\(I =1 A\)。（2）令 \(I =0\)，得 \(U _{S} =-20 V\)。}
+\ExamHeading{\textbf{四、戴维宁等效}}
+\ExamParagraph{取 \(b\) 为参考，\(a\) 点电压为 \(v\)，左中节点电压为 \(x\)，\(i\) 为从 \(a\) 流向外部的电流。电压源上端为  \(25 V\)，右中节点方程给出 \(I _{5} =(25- v )/[5(1-0.5)]\)。}
+\ExamParagraph{\(( x - v )/5+ x /5=1+0.5 I _{5}\)，\(( v - x )/5+( v -25)/5+ i =0\)。}
+\ExamParagraph{解得 \(x =15 V\)，\(v =20-2.5 i\)。故等效为 \(U _{Th} =20 V\)（\(a\) 为正）、\(R _{Th} =2.5 \Omega\)。}
+\ExamBlock{\resizebox{\ifdim 163.703bp>\linewidth\linewidth\else 163.703bp\fi}{!}{\input{flow/block-01-01.tex}}}
+\ExamParagraph{a–b 端戴维宁等效电路}

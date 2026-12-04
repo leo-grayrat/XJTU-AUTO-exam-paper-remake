@@ -1,0 +1,21 @@
+% 原 PDF 第 4 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{2020 离散数学 · 参考答案与解析}
+\ExamHeading{\textbf{四、群上的等价关系}}
+\ExamParagraph{1、自反性：取 \(h = e \in H\)，得 \(x = x \ast e\)。}
+\ExamParagraph{对称性：若 \(x = y \ast h\)，则 \(y = x \ast h ^{-1}\)，且 \(h ^{-1} \in H\)。}
+\ExamParagraph{传递性：若 \(x = y \ast h _{1}\) 且 \(y = z \ast h _{2}\)，则 \(x = z \ast ( h _{2} \ast h _{1} )\)，且 \(h _{2} \ast h _{1} \in H\)。所以 \(R\) 为等价关系。}
+\ExamParagraph{2、\([ y ] _{R} = yH\)。查表得 \([ e ] _{R} =[ a ] _{R} =\{ e , a \}\)，\([ b ] _{R} =[ c ] _{R} =\{ b , c \}\)，故只有这两个等价类。}
+\ExamHeading{\textbf{五、模 12 环的子环}}
+\ExamParagraph{1、原条件等价于 \(2 u =0\)（在模 12 环中计算）。\([0]\in S\)。若 \(u , v \in S\)，则 \(2( u - v )=2 u -2 v =0\)，且  \(2 uv =(2 u ) v =0\)，所以沿用原运算，\(S\) 是加法交换群并对乘法封闭。结合律及分配律从原环继承，故由讲义定义 4.3、4.22 得 \(S\) 为子环。}
+\ExamParagraph{2、令 \(u =[ k ]\)，条件为 \(12 \mid  2 k\)，即 \(6 \mid k\)。因此 \(S =\{[0],[6]\}\)。}
+\ExamParagraph{3、不是。\([6]\ne [0]\)，却有 \([6]\times _{12} [6]=[36]=[0]\)。}
+\ExamHeading{\textbf{六、简单无向图}}
+\ExamParagraph{1、\textbf{不一定。}取 \(K _{9}\)，再添加一个新顶点，仅把它连到 \(K _{9}\) 的一个顶点。图有 \(C (9,2)+1=37\) 条边，新顶点度为 1，无 Hamilton 圈。}
+\ExamParagraph{2、\textbf{不一定。}取 \(K _{7}\) 和三个额外顶点，再添加一条由 \(K _{7}\) 连到某个额外顶点的边。该图有  \(C (7,2)+1=22\) 条边，且含三角形。}
+\ExamParagraph{3、\textbf{一定不是平面图。}10 顶点的简单平面图至多有 \(3\times 10-6=24\) 条边。即便原图不连通，在平面嵌入中也可加边连通各分支，从而仍服从此上界。}
+\ExamParagraph{4、\textbf{一定是欧拉图。}10 顶点的非连通图最多有 \(C (9,2)=36\) 条边。\(m =37\) 保证连通，结合全偶度可知存在欧拉圈。}
+\ExamHeading{\textbf{七、2022 年补充题}}
+\ExamParagraph{1、图 1 的外圈顶点与内圈顶点各有一个 3 度顶点，因此无欧拉圈。中圈顶部顶点是割点，删去它后三圈所在部分彼此分离，因此也没有 Hamilton 圈。}
+\ExamParagraph{2、图 2 为二分图，但非平面图。按下图标记，二分部为 \(\{ A , C , F , H \}\)、\(\{ B , D , E , G \}\)，原立方体边和两条新增边 \(EC\)、\(HB\) 均跨部。图有 8 个顶点、14 条边，超过简单二分平面图的边数上界 \(2\times 8-4=12\)。}
+\ExamBlock{\resizebox{\ifdim 99.836bp>\linewidth\linewidth\else 99.836bp\fi}{!}{\input{flow/block-04-01.tex}}}
+\ExamParagraph{图 2 顶点标记}

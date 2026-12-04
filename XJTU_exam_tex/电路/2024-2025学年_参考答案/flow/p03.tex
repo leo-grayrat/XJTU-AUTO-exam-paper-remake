@@ -1,0 +1,30 @@
+% 原 PDF 第 3 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{2024–2025 学年电路期末 · 参考答案与解析}
+\ExamHeading{\textbf{六、耦合电感电路的电源复功率}}
+\ExamParagraph{沿用标准答案的去耦等效：两段串联臂均为 \(j (6-1)= j 5 \Omega\)，公共臂的 \(j 1 \Omega\) 与原电容的 \(- j 1 \Omega\)抵消，公共支路只剩 \(10 \Omega\)。设 \(I\) 为从电压源正端流出的电流。}
+\ExamParagraph{\(Z _{in} =5+ j 5+(10\parallel j 5)=7+ j 9 \Omega\)}
+\ExamParagraph{\(I =50/(7+ j 9)=(35- j 45)/13 A\)}
+\ExamParagraph{\(S\)发\(=50\cdot I ^{*} =(1750+ j 2250)/13 VA \approx 134.62+ j 173.08 VA\)。}
+\ExamParagraph{原评分答案最后算出的 38.46 W 是 10 Ω 电阻的有功功率。本题要求电压源发出的复功率。}
+\ExamHeading{\textbf{七、非正弦源的有效值和平均功率}}
+\ExamParagraph{直流与正弦分量正交，\(U _{s} =\surd (10 ^{2} +200 ^{2} )\approx 200.25 V\)。理想变压器负载折合到一次侧为}
+\ExamParagraph{\(10 ^{2} \times 1=100 \Omega\)。直流时电容开路，所以直流分量无平均功率。}
+\ExamParagraph{\(Z (1000)=100+ j (1000\times 0.1-1/(1000\times 0.5\times 10 ^{-4} ))=100+ j 80 \Omega\)}
+\ExamParagraph{\(P\)发\(=200 ^{2} \times 100/(100 ^{2} +80 ^{2} )\approx 243.90 W\)。}
+\ExamParagraph{原评分答案的 243.64 W 来自提前舍入电流和相角。}
+\ExamHeading{\textbf{八、三角形负载和功率表}}
+\ExamParagraph{以 \(U _{A}\) 为相角零点。\(\phi = arccos (0.8)=36.87{}^\circ\)。由总有功功率求线电流有效值，再用每个三角形支路电流 \(I\)线\(/\surd 3\) 求阻抗。}
+\ExamParagraph{\(I\)线\(=10000/(\surd 3\times 380\times 0.8)=18.9918 A\)}
+\ExamParagraph{\(Z =(\surd 3\times 380/ I\)线\()\angle 36.87{}^\circ =34.656\angle 36.87{}^\circ  \Omega =27.7248+ j 20.7936 \Omega\)}
+\ExamParagraph{\(I _{A} =18.99\angle -36.87{}^\circ A\)，\(I _{B} =18.99\angle -156.87{}^\circ A\)，\(I _{C} =18.99\angle 83.13{}^\circ A\)。}
+\ExamParagraph{按功率表星号端，电压取 \(U _{BC} =380\angle -90{}^\circ V\)，电流取 \(I _{B}\)，读数为 \(Re ( U _{BC} I _{B} ^{*} )\approx 2834.94 W\)。原评分答案的线电流数值代入有误，阻抗与功率表读数随之重新计算。}
+\ExamHeading{\textbf{九、H 参数和电压转移函数}}
+\ExamParagraph{保留标准答案的端口方向。负载端电流相量 \(I _{2}\) 指向二端口，所以 \(U _{2} =-10 I _{2}\)。输入端有  \(U _{1} = U _{s} -5 I _{1}\)。}
+\ExamParagraph{\(U _{1} =40 I _{1} +0.4 U _{2}\)，\(I _{2} =10 I _{1} +0.1 U _{2}\)}
+\ExamParagraph{联立得 \(I _{1} =-0.02 U _{2}\)，\(U _{1} =-0.4 U _{2}\)。故 \(U _{s} =-0.5 U _{2}\)，\(U _{2} / U _{s} =-2\)。}
+\ExamHeading{\textbf{十、含源一端口的外特性}}
+\ExamParagraph{将三图中共同的 \(2 \Omega\)、\(10 V\) 串联支路和 \(N\) 合并为同一个含源一端口。设其戴维宁参数为 \(U _{oc}\)、\(R _{eq}\)。}
+\ExamParagraph{图\(( a )\)：\(U _{oc} +1\cdot R _{eq} =5\)}
+\ExamParagraph{图\(( b )\)：\(U _{oc} =1+1\cdot R _{eq}\)}
+\ExamParagraph{由此得 \(U _{oc} =3 V\)、\(R _{eq} =2 \Omega\)。图 (c) 节点方程为 \(1= U /1+( U -3)/2\)，所以 \(U =5/3 V\)。}
+\ExamParagraph{标准答案的最终结果正确。上面求得的是共同支路与 N 合并后的参数。}

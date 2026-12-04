@@ -1,0 +1,23 @@
+% 原 PDF 第 4 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamHeading{\textbf{六、直流稳压电源}}
+\ExamParagraph{考点：桥式整流、平均电压估算与故障判断}
+\ExamParagraph{\textbf{估算说明。}\(3 . 6\) W 来自常用带载经验式，理想且纹波趋零时另按峰值估算。}
+\ExamParagraph{\textbf{1. 输出电流。}LM7812 正常稳压时\(U _{o} = 12\) V，}
+\ExamBlock{\resizebox{\ifdim 102.483bp>\linewidth\linewidth\else 102.483bp\fi}{!}{\input{flow/block-04-01.tex}}}
+\ExamParagraph{\textbf{2. 稳压器耗散。}忽略静态电流时，通用式为}
+\ExamBlock{\resizebox{\ifdim 107.911bp>\linewidth\linewidth\else 107.911bp\fi}{!}{\input{flow/block-04-02.tex}}}
+\ExamBlock{\resizebox{\ifdim 333.425bp>\linewidth\linewidth\else 333.425bp\fi}{!}{\input{flow/block-04-03.tex}}}
+\ExamParagraph{2. 理想二极管、理想电源内阻、滤波纹波趋零的极限为：}
+\ExamBlock{\resizebox{\ifdim 203.718bp>\linewidth\linewidth\else 203.718bp\fi}{!}{\input{flow/block-04-04.tex}}}
+\ExamParagraph{实际\(P\) 还取决于二极管压降、源内阻、纹波与稳压器静态电流。题目只给“电容足够大”，不能唯一确定精确平均输入电压；\(1 . 2 U _{2}\)不是该理想极限的必然值。}
+\ExamParagraph{\textbf{3. 典型故障。}}
+\ExamParagraph{‧\(13 . 5\) V\(= 0 . 9 U _{2}\)：接近无电容滤波时全波整流的平均值，常见于\(C _{1}\)开路或滤波失效。}
+\ExamBlock{\resizebox{\ifdim 459.372bp>\linewidth\linewidth\else 459.372bp\fi}{!}{\input{flow/block-04-05.tex}}}
+\ExamParagraph{电压，\textbf{不能仅凭该读数断定故障}。}
+\ExamParagraph{‧\(6 . 8\) V\(\approx 0 . 45 U _{2}\)：接近无有效滤波的半波平均值，可能有整流支路失效且电容未有效平滑。单只桥臂二极管开路而\(C _{1}\)仍有效时，电容还会充至接近峰值，故不能只凭\(6 . 8\) V 唯一定位某只二极管。}
+\ExamParagraph{应结合电容两端的纹波波形、负载状态和逐支路检查。}
+\ExamHeading{\textbf{七、方波振荡电路}}
+\ExamParagraph{考点：迟滞阈值与不等时充放电}
+\ExamParagraph{\textbf{1. 波形。}解答忽略\(D _{1}\)、\(D _{2}\)导通压降，取\(u _{o} = \pm 8\) V，则\(u _{+} = u _{o} R _{1} /( R _{1} + R _{2} ) = \pm 4\) V。正平台时由\(D _{1}\)支路充电，\(u _{C}\)从\(- 4\) V 指数上升到\(+4\) V，随后输出跳负；负平台时由\(D _{2}\)支路放电，\(u _{C}\)从\(+4\) V 指数下降到\(- 4\) V，随后输出跳正。电容电压连续。}
+\ExamBlock{\resizebox{\ifdim 380.557bp>\linewidth\linewidth\else 380.557bp\fi}{!}{\input{flow/block-04-06.tex}}}
+\ExamParagraph{题七解图（平台时长随抽头位置变化）}

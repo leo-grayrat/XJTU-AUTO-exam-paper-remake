@@ -1,0 +1,24 @@
+% 原 PDF 第 3 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{2017 年电路期末 · 参考答案与解析}
+\ExamHeading{\textbf{七、含受控源的正弦稳态}}
+\ExamParagraph{在 \(\omega =5 rad / s\) 时，两电感均为 \(j 2 \Omega\)，电容为 \(- j 2 \Omega\)。右端并联负载为 \(2\parallel j 2=1+ j \Omega\)。受控电压源左端的节点电压为 \(U _{2} -0.5 U _{2} =0.5 U _{2}\)。}
+\ExamParagraph{\(( U _{1} -10)/( j 2)+ U _{1} /2+( U _{1} -0.5 U _{2} )/(- j 2)=0\)}
+\ExamParagraph{\(( U _{1} -0.5 U _{2} )/(- j 2)= U _{2} /(1+ j )\)。}
+\ExamParagraph{解得 \(U _{1} =-1- j 7 V\)、\(U _{2} =6+ j 2 V\)。转回时域，}
+\ExamParagraph{\(u _{1} ( t )=10 cos (5 t -98.13{}^\circ ) V\)，\(u _{2} ( t )=4\surd 5 cos (5 t +18.43{}^\circ ) V\)。}
+\ExamHeading{\textbf{八、并联负载功率因数}}
+\ExamParagraph{\(P =220\times 0.8\times (10+20)=5280 W\)，\(Q =220\times 0.6\times (20-10)=1320 var\)。}
+\ExamParagraph{（1）功率因数为 \(P /\surd ( P ^{2} + Q ^{2} )\approx 0.9701\)（滞后）。（2）初始值已满足不低于 \(0.95\)，故最小电容为 \(C =0\)。}
+\ExamHeading{\textbf{九、含受控源的电容换路}}
+\ExamParagraph{以中间 \(4 \Omega\) 电阻的下端为参考，令中间上节点电压为 \(v\)，左上节点电压为 \(v _{L}\)。由 \(i = v /4\)，受控电压源左端电位为 \(2 i = v /2\)，所以 \(u _{C} = v _{L} - v /2\)。}
+\ExamParagraph{开关闭合前稳态，\(10 A\) 全部经上方左侧与中间的两个 \(4 \Omega\) 电阻，故 \(v =40 V\)、\(v _{L} =80 V\)，得  \(u _{C} (0^{+})=60 V\)。闭合后，中间节点的 KCL 给出 \(v _{L} =3 v -10\)。}
+\ExamParagraph{\(10=( v _{L} - v )/4+0.1\cdot du _{C} / dt\)}
+\ExamParagraph{\(0.1\cdot du _{C} / dt +0.2 u _{C} =10.5\)。}
+\ExamParagraph{解得 \(u _{C} ( t )=[52.5+7.5 e ^{-2 t} ] V\)，\(t \ge 0\)。}
+\ExamHeading{\textbf{十、导纳参数与负载最大功率}}
+\ExamParagraph{（1）\(\pi\) 形跨接导纳为 \(- Y _{12} =0.25 S\)，两侧并联导纳为 \(Y _{11} + Y _{12} =0.75 S\)、\(Y _{22} + Y _{21} =0.25 S\)。对应电阻依次为 \(4 \Omega\)、\(4/3 \Omega\)、\(4 \Omega\)。}
+\ExamBlock{\resizebox{\ifdim 13.944bp>\linewidth\linewidth\else 13.944bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\ExamBlock{\resizebox{\ifdim 166.636bp>\linewidth\linewidth\else 166.636bp\fi}{!}{\input{flow/block-03-02.tex}}}
+\ExamParagraph{π 形等效电路}
+\ExamParagraph{（2）\(U _{1} =4 V\)，\(I _{2} =-1+0.5 U _{2}\)，输出开路电压为 \(2 V\)。输入源置零时，输出等效电阻为 \(2 \Omega\)。所以 \(R _{L} =2 \Omega\)，\(P _{\mathrm{max}} =2 ^{2} /(4\times 2)=0.5 W\)。}
+\ExamParagraph{（3）匹配时 \(U _{2} =1 V\)，\(I _{1} =1\times 4-0.25\times 1=3.75 A\)，电压源发出的功率为 \(4\times 3.75=15 W\)。}

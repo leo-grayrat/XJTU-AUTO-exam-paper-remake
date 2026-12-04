@@ -1,0 +1,14 @@
+% 原 PDF 第 1 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{\textbf{2009 年离散数学 B 卷}}
+\ExamParagraph{参考答案与解析}
+\ExamHeading{\textbf{一、判断题}}
+\ExamBlock{\resizebox{\ifdim 300bp>\linewidth\linewidth\else 300bp\fi}{!}{\input{flow/block-01-01.tex}}}
+\ExamParagraph{T 表示正确，F 表示错误。第 7 小题按讲义定义 3.6 判为 F。偶数集和奇数集分别与 \(\mathbb{N}\) 等势，两者的交集为空，不与 \(\mathbb{N}\) 等势，故不属于可数集。}
+\ExamHeading{\textbf{二、等价关系与半序关系}}
+\ExamParagraph{（1）自反性：\(( a , a )\in R _{1}\)，由定义得 \(( a , a )\in R _{2}\)。}
+\ExamParagraph{对称性：\(( a , b )\in R _{2}\) 意味着 \(( a , b ),( b , a )\in R _{1}\)，故 \(( b , a )\in R _{2}\)。}
+\ExamParagraph{传递性：若 \(( a , b ),( b , c )\in R _{2}\)，则由 \(R _{1}\) 中的 \(aRb , bRc\) 以及 \(cRb , bRa\)（此处 \(R = R _{1}\)）分别推出 \(( a , c ),( c , a )\in R _{1}\)，故 \(( a , c )\in R _{2}\)。}
+\ExamParagraph{（2）\textbf{不一定，是半序当且仅当 }\(R _{1}\)\textbf{ 反对称。}由定义 \(R _{2} \subseteq R _{1}\)，所以 \(R _{1} \cup R _{2} = R _{1}\)，自反性与传递性都有。若 \(R _{1}\) 是恒等关系，所得是半序；若 \(A =\{ a , b \}\) 且 \(R _{1} = A \times A\)，所得不反对称。原参考答案误把第（1）问的对称性写作反对称性，也误判了此处的传递性。}
+\ExamHeading{\textbf{三、左平移构成的群}}
+\ExamParagraph{（1）对任意 \(a , b , x \in G\)，有 \(( f _{a} \circ f _{b} )( x )= a \ast ( b \ast x )=( a \ast b )\ast x\)，即 \(f _{a} \circ f _{b} = f _{a \ast b} \in S\)。函数复合满足结合律。\(f _{e}\) 是恒等映射，为 \(S\) 的单位元；\(f _{a} \circ f _{a} -1 = f _{a} -1 \circ f _{a} = f _{e}\)，故 \(\langle S ,\circ \rangle\) 是群。}
+\ExamParagraph{（2）令 \(h ( a )= f _{a}\)。由 \(S\) 的定义，\(h\) 满射；若 \(h ( a )= h ( b )\)，取 \(x = e\) 即得 \(a = f _{a} ( e )= f _{b} ( e )= b\)，故 \(h\) 单射。由上式，\(h ( a \ast b )= h ( a )\circ h ( b )\)，因此 \(h\) 为所求同构。}

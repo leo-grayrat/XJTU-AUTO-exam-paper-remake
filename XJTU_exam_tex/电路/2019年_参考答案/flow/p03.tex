@@ -1,0 +1,19 @@
+% 原 PDF 第 3 页；复杂图、表和分式用局部可编辑坐标块保留。
+\ExamParagraph{2019 年电路期末 · 参考答案与解析}
+\ExamHeading{\textbf{八、一阶 RC 换路}}
+\ExamParagraph{开关断开已久，电容通过并联电阻放电，故 \(u _{C} (0^{+})=0\)。开关闭合后，电容所见电阻为}
+\ExamParagraph{\(20\parallel 20=10 \Omega\)，\(\tau =0.01 s\)。}
+\ExamParagraph{\(H ( j 100)=1/(2+ j 2)\)，\(U _{C , ss} =20/(2+ j 2)=5- j 5 V\)。}
+\ExamParagraph{稳态分量为 \(10 cos (100 t -45{}^\circ ) V\)。用初值求指数项，得}
+\ExamParagraph{\(u _{C} ( t )=10 cos (100 t -45{}^\circ )-5\surd 2 e ^{-100 t} V\)，\(t \ge 0\)。}
+\ExamHeading{\textbf{九、耦合线圈串联的换路电流}}
+\ExamParagraph{按重绘图，\(i\) 为右侧耦合电感和 \(4 \Omega\) 串联支路向下的电流。线圈串联反接，\(L _{eq} =3+2-2\times 1=3 H\)。换路前稳态 \(i (0^{+})=6/(8+4)=0.5 A\)。}
+\ExamParagraph{闭合后，支路左侧戴维宁电压为 \(3 V\)，内阻为 \(8\parallel 8=4 \Omega\)。因此 \(i (\infty )=3/(4+4)=3/8 A\)，\(\tau =3/8 s\)。\(i ( t )=[3/8+(1/8) e ^{-8 t /3} ] A\)，\(t \ge 0\)。}
+\ExamHeading{\textbf{十、二端口 Z 参数}}
+\ExamParagraph{取 \(I _{1} , I _{2}\) 均指向二端口，电压以上端为正。右侧受控源向下，故右线圈流入同名端的电流为  \(I _{2} -\alpha I _{1}\)。两线圈同名端在上。}
+\ExamParagraph{\(U _{1} =(1/( j \omega C )+ j \omega L _{1} ) I _{1} + j \omega M ( I _{2} -\alpha I _{1} )\)}
+\ExamBlock{\resizebox{\ifdim 303.117bp>\linewidth\linewidth\else 303.117bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\ExamHeading{\textbf{十一、非正弦激励下的电阻电压}}
+\ExamParagraph{直流时电感短路，电阻承担全部直流电压 \(100 V\)。\(\omega _{0} =1000 rad / s\) 时并联 \(LC\) 谐振，电流为零。由 \(\omega _{0} ^{2} LC =1\)，若 \(L =0.01 H\)，则 \(C =100 \mu F\)。}
+\ExamParagraph{\(\omega =2000 rad / s\) 时，\(Z _{LC} = j \omega L /(1-\omega ^{2} LC )=- j 20/3 \Omega\)。因 \(| U _{R} |=| U _{L} |\)，所以 \(R =| Z _{LC} |=20/3 \Omega\)，此频率下电阻电压的分压比为 \((1+ j )/2\)。}
+\ExamParagraph{\(u _{R} ( t )=[100+50 cos (2000 t +45{}^\circ )] V\)。}
