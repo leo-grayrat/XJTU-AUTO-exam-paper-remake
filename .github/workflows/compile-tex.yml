@@ -1,0 +1,70 @@
+name: Compile exam LaTeX
+
+on:
+  push:
+    paths:
+      - 'XJTU_exam_tex/**'
+  pull_request:
+    paths:
+      - 'XJTU_exam_tex/**'
+      - '.github/workflows/compile-tex.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [flow, layout]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source manifest
+        run: test -f XJTU_exam_tex/manifest.json
+      - name: Install XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures fonts-stix fonts-noto-cjk fonts-dejavu-core fonts-lmodern
+          fc-cache -f
+          fc-match STIXGeneral
+          fc-match STIXSizeOneSym
+          fc-match 'Noto Serif CJK SC'
+      - name: Compile all papers and answers
+        working-directory: XJTU_exam_tex
+        run: python3 build.py ${{ matrix.mode }}
+      - name: Collect PDFs
+        if: success()
+        run: |
+          python3 - <<'PY'
+          import json, shutil, os
+          from pathlib import Path
+          root = Path("XJTU_exam_tex")
+          mode = os.environ["MODE"]
+          docs = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          assert len(docs) == 20, f"Expected 20 documents, got {len(docs)}"
+          for item in docs:
+              src = root / item["source_directory"] / f"{mode}.pdf"
+              dest = Path("compiled") / item["file"]
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src, dest)
+          PY
+        env:
+          MODE: ${{ matrix.mode }}
+      - name: Upload PDFs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exam-pdfs-${{ matrix.mode }}
+          path: compiled/
+          if-no-files-found: error
+      - name: Upload compilation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tex-logs-${{ matrix.mode }}
+          path: XJTU_exam_tex/**/${{ matrix.mode }}.log
+          if-no-files-found: ignore

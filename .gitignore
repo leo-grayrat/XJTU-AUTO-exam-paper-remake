@@ -1,0 +1,6 @@
+/XJTU_exam_tex/**/*.aux
+/XJTU_exam_tex/**/*.log
+/XJTU_exam_tex/**/*.pdf
+/XJTU_exam_tex/**/*.out
+/XJTU_exam_tex/**/*.xdv
+/compiled/
