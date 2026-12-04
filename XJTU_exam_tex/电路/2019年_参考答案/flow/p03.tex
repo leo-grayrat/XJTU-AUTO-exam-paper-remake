@@ -10,8 +10,16 @@
 \ExamParagraph{闭合后，支路左侧戴维宁电压为 \(3\,\mathrm{V}\)，内阻为 \(8\parallel 8=4 \Omega\)。因此 \(i (\infty )=3/(4+4)=3/8\,\mathrm{A}\)，\(\tau =3/8 s\)。\(i ( t )=[3/8+(1/8) e ^{-8 t /3} ] A\)，\(t \ge 0\)。}
 \ExamHeading{\textbf{十、二端口 Z 参数}}
 \ExamParagraph{取 \(I _{1} , I _{2}\) 均指向二端口，电压以上端为正。右侧受控源向下，故右线圈流入同名端的电流为  \(I _{2} -\alpha I _{1}\)。两线圈同名端在上。}
-\ExamParagraph{\(U _{1} =(1/( j \omega C )+ j \omega L _{1} ) I _{1} + j \omega M ( I _{2} -\alpha I _{1} )\)}
-\ExamBlock{\resizebox{\ifdim 303.117bp>\linewidth\linewidth\else 303.117bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\begin{align*}
+U_1&=\left(\frac{1}{j\omega C}+j\omega L_1\right)I_1+j\omega M(I_2-\alpha I_1),\\
+U_2&=j\omega M I_1+j\omega L_2(I_2-\alpha I_1).
+\end{align*}
+\[
+Z=\begin{bmatrix}
+\frac{1}{j\omega C}+j\omega L_1-\alpha j\omega M & j\omega M\\
+j\omega M-\alpha j\omega L_2 & j\omega L_2
+\end{bmatrix}
+\]
 \ExamHeading{\textbf{十一、非正弦激励下的电阻电压}}
 \ExamParagraph{直流时电感短路，电阻承担全部直流电压 \(100\,\mathrm{V}\)。\(\omega _{0} =1000 rad / s\) 时并联 \(LC\) 谐振，电流为零。由 \(\omega _{0} ^{2} LC =1\)，若 \(L =0.01\,\mathrm{H}\)，则 \(C =100 \mu F\)。}
 \ExamParagraph{\(\omega =2000 rad / s\) 时，\(Z _{LC} = j \omega L /(1-\omega ^{2} LC )=- j 20/3 \Omega\)。因 \(| U _{R} |=| U _{L} |\)，所以 \(R =| Z _{LC} |=20/3 \Omega\)，此频率下电阻电压的分压比为 \((1+ j )/2\)。}
