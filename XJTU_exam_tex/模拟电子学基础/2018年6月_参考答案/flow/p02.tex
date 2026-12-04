@@ -2,17 +2,44 @@
 \ExamHeading{\textbf{二、晶体管放大电路}}
 \ExamParagraph{考点：直流等效、小信号模型与频率响应}
 \ExamParagraph{\textbf{1. 静态工作点。}基极分压网络的戴维南等效为}
-\ExamBlock{\resizebox{\ifdim 288.391bp>\linewidth\linewidth\else 288.391bp\fi}{!}{\input{flow/block-02-01.tex}}}
-\ExamBlock{\resizebox{\ifdim 374.583bp>\linewidth\linewidth\else 374.583bp\fi}{!}{\input{flow/block-02-02.tex}}}
-\ExamBlock{\resizebox{\ifdim 208.432bp>\linewidth\linewidth\else 208.432bp\fi}{!}{\input{flow/block-02-03.tex}}}
+\[
+V_B^*=15\frac{91}{510+91}=2.2712\,\mathrm{V},
+\qquad R_B^*=510\parallel91=77.221\,\mathrm{k}\Omega.
+\]
+\begin{align*}
+I_{BQ}&=\frac{V_B^*-0.7}{R_B^*+(\beta+1)R_E}=8.816\,\mu\mathrm{A},\\
+I_{CQ}&=0.8816\,\mathrm{mA},\qquad I_{EQ}=0.8904\,\mathrm{mA}.
+\end{align*}
+\[
+\boxed{U_{CEQ}=15-I_{CQ}R_C-I_{EQ}R_E=11.465\,\mathrm{V}.}
+\]
 \ExamParagraph{\textbf{2. 中频增益。}中频时\(C _{E}\)旁路发射极，\(C _{L}\)近似开路。}
-\ExamBlock{\resizebox{\ifdim 337.681bp>\linewidth\linewidth\else 337.681bp\fi}{!}{\input{flow/block-02-04.tex}}}
+\[
+r_{be}=r_{bb'}+(\beta+1)\frac{U_T}{I_{EQ}}=2.989\,\mathrm{k}\Omega,\qquad
+\boxed{A_{um}=-\frac{\beta(R_C\parallel R_L)}{r_{be}}\approx-61.3.}
+\]
 \ExamParagraph{\textbf{3. 输入、输出电阻。}}
-\ExamBlock{\resizebox{\ifdim 233.777bp>\linewidth\linewidth\else 233.777bp\fi}{!}{\input{flow/block-02-05.tex}}}
+\[
+\boxed{R_i=R_B^*\parallel r_{be}=2.878\,\mathrm{k}\Omega,\qquad R_o=R_C=3\,\mathrm{k}\Omega.}
+\]
 \ExamParagraph{\textbf{4. 下限频率。}以图中理想电压输入\(u _{i}\)为基准，分别估计时其余大电容短路：}
-\ExamBlock{\resizebox{\ifdim 203.867bp>\linewidth\linewidth\else 203.867bp\fi}{!}{\input{flow/block-02-06.tex}}}
-\ExamBlock{\resizebox{\ifdim 322.54bp>\linewidth\linewidth\else 322.54bp\fi}{!}{\input{flow/block-02-07.tex}}}
-\ExamBlock{\resizebox{\ifdim 165.343bp>\linewidth\linewidth\else 165.343bp\fi}{!}{\input{flow/block-02-08.tex}}}
-\ExamBlock{\resizebox{\ifdim 390.442bp>\linewidth\linewidth\else 390.442bp\fi}{!}{\input{flow/block-02-09.tex}}}
-\ExamBlock{\resizebox{\ifdim 314.447bp>\linewidth\linewidth\else 314.447bp\fi}{!}{\input{flow/block-02-10.tex}}}
+\begin{align*}
+f_1&=\frac{1}{2\pi C_1R_i}=5.53\,\mathrm{Hz},\\
+f_2&=\frac{1}{2\pi C_2(R_C+R_L)}=0.207\,\mathrm{Hz},\\
+f_E&=\frac{1}{2\pi C_E[R_E\parallel(r_{be}/(\beta+1))]}\approx252\,\mathrm{Hz}.
+\end{align*}
+\ExamParagraph{故主导极点估算 \(\boxed{f_L\approx252\,\mathrm{Hz}}\)。若保留三只大电容的相互作用，令}
+\[
+Z_b=r_{be}+(\beta+1)(R_E^{-1}+sC_E)^{-1},
+\]
+\[
+\frac{A_u(s)}{A_{um}}\simeq
+\frac{r_{be}}{Z_b+(1+Z_b/R_B^*)/(sC_1)}
+\frac{s}{s+2\pi f_2}.
+\]
+\ExamParagraph{由模降至 \(1/\sqrt{2}\) 得 \(f_L\approx257\,\mathrm{Hz}\)。两者分别是主导极点估算与模型内的合成结果。}
+\ExamParagraph{\textbf{5. 上限频率。}}
+\[
+\boxed{f_H=\frac{1}{2\pi(R_C\parallel R_L)C_L}\approx39.5\,\mathrm{kHz}.}
+\]
 \ExamParagraph{\textbf{6.}\(\beta = 600\)\textbf{。}重算得\(I _{CQ} \approx 1 . 39\) mA、\(U _{CEQ} \approx 9 . 44\) V、\(r _{be} \approx 11 . 26\) k\(\Omega\)，\(| A _{um} | \approx 97 . 5\)，约增至原来的1.59 倍。\textbf{选d、g。}}
