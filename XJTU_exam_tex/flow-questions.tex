@@ -1,0 +1,41 @@
+% 维护版：题号、填空与选项共用的流式排版规则。
+\usepackage{tabularx,array}
+\newlength{\ExamQuestionIndent}
+\setlength{\ExamQuestionIndent}{2.4em}
+\newcommand{\ExamQuestion}[2]{%
+  \par\smallskip\noindent
+  \hangindent=\ExamQuestionIndent\hangafter=1
+  \makebox[\ExamQuestionIndent][l]{#1、}#2\par
+}
+\newcommand{\ExamBlank}[1][3em]{\leavevmode\mbox{\rule[-0.4ex]{#1}{0.4pt}}}
+\newcolumntype{Q}{>{\raggedright\arraybackslash}X}
+\newcommand{\ExamChoiceCell}[2]{\textnormal{#1.}\enspace#2}
+\newcommand{\ExamChoiceTableFour}[4]{%
+  \noindent\hspace*{\ExamQuestionIndent}%
+  \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQQQ@{}}%
+    \ExamChoiceCell{A}{#1}&\ExamChoiceCell{B}{#2}&\ExamChoiceCell{C}{#3}&\ExamChoiceCell{D}{#4}
+  \end{tabularx}\par
+}
+\newcommand{\ExamChoiceTableTwo}[4]{%
+  \noindent\hspace*{\ExamQuestionIndent}%
+  \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQ@{}}%
+    \ExamChoiceCell{A}{#1}&\ExamChoiceCell{B}{#2}\\
+    \ExamChoiceCell{C}{#3}&\ExamChoiceCell{D}{#4}
+  \end{tabularx}\par
+}
+\newcommand{\ExamChoiceTableOne}[4]{%
+  \noindent\hspace*{\ExamQuestionIndent}%
+  \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}Q@{}}%
+    \ExamChoiceCell{A}{#1}\\\ExamChoiceCell{B}{#2}\\
+    \ExamChoiceCell{C}{#3}\\\ExamChoiceCell{D}{#4}
+  \end{tabularx}\par
+}
+% 单道短选择题的题干和选项作为整体分页，题间仍允许分页。
+\newcommand{\ExamMC}[7]{%
+  \par\smallskip\noindent
+  \begin{minipage}[t]{\linewidth}%
+    \ExamQuestion{#2}{#3\enspace\mbox{（\hspace{1em}）}}%
+    \smallskip
+    \csname ExamChoiceTable#1\endcsname{#4}{#5}{#6}{#7}%
+  \end{minipage}\par
+}
