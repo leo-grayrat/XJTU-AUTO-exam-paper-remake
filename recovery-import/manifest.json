@@ -1,0 +1,403 @@
+[
+  {
+    "id": "01",
+    "file": "模拟电子学基础/2018年6月_参考答案.pdf",
+    "pages": 5,
+    "text_spans": 1355,
+    "paths": 150,
+    "layout_pages": 5,
+    "flow_pages": 4,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0021,
+      0.0041,
+      0.006,
+      0.0063,
+      0.0054
+    ],
+    "source_directory": "模拟电子学基础/2018年6月_参考答案",
+    "build_command": "cd \"模拟电子学基础/2018年6月_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "02",
+    "file": "模拟电子学基础/2018年6月_试题_个人重排版.pdf",
+    "pages": 7,
+    "text_spans": 589,
+    "paths": 505,
+    "layout_pages": 7,
+    "flow_pages": 5,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0029,
+      0.0054,
+      0.0041,
+      0.0019,
+      0.004,
+      0.0039,
+      0.0053
+    ],
+    "source_directory": "模拟电子学基础/2018年6月_试题_个人重排版",
+    "build_command": "cd \"模拟电子学基础/2018年6月_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "03",
+    "file": "模拟电子学基础/2019年1月_参考答案.pdf",
+    "pages": 6,
+    "text_spans": 1428,
+    "paths": 227,
+    "layout_pages": 6,
+    "flow_pages": 5,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0018,
+      0.0046,
+      0.0051,
+      0.0061,
+      0.0045,
+      0.0013
+    ],
+    "source_directory": "模拟电子学基础/2019年1月_参考答案",
+    "build_command": "cd \"模拟电子学基础/2019年1月_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "04",
+    "file": "模拟电子学基础/2019年1月_试题_个人重排版.pdf",
+    "pages": 7,
+    "text_spans": 671,
+    "paths": 555,
+    "layout_pages": 7,
+    "flow_pages": 5,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0017,
+      0.0043,
+      0.0008,
+      0.0025,
+      0.0016,
+      0.0014,
+      0.0038
+    ],
+    "source_directory": "模拟电子学基础/2019年1月_试题_个人重排版",
+    "build_command": "cd \"模拟电子学基础/2019年1月_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "05",
+    "file": "模拟电子学基础/2025年12月28日_参考答案.pdf",
+    "pages": 4,
+    "text_spans": 1269,
+    "paths": 135,
+    "layout_pages": 4,
+    "flow_pages": 4,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0072,
+      0.006,
+      0.0058,
+      0.0025
+    ],
+    "source_directory": "模拟电子学基础/2025年12月28日_参考答案",
+    "build_command": "cd \"模拟电子学基础/2025年12月28日_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "06",
+    "file": "模拟电子学基础/2025年12月28日_试题_个人重排版.pdf",
+    "pages": 4,
+    "text_spans": 624,
+    "paths": 486,
+    "layout_pages": 4,
+    "flow_pages": 4,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0067,
+      0.0033,
+      0.0031,
+      0.0052
+    ],
+    "source_directory": "模拟电子学基础/2025年12月28日_试题_个人重排版",
+    "build_command": "cd \"模拟电子学基础/2025年12月28日_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "07",
+    "file": "电路/2017年_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 721,
+    "paths": 35,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0064,
+      0.0066,
+      0.0071
+    ],
+    "source_directory": "电路/2017年_参考答案",
+    "build_command": "cd \"电路/2017年_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "08",
+    "file": "电路/2017年_试题_个人重排版.pdf",
+    "pages": 4,
+    "text_spans": 384,
+    "paths": 385,
+    "layout_pages": 4,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0029,
+      0.0037,
+      0.0047,
+      0.0032
+    ],
+    "source_directory": "电路/2017年_试题_个人重排版",
+    "build_command": "cd \"电路/2017年_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "09",
+    "file": "电路/2019年_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 741,
+    "paths": 24,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0065,
+      0.0039,
+      0.006
+    ],
+    "source_directory": "电路/2019年_参考答案",
+    "build_command": "cd \"电路/2019年_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "10",
+    "file": "电路/2019年_试题_个人重排版.pdf",
+    "pages": 4,
+    "text_spans": 559,
+    "paths": 448,
+    "layout_pages": 4,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0023,
+      0.0033,
+      0.0042,
+      0.0051
+    ],
+    "source_directory": "电路/2019年_试题_个人重排版",
+    "build_command": "cd \"电路/2019年_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "11",
+    "file": "电路/2024-2025学年_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 659,
+    "paths": 186,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.007,
+      0.003,
+      0.0069
+    ],
+    "source_directory": "电路/2024-2025学年_参考答案",
+    "build_command": "cd \"电路/2024-2025学年_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "12",
+    "file": "电路/2024-2025学年_试题_个人重排版.pdf",
+    "pages": 4,
+    "text_spans": 344,
+    "paths": 419,
+    "layout_pages": 4,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0032,
+      0.0048,
+      0.005,
+      0.0024
+    ],
+    "source_directory": "电路/2024-2025学年_试题_个人重排版",
+    "build_command": "cd \"电路/2024-2025学年_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "13",
+    "file": "离散数学/2009年_A卷_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 737,
+    "paths": 156,
+    "layout_pages": 3,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0077,
+      0.01,
+      0.0098
+    ],
+    "source_directory": "离散数学/2009年_A卷_参考答案",
+    "build_command": "cd \"离散数学/2009年_A卷_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "14",
+    "file": "离散数学/2009年_A卷_试题_个人重排版.pdf",
+    "pages": 3,
+    "text_spans": 490,
+    "paths": 134,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.008,
+      0.01,
+      0.0083
+    ],
+    "source_directory": "离散数学/2009年_A卷_试题_个人重排版",
+    "build_command": "cd \"离散数学/2009年_A卷_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "15",
+    "file": "离散数学/2009年_B卷_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 703,
+    "paths": 135,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.007,
+      0.0052,
+      0.0045
+    ],
+    "source_directory": "离散数学/2009年_B卷_参考答案",
+    "build_command": "cd \"离散数学/2009年_B卷_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "16",
+    "file": "离散数学/2009年_B卷_试题_个人重排版.pdf",
+    "pages": 3,
+    "text_spans": 420,
+    "paths": 122,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0086,
+      0.0074,
+      0.0055
+    ],
+    "source_directory": "离散数学/2009年_B卷_试题_个人重排版",
+    "build_command": "cd \"离散数学/2009年_B卷_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "17",
+    "file": "离散数学/2020年_参考答案.pdf",
+    "pages": 4,
+    "text_spans": 981,
+    "paths": 67,
+    "layout_pages": 4,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0091,
+      0.0101,
+      0.0072,
+      0.0103
+    ],
+    "source_directory": "离散数学/2020年_参考答案",
+    "build_command": "cd \"离散数学/2020年_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "18",
+    "file": "离散数学/2020年_试题_个人重排版.pdf",
+    "pages": 5,
+    "text_spans": 865,
+    "paths": 279,
+    "layout_pages": 5,
+    "flow_pages": 4,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0094,
+      0.0078,
+      0.0095,
+      0.0067,
+      0.0082
+    ],
+    "source_directory": "离散数学/2020年_试题_个人重排版",
+    "build_command": "cd \"离散数学/2020年_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "19",
+    "file": "离散数学/2023-2024学年_参考答案.pdf",
+    "pages": 3,
+    "text_spans": 785,
+    "paths": 126,
+    "layout_pages": 3,
+    "flow_pages": 3,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0066,
+      0.0086,
+      0.0095
+    ],
+    "source_directory": "离散数学/2023-2024学年_参考答案",
+    "build_command": "cd \"离散数学/2023-2024学年_参考答案\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  },
+  {
+    "id": "20",
+    "file": "离散数学/2023-2024学年_试题_个人重排版.pdf",
+    "pages": 3,
+    "text_spans": 458,
+    "paths": 88,
+    "layout_pages": 3,
+    "flow_pages": 2,
+    "layout_compile": "pass",
+    "flow_compile": "pass",
+    "missing_character_warnings": false,
+    "layout_page_gray_mean_abs_difference": [
+      0.0141,
+      0.0094,
+      0.0164
+    ],
+    "source_directory": "离散数学/2023-2024学年_试题_个人重排版",
+    "build_command": "cd \"离散数学/2023-2024学年_试题_个人重排版\" && xelatex -interaction=nonstopmode -halt-on-error flow.tex"
+  }
+]

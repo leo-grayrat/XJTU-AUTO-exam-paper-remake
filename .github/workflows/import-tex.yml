@@ -1,0 +1,43 @@
+name: Import verified TeX sources (one time)
+on:
+  push:
+    branches: [tex-recovery-import]
+    paths:
+      - '.github/workflows/import-tex.yml'
+      - 'recovery-import/**'
+permissions:
+  contents: write
+concurrency: tex-recovery-import
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: importer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: tex-recovery
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact PDF parser
+        run: python -m pip install pymupdf==1.26.7
+      - name: Reproduce previously validated sources
+        run: |
+          test "$(git -C target rev-parse HEAD)" = 2e0d8e9e19dba71d37bd1a27bb04d9000ff1fc09
+          python importer/recovery-import/import_tex.py target importer/recovery-import/manifest.json
+      - name: Verify exact source tree and push
+        working-directory: target
+        run: |
+          git add XJTU_exam_tex/
+          tree=$(git write-tree)
+          actual=$(git rev-parse "$tree:XJTU_exam_tex")
+          echo "Source tree: $actual"
+          test "$actual" = 4c67f0bd6ea29ec5a6076cbc108a4c5d03d53b3b
+          test "$(git ls-files XJTU_exam_tex | wc -l)" -eq 496
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Import all 20 verified recovered TeX documents"
+          git push origin HEAD:refs/heads/tex-recovery
