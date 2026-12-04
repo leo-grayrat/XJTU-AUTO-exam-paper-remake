@@ -1,0 +1,8 @@
+% 单幅图及其图题作为同一排版单元。复杂的并排图仍保留原矢量块。
+\newcommand{\ExamFigure}[2]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering #1\par\smallskip
+    {\small #2\par}
+  \end{minipage}\par\smallskip
+}
