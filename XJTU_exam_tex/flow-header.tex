@@ -1,0 +1,12 @@
+% 维护版的续页页眉，首页保留原标题。
+\usepackage{fancyhdr}
+\newcommand{\ExamRunningHeader}[1]{%
+  \setlength{\headheight}{16pt}%
+  \fancypagestyle{examanswer}{%
+    \fancyhf{}%
+    \fancyhead[C]{\small #1}%
+    \fancyfoot[C]{\thepage}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+  }%
+  \pagestyle{examanswer}%
+}
