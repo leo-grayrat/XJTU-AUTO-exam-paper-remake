@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'XJTU_exam_tex/**'
+      - '.github/workflows/compile-tex.yml'
   pull_request:
     paths:
       - 'XJTU_exam_tex/**'
@@ -28,7 +29,7 @@ jobs:
       - name: Install XeLaTeX and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures fonts-stix fonts-noto-cjk fonts-dejavu-core fonts-lmodern
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures fonts-stix fonts-noto-cjk fonts-dejavu-core fonts-lmodern poppler-utils
           fc-cache -f
           fc-match STIXGeneral
           fc-match STIXSizeOneSym
@@ -40,7 +41,7 @@ jobs:
         if: success()
         run: |
           python3 - <<'PY'
-          import json, shutil, os
+          import json, shutil, os, subprocess, re
           from pathlib import Path
           root = Path("XJTU_exam_tex")
           mode = os.environ["MODE"]
@@ -48,6 +49,13 @@ jobs:
           assert len(docs) == 20, f"Expected 20 documents, got {len(docs)}"
           for item in docs:
               src = root / item["source_directory"] / f"{mode}.pdf"
+              log = src.with_suffix(".log")
+              if "Missing character:" in log.read_text(encoding="utf-8", errors="replace"):
+                  raise SystemExit(f"Missing glyphs: {log}")
+              if mode == "layout":
+                  info = subprocess.check_output(["pdfinfo", str(src)], text=True)
+                  pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+                  assert pages == item["pages"], f"{src}: expected {item['pages']} pages, got {pages}"
               dest = Path("compiled") / item["file"]
               dest.parent.mkdir(parents=True, exist_ok=True)
               shutil.copyfile(src, dest)
