@@ -1,12 +1,30 @@
-% 维护版的续页页眉，首页保留原标题。
-\usepackage{fancyhdr}
-\newcommand{\ExamRunningHeader}[1]{%
-  \setlength{\headheight}{16pt}%
-  \fancypagestyle{examanswer}{%
+% 维护版公共页式。封面保留原内容，不重复印页眉。
+\usepackage{fancyhdr,lastpage}
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{8pt}
+\setlength{\footskip}{24pt}
+\newcommand{\ExamPageNumber}{第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
+\newcommand{\ExamSetPageStyle}[2]{%
+  \fancypagestyle{examflow}{%
     \fancyhf{}%
-    \fancyhead[C]{\small #1}%
-    \fancyfoot[C]{\thepage}%
+    \fancyhead[L]{\small #1}%
+    \fancyhead[R]{\small #2}%
+    \fancyfoot[C]{\small\ExamPageNumber}%
     \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0pt}%
   }%
-  \pagestyle{examanswer}%
+  \fancypagestyle{examfirst}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\small\ExamPageNumber}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+  }%
+  \pagestyle{examflow}%
+  \AtBeginDocument{\thispagestyle{examfirst}}%
+  % 不让独立标题落在页底；题干与图的具体分页仍由题组控制。
+  \renewcommand{\ExamHeading}[1]{%
+    \par\medskip\noindent\textbf{##1}\par\nobreak\smallskip\nobreak
+  }%
 }
+\newcommand{\ExamPaperStyle}[1]{\ExamSetPageStyle{#1}{试题}}
+\newcommand{\ExamAnswerStyle}[1]{\ExamSetPageStyle{#1}{参考答案与解析}}
