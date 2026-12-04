@@ -1,0 +1,32 @@
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\setmainfont{STIXGeneral}
+\setCJKmainfont{Noto Serif CJK SC}
+\newfontfamily\ExamSTIX{STIXGeneral}
+\newfontfamily\ExamLatin{lmroman10-regular.otf}
+\newfontfamily\ExamSans{DejaVu Sans}
+\newfontfamily\ExamBracket{STIXSizeOneSym}
+\newfontfamily\ExamSerif{DejaVu Serif}
+\newfontfamily\ExamSC{Noto Serif CJK SC}
+\newCJKfontfamily\ExamCJKSC{Noto Serif CJK SC}
+\newfontfamily\ExamJP{Noto Serif CJK JP}
+\newCJKfontfamily\ExamCJKJP{Noto Serif CJK JP}
+\newfontfamily\ExamSong{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\newCJKfontfamily\ExamCJKSong{FandolSong-Regular.otf}
+\newfontfamily\ExamFang{FandolFang-Regular.otf}
+\newCJKfontfamily\ExamCJKFang{FandolFang-Regular.otf}
+\newcommand{\FontSC}{\ExamSC\ExamCJKSC}
+\newcommand{\FontJP}{\ExamJP\ExamCJKJP}
+\newcommand{\FontSong}{\ExamSong\ExamCJKSong}
+\newcommand{\FontFang}{\ExamFang\ExamCJKFang}
+\newcommand{\FontSTIX}{\ExamSTIX}
+\newcommand{\FontLatin}{\ExamLatin}
+\newcommand{\FontSans}{\ExamSans}
+\newcommand{\FontSerif}{\ExamSerif}
+\newcommand{\Span}[8]{\put(#1,#2){\makebox(0,0)[lb]{\raisebox{0pt}[0pt][0pt]{\rotatebox{#3}{\resizebox{#4bp}{\height}{\mbox{\csname Font#5\endcsname\fontsize{#6bp}{#6bp}\selectfont#7#8}}}}}}}
+\newcommand{\Canvas}[3]{\begingroup\setlength{\unitlength}{1bp}\begin{picture}(#1,#2)(0,0)#3\end{picture}\endgroup}
+\newcommand{\VectorLayer}[3]{\put(0,0){\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south)]\path[use as bounding box](0,0) rectangle (#1,#2);#3\end{tikzpicture}}}
+\newcommand{\ExamParagraph}[1]{\par\noindent #1\par\smallskip}
+\newcommand{\ExamHeading}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\ExamBlock}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par\smallskip}
+\newcommand{\SourcePage}[1]{\par\smallskip}
