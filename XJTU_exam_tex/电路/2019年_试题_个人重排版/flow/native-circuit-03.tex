@@ -1,8 +1,8 @@
 % 按原图核对元件、方向及连接。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,1.5) node[circ]{} to[R,l=$R_1$] (2.6,2.8) node[circ]{} to[R,l=$R_2$] (5.2,1.5) node[circ]{};
-\draw (0,1.5) to[R,l_=$R_3$] (2.6,.2) node[circ]{} to[R,l_=$R_4$] (5.2,1.5);
-\draw (2.6,.2) to[V,invert,l=$U_s$] (2.6,2.8);
-\draw (0,1.5) -- (0,-.9) to[I,l=$I_s$] (5.2,-.9) -- (5.2,1.5);
+\draw (0,1.5) node[circ]{} to[R,l={$R_1$}] (2.6,2.8) node[circ]{} to[R,l={$R_2$}] (5.2,1.5) node[circ]{};
+\draw (0,1.5) to[R,l_={$R_3$}] (2.6,.2) node[circ]{} to[R,l_={$R_4$}] (5.2,1.5);
+\draw (2.6,.2) to[V,invert,l={$U_s$}] (2.6,2.8);
+\draw (0,1.5) -- (0,-.9) to[I,l={$I_s$}] (5.2,-.9) -- (5.2,1.5);
 \draw[->] (2.1,2.55) -- (1.6,2.3) node[midway,above] {$I$};
 \end{circuitikz}

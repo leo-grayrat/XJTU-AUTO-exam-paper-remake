@@ -1,7 +1,7 @@
 % 按原图核对元件、方向及连接。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,1.8) node[ocirc]{} -- (1,1.8) node[circ]{} to[R,l=$4\,\Omega$] (4,1.8) node[circ]{} -- (5,1.8) node[ocirc]{};
-\draw (1,1.8) to[R,l_=$4/3\,\Omega$] (1,0) node[circ]{};
-\draw (4,1.8) to[R,l=$4\,\Omega$] (4,0) node[circ]{};
+\draw (0,1.8) node[ocirc]{} -- (1,1.8) node[circ]{} to[R,l={$4\,\Omega$}] (4,1.8) node[circ]{} -- (5,1.8) node[ocirc]{};
+\draw (1,1.8) to[R,l_={$4/3\,\Omega$}] (1,0) node[circ]{};
+\draw (4,1.8) to[R,l={$4\,\Omega$}] (4,0) node[circ]{};
 \draw (0,0) node[ocirc]{} -- (5,0) node[ocirc]{};
 \end{circuitikz}

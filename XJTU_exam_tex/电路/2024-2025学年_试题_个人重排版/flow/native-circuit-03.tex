@@ -2,10 +2,10 @@
 \begin{circuitikz}[scale=0.85,transform shape]
 \node[op amp] (A) at (3.8,1.3) {};
 \node at (3.8,1.3) {$\infty$};
-\draw (0,0) to[V,invert,l_=$u_i(t)$] (0,2) to[R,l=$10\,\mathrm{k}\Omega$] (2.1,2) -- (2.1,0 |- A.-) node[circ]{} -- (A.-);
+\draw (0,0) to[V,invert,l_={$u_i(t)$}] (0,2) to[R,l={$10\,\mathrm{k}\Omega$}] (2.1,2) -- (2.1,0 |- A.-) node[circ]{} -- (A.-);
 \draw (A.+) -- ++(-.5,0) |- (0,0) -- (6,0) node[ocirc]{};
 \draw (A.out) -- (5.3,1.3) node[circ]{} -- (6,1.3) node[ocirc]{};
-\draw (2.1,0 |- A.-) -- (2.1,2.8) to[R,l=$120\,\mathrm{k}\Omega$] (5.3,2.8) -- (5.3,1.3);
-\draw (2.1,2.8) node[circ]{} -- (2.1,3.8) to[C,l=$25\,\mathrm{mF}$] (5.3,3.8) -- (5.3,2.8) node[circ]{};
+\draw (2.1,0 |- A.-) -- (2.1,2.8) to[R,l={$120\,\mathrm{k}\Omega$}] (5.3,2.8) -- (5.3,1.3);
+\draw (2.1,2.8) node[circ]{} -- (2.1,3.8) to[C,l={$25\,\mathrm{mF}$}] (5.3,3.8) -- (5.3,2.8) node[circ]{};
 \node[right] at (6,1.3) {$+$}; \node[right] at (6,.65) {$u_o(t)$}; \node[right] at (6,0) {$-$};
 \end{circuitikz}
