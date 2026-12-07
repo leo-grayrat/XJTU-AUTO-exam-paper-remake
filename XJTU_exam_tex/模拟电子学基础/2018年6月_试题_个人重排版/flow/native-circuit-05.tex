@@ -1,0 +1,24 @@
+% 使用内置电气元件恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\begin{scope}
+\node[op amp] (A) at (4.8,2) {};
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_1$}] (2.5,0 |- A.-) node[circ]{} -- (A.-);
+\draw (2.5,0 |- A.-) -- (2.5,3.6) to[R,l={$R_2$}] (7,3.6) -- (7,2) node[circ]{} -- (A.out);
+\draw (7,2) -- (8,2) node[ocirc,label=right:$u_o$]{};
+\draw (0,.75) node[ocirc,label=left:$u_{i2}$]{} to[R,l={$R_1$}] (3.1,.75) node[circ]{} |- (A.+);
+\draw (3.1,.75) to[R,l={$R_2$}] (3.1,-.8) node[ocirc,label=right:$u_{i3}$]{};
+\node at (8.8,2) {(a)};
+\end{scope}
+\begin{scope}[yshift=-5.8cm]
+\node[op amp] (A) at (4.8,1.8) {};
+\node[mixer] (M) at (7.2,3.6) {};
+\draw (0,0) node[ground]{} to[V,v^<={$u_{i4}$}] (0,0 |- A.-) node[circ]{} to[R,l={$R_a$}] (2.6,0 |- A.-) node[circ]{} -- (A.-);
+\draw (0,0 |- A.-) -- (0,3.6) to[R,l={$R_c$}] (2.6,3.6) node[circ]{} -- (M.west);
+\draw (2.6,3.6) to[R,l={$R_b$}] (2.6,0 |- A.-);
+\draw (A.+) -| (3.4,0) node[ground]{};
+\draw (A.out) -- (8.4,1.8) node[circ]{} -- (8.9,1.8) node[ocirc,label=right:$u_o$]{};
+\draw (8.4,1.8) -- (8.4,3.6) node[circ]{} -- (M.east);
+\draw (8.4,3.6) |- (7.2,4.4) -- (M.north);
+\node[below] at (7.2,3.1) {$K$};\node at (9.7,1.8) {(b)};
+\end{scope}
+\end{circuitikz}

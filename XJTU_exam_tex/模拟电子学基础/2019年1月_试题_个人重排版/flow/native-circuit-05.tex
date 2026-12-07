@@ -1,0 +1,24 @@
+% 使用内置电气元件及可编辑曲线恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[nmos] (T1) at (4.6,3.5) {};
+\node[nmos,xscale=-1] (T2) at (6.8,3.5) {};
+\node[npn] (T3) at (5.7,.95) {$T_3$};
+\node[op amp] (A) at (11.8,4.4) {$A$};
+\node at (5,3.7) {$T_1$}; \node at (6.4,3.7) {$T_2$};
+\draw (0,3.5) node[ocirc,label=left:$u_i$]{} to[R,l={$R_1$}] (T1.G);
+\draw (T2.G) -- (8.65,3.5) to[R,l={$R_1$}] (8.65,1.85) node[ground]{};
+\draw (T1.D) -- (T1.D |- 0,4.65) node[circ]{} to[R,l_={$R_2$}] (T1.D |- 0,6.6) -- (T2.D |- 0,6.6) to[R,l_={$R_2$}] (T2.D);
+\node[above] at (5.7,6.6) {$+V_{CC}$};
+\draw (T1.S) -- (T1.S |- 0,2.35) -- (T2.S |- 0,2.35) -- (T2.S);
+\draw (T3.C) -- (T3.C |- 0,2.35) node[circ]{};
+\draw (0.9,.95) node[ground]{} to[R,l={$R_3$}] (3,.95) node[circ]{} -- (T3.B);
+\draw (3,.95) to[R,l_={$R_4$}] (3,-1) -- (T3.E |- 0,-1) node[circ]{} -- (7.8,-1) node[right] {$-V_{EE}$};
+\draw (T3.E) to[R,l={$R_5$}] (T3.E |- 0,-1);
+\draw (T1.D |- 0,4.65) -- (9,4.65) |- (9.25,0 |- A.-) to[R,l={$R_6$}] (10.6,0 |- A.-) node[circ]{} -- (A.-);
+\draw (A.out) -- (13.6,4.4) node[circ]{} -- (14.6,4.4) node[ocirc,label=right:$u_o$]{};
+\draw (13.6,4.4) -- (13.6,6.25) to[R,l_={$R_7$}] (10.6,6.25) -- (10.6,0 |- A.-);
+\draw (A.+) -| (10.4,3) to[R,l_={$R$}] (10.4,2) node[ground]{};
+\draw (9.3,.1) node[ocirc,label=left:$a$]{} to[R,l={$R_F$}] (13.7,.1) node[ocirc,label=right:$b$]{};
+\draw[dashed] (8.8,-.7) rectangle (14.2,1);
+\node[above] at (11.5,1) {反馈网络};
+\end{circuitikz}

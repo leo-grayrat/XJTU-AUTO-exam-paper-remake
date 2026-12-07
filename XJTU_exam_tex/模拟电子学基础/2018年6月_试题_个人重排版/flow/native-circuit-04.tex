@@ -1,0 +1,14 @@
+% 使用内置电气元件恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[nmos] (T) at (5,2.5) {};
+\node[right] at (5.65,2.5) {2N7000};
+\draw (0,2.5) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (2.5,2.5) node[circ]{} -- (T.G);
+\draw (2.5,2.5) to[R,l_={$R_{G1}\ 510\,\mathrm k\Omega$}] (2.5,4.9) node[circ]{} -- (T.D |- 0,4.9) node[circ]{};
+\draw (4,4.9) -- (4,5.25) node[above] {$+V_{DD}=15\,\mathrm V$};
+\draw (T.D |- 0,4.9) to[R,l={$R_D\ 1.5\,\mathrm k\Omega$}] (T.D |- 0,3.55) node[circ]{} -- (T.D);
+\draw (2.5,2.5) to[R,l_={$R_{G2}\ 200\,\mathrm k\Omega$}] (2.5,0) -- (T.S |- 0,0) node[circ]{} node[ground]{};
+\draw (T.S) -- (T.S |- 0,1.55) node[circ]{} to[R,l_={$R_S\ 470\,\Omega$}] (T.S |- 0,0);
+\draw (T.S |- 0,1.55) -- (7,1.55) to[C,l={$C_S$}] (7,0) node[circ]{} -- (T.S |- 0,0);
+\draw (T.D |- 0,3.55) to[C,l={$C_2$}] (9.2,3.55) node[circ]{} -- (10.4,3.55) node[ocirc,label=right:$u_o$]{};
+\draw (9.2,3.55) to[R,l={$R_L\ 1.5\,\mathrm k\Omega$}] (9.2,0) -- (7,0);
+\end{circuitikz}

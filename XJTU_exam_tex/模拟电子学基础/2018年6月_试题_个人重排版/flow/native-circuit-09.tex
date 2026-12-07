@@ -1,0 +1,13 @@
+% 使用内置电气元件恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[op amp] (A) at (4.8,2) {};
+\node[mixer] (M) at (8.1,2) {};
+\draw (0,0) node[ground]{} to[V,v^<={$u_i$}] (0,0 |- A.-) to[R,l={$R_i=1\,\mathrm k\Omega$}] (2.8,0 |- A.-) node[circ]{} -- (A.-);
+\draw (A.+) -| (3.65,0) node[ground]{};
+\draw (A.out) -- (6.6,2) node[circ,label=below:$u_{\mathrm{OUT1}}$]{} -- (M.west);
+\draw (M.south) -- (8.1,.9) node[ocirc,label=below:$U_C$]{};
+\node[above] at (8.1,2.5) {$K=0.2\,\mathrm V^{-1}$};
+\draw (M.east) -- (10.2,2) node[circ]{} -- (11,2) node[ocirc,label=right:$u_o$]{};
+\draw (2.8,0 |- A.-) -- (2.8,3.6) node[circ]{} to[C,l={$C=10\,\mathrm{nF}$}] (6.6,3.6) -- (6.6,2);
+\draw (2.8,3.6) -- (2.8,4.8) to[R,l={$R=10\,\mathrm k\Omega$}] (10.2,4.8) -- (10.2,2);
+\end{circuitikz}

@@ -1,0 +1,14 @@
+% 使用内置电气元件及可编辑曲线恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[op amp] (A) at (5.6,2.2) {$A$};
+\node[mixer] (M) at (8.3,4.3) {};
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_1=10\,\mathrm k\Omega$}] (3.2,0 |- A.-) node[circ]{} -- (A.-);
+\draw (0,.95) node[ocirc,label=left:$u_{i2}$]{} to[R,l_={$R_1$}] (3.55,.95) node[circ]{} |- (A.+);
+\draw (3.55,.95) to[R,l={$R_2$}] (3.55,-.6) node[ground]{};
+\draw (3.2,0 |- A.-) to[R,l_={$R_2=100\,\mathrm k\Omega$}] (3.2,4.3) -- (M.west);
+\node[above] at (6.4,4.3) {$u'_o$};
+\draw (M.north) -- (8.3,5.15) -- (11,5.15) node[ocirc,label=right:$u_{i3}$]{};
+\draw (A.out) -- (10,2.2) node[circ]{} -- (11,2.2) node[ocirc,label=right:$u_o$]{};
+\draw (10,2.2) |- (M.east);
+\node[below] at (8.3,3.8) {$k=-0.1\,\mathrm V^{-1}$};
+\end{circuitikz}

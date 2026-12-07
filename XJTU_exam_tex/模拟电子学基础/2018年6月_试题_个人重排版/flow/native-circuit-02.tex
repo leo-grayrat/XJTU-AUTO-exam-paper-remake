@@ -1,0 +1,14 @@
+% 使用内置电气元件恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[npn] (T) at (5,2.6) {$T$};
+\draw (0,2.6) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1=10\,\mu\mathrm F$}] (2.5,2.6) node[circ]{} -- (T.B);
+\draw (2.5,2.6) to[R,l_={$R_{B1}\ 510\,\mathrm k\Omega$}] (2.5,5) node[circ]{} -- (T.C |- 0,5) node[circ]{};
+\draw (4,5) -- (4,5.4) node[above] {$+V_{CC}=15\,\mathrm V$};
+\draw (T.C |- 0,5) to[R,l={$R_C\ 3\,\mathrm k\Omega$}] (T.C |- 0,3.6) node[circ]{} -- (T.C);
+\draw (2.5,2.6) to[R,l_={$R_{B2}\ 91\,\mathrm k\Omega$}] (2.5,0) -- (T.E |- 0,0) node[circ]{} node[ground]{};
+\draw (T.E) -- (T.E |- 0,1.7) node[circ]{} to[R,l_={$R_E\ 1\,\mathrm k\Omega$}] (T.E |- 0,0);
+\draw (T.E |- 0,1.7) -- (7,1.7) to[C,l={$C_E\ 22\,\mu\mathrm F$}] (7,0) node[circ]{} -- (T.E |- 0,0);
+\draw (T.C |- 0,3.6) to[C,l={$C_2=100\,\mu\mathrm F$}] (9,3.6) node[circ]{} -- (12.1,3.6) node[ocirc,label=right:$u_o$]{};
+\draw (9,3.6) to[R,l={$R_L\ 4.7\,\mathrm k\Omega$}] (9,0) node[circ]{} -- (7,0);
+\draw (11.6,3.6) node[circ]{} to[C,l={$C_L\ 2.2\,\mathrm{nF}$}] (11.6,0) -- (9,0);
+\end{circuitikz}

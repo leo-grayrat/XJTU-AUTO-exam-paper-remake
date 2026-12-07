@@ -1,0 +1,15 @@
+% 使用内置电气元件及可编辑曲线恢复原题图。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[npn] (T1) at (6.1,4.05) {$T_1$};
+\node[pnp,yscale=-1] (T2) at (6.1,1.4) {};
+\node[right] at (6.8,1.4) {$T_2$};
+\draw (0,4.05) node[ocirc,label=left:$u_i$]{} to[C,l={$C$}] (3.4,4.05) node[circ]{} -- (T1.B);
+\node at (2,4.32) {$+$};
+\draw (3.4,4.05) to[vR,l_={$R_1$}] (3.4,5.85) -- (T1.C |- 0,5.85) -- (T1.C);
+\node[above] at (4.9,5.85) {$+V_{CC}=15\,\mathrm V$};
+\draw (3.4,4.05) to[D,l_={$D$}] (3.4,3.0) to[vR,l_={$R_2$}] (3.4,1.4) node[circ]{} -- (T2.B);
+\draw (3.4,1.4) to[R,l_={$R_3$}] (3.4,-.35) -- (T2.C |- 0,-.35) -- (T2.C);
+\node[below] at (4.9,-.35) {$-V_{CC}$};
+\draw (T1.E) -- (T1.E |- 0,2.7) node[circ]{} -- (T2.E);
+\draw (T1.E |- 0,2.7) -- (9.5,2.7) node[ocirc,label=right:$u_o$]{} to[R,l={$R_L=8\,\Omega$}] (9.5,0) node[ground]{};
+\end{circuitikz}
