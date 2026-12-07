@@ -1,0 +1,10 @@
+% 按原图核对元件、方向及连接。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,2) node[ocirc]{} to[R,l={$R=2\,\mathrm{k}\Omega$}] (2.5,2) -- (3.7,2) node[circ]{} -- (7.2,2) to[R,l={$R_L=2\,\mathrm{k}\Omega$}] (7.2,0) -- (0,0) node[ocirc]{};
+\draw (3.7,0) node[circ]{} to[zD,l={$D_Z$}] (3.7,2);
+\draw[->] (2.6,2.4) -- (3.3,2.4) node[midway,above] {$I$};
+\draw[->] (4.2,2.4) -- (5,2.4) node[midway,above] {$I_O$};
+\draw[->] (4.4,1.5) -- (4.4,.5) node[midway,right] {$I_Z$};
+\node[left] at (0,1.7) {$+$}; \node[left] at (0,1) {$U_I$}; \node[left] at (0,.3) {$-$};
+\node[right] at (8.0,1.7) {$+$}; \node[right] at (8.0,1) {$U_O$}; \node[right] at (8.0,.3) {$-$};
+\end{circuitikz}
