@@ -1,7 +1,7 @@
 % 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
 \begin{circuitikz}[scale=0.85,transform shape]
 \draw (0,0) to[V,v^<={$u_s(t)$}] (0,3) to[short,i>^={$i_1$}] (.9,3) to[R,l={$R$}] (2.8,3) -- (2.8,2.4) to[L,l={$L_1$}] (2.8,0) -- (0,0);
-\draw (4.2,3) node[ocirc,label=above:$a$]{} to[short,i>^={$i_2$}] (5.1,3) to[R,l={$R$}] (7,3) node[circ]{} -- (7,3.6) to[C,l={$C$}] (9.7,3.6) to[short,i>^={$i_3$}] (10.7,3.6) -- (10.7,1.2) node[circ]{} -- (10.7,0) -- (4.2,0) node[ocirc,label=below:$b$]{} to[L,l_={$L_2$}] (4.2,3);
+\draw (4.2,3) node[circ,label=above:$a$]{} to[short,i>^={$i_2$}] (5.1,3) to[R,l={$R$}] (7,3) node[circ]{} -- (7,3.6) to[C,l={$C$}] (9.7,3.6) to[short,i>^={$i_3$}] (10.7,3.6) -- (10.7,1.2) node[circ]{} -- (10.7,0) -- (4.2,0) node[circ,label=below:$b$]{} to[L,l_={$L_2$}] (4.2,3);
 \draw (7,3) -- (7,1.2) to[L,l_={$L_3$}] (10.7,1.2);
 \node[circ] at (3.08,2.22) {}; \node[circ] at (3.92,2.22) {}; \node at (3.5,2.9) {$M$};
 \end{circuitikz}
