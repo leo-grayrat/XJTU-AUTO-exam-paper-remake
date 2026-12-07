@@ -26,5 +26,42 @@
     \par\Needspace{5\baselineskip}\medskip\noindent\textbf{##1}\par\nobreak\smallskip\nobreak
   }%
 }
-\newcommand{\ExamPaperStyle}[1]{\ExamSetPageStyle{#1}{试题}}
+% 印刷试题使用完整页框；页码位于框外，封面和续页的正文版心不变。
+\newcommand{\ExamPaperStyle}[1]{%
+  \ExamSetPageStyle{#1}{试题}%
+  \AddToHook{shipout/background}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[line width=0.5bp] ([xshift=45bp,yshift=-28bp]current page.north west)
+        rectangle ([xshift=-45bp,yshift=45bp]current page.south east);
+    \end{tikzpicture}%
+  }%
+}
+% 公共封面：保留课程、院系、考试日期、班号、姓名、学号及成绩栏。
+% #1课程 #2学院 #3日期 #4副标题 #5考试类型（直接提供原卷标记）
+\newcommand{\ExamField}[2]{\makebox[#1][c]{\strut #2}\kern-#1\rule[-2pt]{#1}{0.4pt}}
+\newcommand{\ExamCheck}[1]{\fbox{\rule{0pt}{1.2ex}\makebox[1.2ex]{#1}}}
+\newcommand{\ExamCover}[5]{%
+  \par\noindent
+  \begin{minipage}[t]{\dimexpr\linewidth-120pt\relax}
+    \centering{\Large\bfseries 西安交通大学考试题\par}
+    {\small #4\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{110pt}\raggedleft
+    \begin{tabular}{|c|c|}\hline
+      \rule[-8pt]{0pt}{26pt}\textbf{成绩}&\makebox[36pt]{}\\\hline
+    \end{tabular}
+  \end{minipage}\par
+  \smallskip
+  {\small
+    \noindent 课\quad 程\quad \ExamField{150pt}{\textbf{#1}}\par\smallskip
+    \noindent 学\quad 院\quad \ExamField{160pt}{#2}\hfill 考试日期\quad\ExamField{116pt}{#3}\par\smallskip
+    \noindent 专业班号\quad \ExamField{150pt}{}\par\smallskip
+    \noindent 姓\quad 名\quad \ExamField{120pt}{}\quad 学号\ \ExamField{100pt}{}\hfill #5\par
+  }\medskip
+}
+\newcommand{\ExamAnswerTitle}[2]{%
+  \par\noindent{\centering\Large\bfseries #1\par}%
+  \smallskip{\centering\small #2\par}\smallskip
+  \noindent\rule{\linewidth}{0.4pt}\par\smallskip
+}
 \newcommand{\ExamAnswerStyle}[1]{\ExamSetPageStyle{#1}{参考答案与解析}}
