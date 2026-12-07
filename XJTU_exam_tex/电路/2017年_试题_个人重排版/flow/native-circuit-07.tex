@@ -1,0 +1,7 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[V,v^<={$u_s(t)$}] (0,3) to[L,l={$0.4\,\mathrm H$}] (2,3) node[circ]{} to[C,l={$0.1\,\mathrm F$}] (4.3,3) to[cV,v^<={$0.5u_2$}] (7,3) node[circ]{} -- (9,3) to[R,l={$2\,\Omega$}] (9,0) -- (0,0);
+\draw (2,3) to[R,l={$2\,\Omega$}] (2,0) node[circ]{};
+\draw (7,3) to[L,l_={$0.4\,\mathrm H$}] (7,0) node[circ]{};
+\foreach \x/\u in {2/u_1,9/u_2}{\node at (\x-.55,2.45) {$+$};\node at (\x-.55,1.5) {$\u$};\node at (\x-.55,.55) {$-$};}
+\end{circuitikz}

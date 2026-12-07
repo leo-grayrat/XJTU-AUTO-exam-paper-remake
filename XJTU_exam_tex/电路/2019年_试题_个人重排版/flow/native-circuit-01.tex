@@ -1,0 +1,6 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[I,i>^={$I_s$}] (0,2) node[circ]{} -- (0,3.5) to[cV,v^<={$\gamma I_2$}] (6,3.5) -- (6,2) node[circ]{} to[R,l={$R_1$}] (6,0) -- (0,0);
+\draw (0,2) to[R,l={$R_3$}] (3,2) node[circ]{} to[R,l={$R_2$}] (5.1,2) to[short,i<^={$I_2$}] (6,2);
+\draw (3,0) node[circ]{} to[short,i>^={$I$}] (3,.65) to[V,v^<={$U_s$}] (3,2);
+\end{circuitikz}

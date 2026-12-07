@@ -1,0 +1,7 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[V,v^<={$50\angle0^\circ\,\mathrm V$}] (0,1.5) to[R,l={$5\,\Omega$}] (0,3.2) to[L,l_={$j6\,\Omega$}] (4,3.2) node[circ]{} to[L,l_={$j6\,\Omega$}] (7.6,3.2) -- (7.6,0) -- (0,0);
+\draw (4,3.2) to[C,l_={$-j1\,\Omega$}] (4,1.65) to[R,l_={$10\,\Omega$}] (4,0) node[circ]{};
+\node[circ] at (1.55,3.5) {}; \node[circ] at (6.25,3.5) {};
+\draw (1.55,3.72) to[bend left=17] node[midway,above] {$j1\,\Omega$} (6.25,3.72);
+\end{circuitikz}
