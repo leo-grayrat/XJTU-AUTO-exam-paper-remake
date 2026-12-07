@@ -1,0 +1,10 @@
+% Native circuit figures keep the old figure envelope, so a semantic redraw
+% does not remove the original answer area or change page assignment.
+\usepackage[european resistors,american voltages]{circuitikz}
+\usepackage{adjustbox}
+\newcommand{\ExamNativeCircuit}[3]{%
+  \parbox[c][#2bp][c]{#1bp}{%
+    \centering
+    \adjustbox{max totalsize={#1bp}{#2bp}}{\input{#3}}%
+  }%
+}

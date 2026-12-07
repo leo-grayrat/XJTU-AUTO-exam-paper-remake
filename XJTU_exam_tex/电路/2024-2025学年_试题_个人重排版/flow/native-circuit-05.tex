@@ -1,0 +1,7 @@
+% 按原图核对元件、方向及连接。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,2.2) node[ocirc]{} to[short,i>^=$I$] (1,2.2) to[R,l=$Z_1$] (2.5,2.2) -- (3.2,2.2) to[R,l=$Z_2$] (3.2,0) -- (0,0) node[ocirc]{};
+\node[left] at (0,1.8) {$+$};\node[left] at (0,1.1) {$U$};\node[left] at (0,.2) {$-$};
+\node[below] at (1.75,2.1) {$+\quad U_1\quad-$};
+\node[left] at (3.2,1.8) {$+$};\node[left] at (3.2,1.1) {$U_2$};\node[left] at (3.2,.2) {$-$};
+\end{circuitikz}
