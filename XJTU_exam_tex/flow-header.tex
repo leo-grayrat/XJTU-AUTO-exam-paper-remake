@@ -1,5 +1,5 @@
 % 维护版公共页式。封面保留原内容，不重复印页眉。
-\usepackage{fancyhdr,lastpage}
+\usepackage{fancyhdr,lastpage,needspace}
 \setlength{\headheight}{16pt}
 \setlength{\headsep}{8pt}
 \setlength{\footskip}{24pt}
@@ -23,7 +23,7 @@
   \AtBeginDocument{\thispagestyle{examfirst}}%
   % 不让独立标题落在页底；题干与图的具体分页仍由题组控制。
   \renewcommand{\ExamHeading}[1]{%
-    \par\medskip\noindent\textbf{##1}\par\nobreak\smallskip\nobreak
+    \par\Needspace{5\baselineskip}\medskip\noindent\textbf{##1}\par\nobreak\smallskip\nobreak
   }%
 }
 \newcommand{\ExamPaperStyle}[1]{\ExamSetPageStyle{#1}{试题}}
