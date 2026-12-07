@@ -1,7 +1,7 @@
 % 图形以自然尺寸排版，仅在超过正文宽度时等比缩小。
-\usepackage[european resistors,american voltages,american currents]{circuitikz}
+\usepackage[european,EFvoltages]{circuitikz}
 \usepackage{adjustbox}
-\ctikzset{bipoles/length=0.95cm}
+\ctikzset{bipoles/length=0.95cm,label/align=straight}
 \newcommand{\ExamNativeCircuit}[1]{%
   \adjustbox{max width=\linewidth}{\input{#1}}%
 }
