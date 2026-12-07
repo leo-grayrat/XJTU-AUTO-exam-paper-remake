@@ -1,26 +1,26 @@
 % 原 PDF 第 5 页；复杂图、表和分式用局部可编辑坐标块保留。
 \ExamParagraph{考点（方波振荡电路）：周期与二极管开路}
-\ExamParagraph{\textbf{2. 频率。}正平台初始电容电压\(- 4\) V、目标\(+4\) V、终值\(+8\) V，因此}
+\ExamParagraph{\textbf{2. 频率。}正平台初始电容电压\(- 4\,\mathrm{V}\)、目标\(+4\,\mathrm{V}\)、终值\(+8\,\mathrm{V}\)，因此}
 \ExamBlock{\resizebox{\ifdim 185.16bp>\linewidth\linewidth\else 185.16bp\fi}{!}{\input{flow/block-05-01.tex}}}
 \ExamParagraph{同理}
 \ExamBlock{\resizebox{\ifdim 240.365bp>\linewidth\linewidth\else 240.365bp\fi}{!}{\input{flow/block-05-02.tex}}}
 \ExamParagraph{因\(R _{P 1} + R _{P 2} = R _{P}\)，}
 \ExamBlock{\resizebox{\ifdim 318.971bp>\linewidth\linewidth\else 318.971bp\fi}{!}{\input{flow/block-05-03.tex}}}
 \ExamParagraph{抽头改变占空比，但在该理想模型下不改变周期。}
-\ExamParagraph{\textbf{3.}\(D _{1}\)\textbf{开路。}正平台的充电路径中断。正常振荡过程中，输出最终停在\(+8\) V，电容不再跨过正阈值，振荡停止。若初始处于负平台，可先经\(D _{2}\)走完一次转换。}
+\ExamParagraph{\textbf{3.}\(D _{1}\)\textbf{开路。}正平台的充电路径中断。正常振荡过程中，输出最终停在\(+8\,\mathrm{V}\)，电容不再跨过正阈值，振荡停止。若初始处于负平台，可先经\(D _{2}\)走完一次转换。}
 \ExamHeading{\textbf{八、互补功率放大电路}}
 \ExamParagraph{考点：静态调整及理想乙类功率}
-\ExamParagraph{\textbf{1. 输出零点。}调整上方\(R _{1}\)，使静态\(u _{o} = 0\) V。}
+\ExamParagraph{\textbf{1. 输出零点。}调整上方\(R _{1}\)，使静态\(u _{o} = 0\,\mathrm{V}\)。}
 \ExamParagraph{\textbf{2. 交越失真。}适当增大\(R _{2}\)，提高两基极之间的偏置电压，使两管过零附近略有导通。调后应复查输出零点和静态电流，避免偏置过大。}
 \ExamParagraph{\textbf{3. 功率。}解答取电压增益近似为1，按理想乙类模型忽略静态电流及偏置支路耗电。输出有效值约为\(10\,\mathrm V\)，故\(U_{om}\approx10\sqrt2\,\mathrm V<15\,\mathrm V\)。}
 \ExamBlock{\resizebox{\ifdim 141.791bp>\linewidth\linewidth\else 141.791bp\fi}{!}{\input{flow/block-05-05.tex}}}
 \ExamBlock{\resizebox{\ifdim 127.438bp>\linewidth\linewidth\else 127.438bp\fi}{!}{\input{flow/block-05-06.tex}}}
 \ExamBlock{\resizebox{\ifdim 113.978bp>\linewidth\linewidth\else 113.978bp\fi}{!}{\input{flow/block-05-07.tex}}}
-\ExamParagraph{\(P _{T}\)为两只功率管的总耗散，对称时单管约\(2.19\) W。真实电路需计入有限电压增益、管压降和静态电流，原题参数不足以给出这些非理想条件下的精确功率。}
+\ExamParagraph{\(P _{T}\)为两只功率管的总耗散，对称时单管约\(2.19\,\mathrm{W}\)。真实电路需计入有限电压增益、管压降和静态电流，原题参数不足以给出这些非理想条件下的精确功率。}
 \begin{ExamQuestionGroup}
 \ExamHeading{\textbf{九、反相输入迟滞比较器}}
 \ExamParagraph{考点：状态相关阈值}
-\ExamParagraph{\textbf{1. 传输特性。}\(u _{o} = +5\) V 时二极管导通，两只相等电阻分压，\(u _{+} = (5 + 2)/2 = 3.5\) V。输入上升越过\(3.5\) V 时，输出跳至\(- 5\) V。负平台时二极管截止，\(u _{+} = 2\) V；输入下降越过\(2\) V 时，输出跳回\(+5\) V。}
+\ExamParagraph{\textbf{1. 传输特性。}\(u _{o} = +5\,\mathrm{V}\) 时二极管导通，两只相等电阻分压，\(u _{+} = (5 + 2)/2 = 3.5\) V。输入上升越过\(3.5\,\mathrm{V}\) 时，输出跳至\(- 5\,\mathrm{V}\)。负平台时二极管截止，\(u _{+} = 2\,\mathrm{V}\)；输入下降越过\(2\,\mathrm{V}\) 时，输出跳回\(+5\,\mathrm{V}\)。}
 \ExamBlock{\resizebox{\ifdim 150.152bp>\linewidth\linewidth\else 150.152bp\fi}{!}{\input{flow/block-05-08.tex}}}
-\ExamParagraph{区间\(2 < u _{i} < 3.5\) V 内，输出取决于先前状态。}
+\ExamParagraph{区间\(2 < u _{i} < 3.5\,\mathrm{V}\) 内，输出取决于先前状态。}
 \end{ExamQuestionGroup}
