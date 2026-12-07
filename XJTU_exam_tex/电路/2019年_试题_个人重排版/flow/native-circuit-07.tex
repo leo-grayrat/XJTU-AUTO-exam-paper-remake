@@ -1,0 +1,15 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[draw,minimum width=1.3cm,minimum height=3.15cm] (N) at (9.3,2.4) {$N$};
+\draw (0,3.5) node[ocirc,label=left:$A$]{} to[rmeter,t={$W_1$},name=W1] (1.8,3.5) node[circ]{} to[short,i>^={$I_A$}] (3,3.5) -- (N.west |- 0,3.5);
+\draw (0,2.4) node[ocirc,label=left:$B$]{} -- (N.west |- 0,2.4);
+\draw (0,1.3) node[ocirc,label=left:$C$]{} to[rmeter,t={$W_2$},name=W2] (1.8,1.3) node[circ]{} -- (N.west |- 0,1.3);
+\draw (W1.south) -- (W1.south |- 0,2.4) node[circ]{} -- (W2.north);
+\draw (W1.north) -- (W1.north |- 0,4.2) -| (1.8,3.5);
+\draw (W2.south) -- (W2.south |- 0,.6) -| (1.8,1.3);
+\node at (.35,3.85) {$*$};\node at (1.15,4.05) {$*$};
+\node at (.35,1.65) {$*$};\node at (1.15,.85) {$*$};
+\draw (4.5,1.3) node[circ]{} -- (4.5,-.8) node[circ]{} to[R,l_={$Z_\Delta$}] (7.8,-.8) node[circ]{} -- (7.8,3.5) node[circ]{};
+\draw (6.15,2.4) node[circ]{} -- (6.15,.3) node[circ]{} to[R,l={$Z_\Delta$}] (4.5,-.8);
+\draw (6.15,.3) to[R,l={$Z_\Delta$}] (7.8,-.8);
+\end{circuitikz}

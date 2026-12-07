@@ -1,0 +1,9 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[I,i>^={$I_s$}] (0,1.4) to[R,l={$R$}] (0,3) -- (2,3) node[circ]{} -- (2,4.4) to[R,l={$R$}] (6,4.4) node[circ]{} -- (7,4.4) node[ocirc,label=right:$a$]{};
+\draw (2,3) to[R,l_={$R$}] (2,0) node[circ]{};
+\draw (6,3) node[circ]{} to[cI,i>^={$\alpha I_5$}] (2,3);
+\draw (6,4.4) to[R,l={$R$}] (6,3);
+\draw (6,0) node[circ]{} to[short,i>^={$I_5$}] (6,.8) to[V,v^<={$U_s$}] (6,3);
+\draw (0,0) -- (7,0) node[ocirc,label=right:$b$]{};
+\end{circuitikz}

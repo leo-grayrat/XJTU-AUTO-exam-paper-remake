@@ -1,0 +1,8 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,3) node[ocirc,label=left:$1$]{} to[short,i>^={$I_1$}] (1,3) to[C,l={$1/(j\omega C)$}] (2.8,3) to[L,l={$j\omega L_1$}] (2.8,0) -- (0,0) node[ocirc,label=left:$1'$]{};
+\draw (8.4,3) node[ocirc,label=right:$2$]{} to[short,i>^={$I_2$}] (7.3,3) -- (6.4,3) node[circ]{} -- (4.5,3) to[L,l_={$j\omega L_2$}] (4.5,0) -- (8.4,0) node[ocirc,label=right:$2'$]{};
+\draw (6.4,3) to[cI,i>^={$\alpha I_1$}] (6.4,0) node[circ]{};
+\node[circ] at (2.5,2) {}; \node[circ] at (4.8,2) {}; \node at (3.65,2.55) {$j\omega M$};
+\foreach \x/\u in {0/U_1,8.4/U_2}{\node at (\x,2.35) {$+$};\node at (\x,1.5) {$\u$};\node at (\x,.65) {$-$};}
+\end{circuitikz}

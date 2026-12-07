@@ -1,0 +1,25 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\begin{scope}
+\node[draw,minimum width=.95cm,minimum height=2.8cm] (N) at (3.8,1.3) {$N$};
+\draw (0,0) to[V,v^<={$5\,\mathrm V$}] (0,1.65) to[short,i>^={$1\,\mathrm A$}] (0,2.6) -- (N.west |- 0,2.6);
+\draw (0,0) -- (N.west |- 0,0);
+\draw (1.85,0) node[circ]{} to[V,v^<={$10\,\mathrm V$}] (1.85,1.25) to[R,l={$2\,\Omega$}] (1.85,2.6) node[circ]{};
+\foreach \y in {0,2.6}{\node[ocirc] at (3.04,\y) {};} \node at (1.9,-.45) {(a)};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\node[draw,minimum width=.95cm,minimum height=2.8cm] (N) at (3.8,1.3) {$N$};
+\draw (0,0) to[R,l={$1\,\Omega$},v^<={$1\,\mathrm V$}] (0,2.6) -- (N.west |- 0,2.6);
+\draw (0,0) -- (N.west |- 0,0);
+\draw (1.85,0) node[circ]{} to[V,v^<={$10\,\mathrm V$}] (1.85,1.25) to[R,l={$2\,\Omega$}] (1.85,2.6) node[circ]{};
+\foreach \y in {0,2.6}{\node[ocirc] at (3.04,\y) {};} \node at (1.9,-.45) {(b)};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\node[draw,minimum width=.95cm,minimum height=2.8cm] (N) at (4.6,1.3) {$N$};
+\draw (0,0) to[V,v^<={$U$}] (0,1.65) to[short,i>^={$1\,\mathrm A$}] (0,2.6) -- (N.west |- 0,2.6);
+\draw (0,0) -- (N.west |- 0,0);
+\draw (1.6,0) node[circ]{} to[R,l={$1\,\Omega$}] (1.6,2.6) node[circ]{};
+\draw (3.1,0) node[circ]{} to[V,v^<={$10\,\mathrm V$}] (3.1,1.25) to[R,l={$2\,\Omega$}] (3.1,2.6) node[circ]{};
+\foreach \y in {0,2.6}{\node[ocirc] at (3.88,\y) {};} \node at (2.3,-.45) {(c)};
+\end{scope}
+\end{circuitikz}

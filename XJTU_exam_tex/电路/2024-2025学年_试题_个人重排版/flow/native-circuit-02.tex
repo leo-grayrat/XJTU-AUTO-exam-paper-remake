@@ -1,0 +1,6 @@
+% 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[V,v^<={$40\,\mathrm V$}] (0,2.4) to[R,l={$10\,\Omega$},v_>={$U$}] (2.7,2.4) node[circ]{} to[R,l={$10\,\Omega$}] (5.4,2.4) node[circ]{} -- (8,2.4) to[cI,i<^={$0.1U$}] (8,0) -- (0,0);
+\draw (5.4,2.4) to[R,l={$R$}] (5.4,0) node[circ]{};
+\draw (2.7,2.4) -- (2.7,4) to[I,i>^={$6\,\mathrm A$}] (5.4,4) -- (5.4,2.4);
+\end{circuitikz}
