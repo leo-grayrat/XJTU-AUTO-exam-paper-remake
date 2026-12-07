@@ -11,3 +11,23 @@
   \put(#1,#2){\makebox(#3,0)[b]{%
     \raisebox{0pt}[0pt][0pt]{\fontsize{#4bp}{#4bp}\selectfont\ensuremath{#5}}}}%
 }
+
+
+% 模电图：只在对应绘图环境中调整晶体管、运放、元件轮廓与跨线尺寸。
+\usetikzlibrary{positioning,shapes.symbols}
+\tikzset{exam analog/.style={font=\small,circuitikz/bipoles/thickness=1.35,circuitikz/bipoles/crossing/size=.55,circuitikz/transistors/scale=1.55,circuitikz/amplifiers/scale=1.32}}
+% 模拟乘法器：使用有明确输入、输出的可复用功能模块。
+\tikzset{exam multiplier/.style={shape=signal,signal from=nowhere,signal pointer angle=90,draw,minimum width=1.65cm,minimum height=1.1cm,inner sep=0pt,font=\Large}}
+\newcommand{\ExamMultiplier}[3]{%
+  \node[exam multiplier,signal to=#3] (#1) at #2 {$\times$};%
+  \def\ExamMultiplierDir{#3}\def\ExamMultiplierEast{east}%
+  \ifx\ExamMultiplierDir\ExamMultiplierEast
+    \coordinate (#1-in1) at ($(#1.north west)!.25!(#1.south west)$);%
+    \coordinate (#1-in2) at ($(#1.north west)!.75!(#1.south west)$);%
+    \coordinate (#1-out) at (#1.east);%
+  \else
+    \coordinate (#1-in1) at ($(#1.north east)!.25!(#1.south east)$);%
+    \coordinate (#1-in2) at ($(#1.north east)!.75!(#1.south east)$);%
+    \coordinate (#1-out) at (#1.west);%
+  \fi
+}

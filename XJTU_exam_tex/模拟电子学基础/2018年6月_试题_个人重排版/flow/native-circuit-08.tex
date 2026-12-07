@@ -1,15 +1,19 @@
-% 使用内置电气元件恢复原题图。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[npn,rotate=90] (T) at (6.2,4.6) {};
-\node[above] at (6.2,5.35) {$T$};
-\node[op amp,noinv input up] (A) at (4.5,1.9) {$A$};
-\draw (0,0 |- T.C) node[ocirc,label=left:$u_3$]{} -- (1.4,0 |- T.C) node[circ]{} -- (T.C);
-\node[above] at (.65,0 |- T.C) {$12\sim15\,\mathrm V$};
-\draw (T.E) -- (9.2,0 |- T.E) node[circ]{} -- (11.5,0 |- T.E) node[ocirc,label=right:$u_o$]{};
-\draw (1.4,0 |- T.C) to[R,l_={$R_1\ 10\,\mathrm k\Omega$}] (1.4,0 |- A.+) node[circ]{} -- (A.+);
-\draw (1.4,0 |- A.+) to[zD,invert,l_={$D_Z\ 1.5\,\mathrm V$}] (1.4,0) node[ground]{};
-\draw (A.out) -| (T.B);
-\draw (9.2,0) node[ground]{} to[R,l_={$R_2=10\,\mathrm k\Omega$}] (9.2,1.15) to[potentiometer,name=RP,l_={$R_P=50\,\mathrm k\Omega$}] (9.2,2.9) to[R,l_={$R_3=10\,\mathrm k\Omega$}] (9.2,0 |- T.E);
-\draw (A.-) -- (3.1,0 |- A.-) -- (3.1,-.6) -- (8.2,-.6) |- (RP.wiper);
-\draw (11.5,0 |- T.E) to[R,l={$R_L\ 200\,\Omega$}] (11.5,0) node[ground]{};
+% 题8：串联稳压，保留输入基准支路、取样网络和调整管的各端连接。
+\begin{circuitikz}[exam analog]
+\node[npn,rotate=90,anchor=C] (T) at (5.55,5.45) {};
+\node[above=2pt] at (T.center) {$T$};
+\node[op amp,noinv input up] (A) at (4.65,2.3) {};
+\node at (A.center) {$A$};
+\coordinate (P) at (1.4,0 |- T.C);
+\coordinate (Z) at (1.4,0 |- A.+);
+\coordinate (F) at (9.4,0 |- T.E);
+\coordinate (O) at (12,0 |- T.E);
+\draw (0,0 |- T.C) node[ocirc,label=left:$u_3$]{} -- (P) node[circ]{} -- (T.C);
+\node[above] at (.7,0 |- T.C) {$12\sim15\,\mathrm V$};
+\draw (P) to[R,l_={\shortstack{$R_1$\\$10\,\mathrm{k}\Omega$}}] (Z) node[circ]{} to[zD,invert,l_={\shortstack{$D_Z$\\$1.5\,\mathrm V$}}] (1.4,0) node[ground]{};
+\draw (Z) -- (A.+);
+\draw (A.out) -- (T.B |- A.out) -- (T.B);
+\draw (T.E) -- (F) node[circ]{} -- (O) node[ocirc,label=right:$u_o$]{} to[R,l={\shortstack{$R_L$\\$200\,\Omega$}}] (12,0) node[ground]{};
+\draw (9.4,0) node[ground]{} to[R,l_={$R_2=10\,\mathrm{k}\Omega$}] (9.4,1.6) to[potentiometer,name=RP,l_={$R_P=50\,\mathrm{k}\Omega$}] (9.4,3.75) to[R,l_={$R_3=10\,\mathrm{k}\Omega$}] (F);
+\draw (A.-) -- ++(-.3,0) coordinate (E) -- (E |- 0,-.55) -- (8.35,-.55) |- (RP.wiper);
 \end{circuitikz}

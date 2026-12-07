@@ -1,14 +1,20 @@
-% 使用内置电气元件恢复原题图。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[npn] (T) at (5,2.6) {$T$};
-\draw (0,2.6) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1=10\,\mu\mathrm F$}] (2.5,2.6) node[circ]{} -- (T.B);
-\draw (2.5,2.6) to[R,l_={$R_{B1}\ 510\,\mathrm k\Omega$}] (2.5,5) node[circ]{} -- (T.C |- 0,5) node[circ]{};
-\draw (4,5) -- (4,5.4) node[above] {$+V_{CC}=15\,\mathrm V$};
-\draw (T.C |- 0,5) to[R,l={$R_C\ 3\,\mathrm k\Omega$}] (T.C |- 0,3.6) node[circ]{} -- (T.C);
-\draw (2.5,2.6) to[R,l_={$R_{B2}\ 91\,\mathrm k\Omega$}] (2.5,0) -- (T.E |- 0,0) node[circ]{} node[ground]{};
-\draw (T.E) -- (T.E |- 0,1.7) node[circ]{} to[R,l_={$R_E\ 1\,\mathrm k\Omega$}] (T.E |- 0,0);
-\draw (T.E |- 0,1.7) -- (7,1.7) to[C,l={$C_E\ 22\,\mu\mathrm F$}] (7,0) node[circ]{} -- (T.E |- 0,0);
-\draw (T.C |- 0,3.6) to[C,l={$C_2=100\,\mu\mathrm F$}] (9,3.6) node[circ]{} -- (12.1,3.6) node[ocirc,label=right:$u_o$]{};
-\draw (9,3.6) to[R,l={$R_L\ 4.7\,\mathrm k\Omega$}] (9,0) node[circ]{} -- (7,0);
-\draw (11.6,3.6) node[circ]{} to[C,l={$C_L\ 2.2\,\mathrm{nF}$}] (11.6,0) -- (9,0);
+% 题2：分压偏置共射极放大器，保留发射极旁路及输出并联负载。
+\begin{circuitikz}[exam analog]
+\node[npn,anchor=B] (T) at (5.65,3.1) {};
+\node[right] at (T.center) {$T$};
+\coordinate (C) at (T.C |- 0,4.05);
+\coordinate (E) at (T.E |- 0,2.13);
+\coordinate (G) at (T.E |- 0,0);
+\coordinate (P) at (T.C |- 0,5.65);
+\coordinate (B) at (3.1,3.1);
+\draw (0,3.1) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1=10\,\mu\mathrm F$}] (B) node[circ]{} -- (T.B);
+\draw (B) to[R,l={\shortstack{$R_{B1}$\\$510\,\mathrm{k}\Omega$}}] (3.1,5.65) node[circ]{} -- (P) node[circ]{};
+\draw (4.6,5.65) -- (4.6,5.9) node[above] {$+V_{CC}=15\,\mathrm V$};
+\draw (P) to[R,l_={\shortstack{$R_C$\\$3\,\mathrm{k}\Omega$}}] (C) node[circ]{} -- (T.C);
+\draw (B) to[R,l_={\shortstack{$R_{B2}$\\$91\,\mathrm{k}\Omega$}}] (3.1,0) -- (G) node[circ]{} node[ground]{};
+\draw (T.E) -- (E) node[circ]{} to[R,l_={\shortstack{$R_E$\\$1\,\mathrm{k}\Omega$}}] (G);
+\draw (E) -- (8.1,2.13) to[C,l={\shortstack{$C_E$\\$22\,\mu\mathrm F$}}] (8.1,0) node[circ]{} -- (G);
+\draw (C) to[C,l={$C_2=100\,\mu\mathrm F$}] (10.2,4.05) node[circ]{} -- (11.95,4.05) node[circ]{} -- (12.65,4.05) node[ocirc,label=right:$u_o$]{};
+\draw (10.2,4.05) to[R,l={\shortstack{$R_L$\\$4.7\,\mathrm{k}\Omega$}}] (10.2,0) node[circ]{} -- (8.1,0);
+\draw (11.95,4.05) to[C,l={\shortstack{$C_L$\\$2.2\,\mathrm{nF}$}}] (11.95,0) -- (10.2,0);
 \end{circuitikz}
