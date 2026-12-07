@@ -1,11 +1,18 @@
-% 原题图的原生元件重绘。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[npn] (T) at (5.6,2) {$T$};
-\draw (T.C) -- (T.C |- 0,3.1) node[circ]{} to[R,l={$R_C$}] (T.C |- 0,4.8) node[circ]{} -- (9,4.8) node[ocirc,label=right:$+V_{CC}$]{};
-\draw (T.C |- 0,4.8) -- (3,4.8) to[R,l={$R_B$}] (3,2) node[circ]{} -- (T.B);
-\draw (T.E) -- (T.E |- 0,0) node[ground]{} node[circ]{};
-\draw (0,0) to[V,v^<={$u_s$}] (0,1.1) to[R,l={$R_s$}] (0,2) to[C,l={$C_1$}] (3,2);
-\node at (1.85,2.27) {$+$}; \node at (.6,1.65) {$+$}; \node at (.6,.85) {$u_i$}; \node at (.6,.15) {$-$};
-\draw (T.C |- 0,3.1) to[C,l={$C_2$}] (8.4,3.1) to[R,l={$R_L$}] (8.4,0) -- (0,0);
-\node at (6.82,3.38) {$+$}; \node[right] at (9.2,2.7) {$+$};\node[right] at (9.2,1.55) {$u_o$};\node[right] at (9.2,.4) {$-$};
+% 2025 模电题2：共射极放大器；沿原图布置基极偏置、集电极和负载支路。
+\begin{circuitikz}[exam analog]
+\node[npn,anchor=B] (T) at (4.6,1.95) {};
+\node[right] at (T.center) {$T$};
+\coordinate (B) at (2.6,1.95);
+\coordinate (G) at (T.E |- 0,0);
+\coordinate (C) at (T.C |- 0,2.8);
+\coordinate (P) at (T.C |- 0,3.95);
+\draw (0,0) to[V,v^<={$u_s$}] (0,.87) to[R,l={$R_s$}] (0,1.95) to[C,name=Cin,l={$C_1$}] (B) node[circ]{} -- (T.B);
+\node[above right=3pt and 4pt,inner sep=1pt] at (Cin.center) {$+$};
+\node[right] at (.35,1.6) {$+$}; \node[right] at (.35,1.0) {$u_i$};
+\draw (B) to[R,l={$R_B$}] (2.6,3.95) -- (P) node[circ]{} -- (8,3.95) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (P) to[R,l_={$R_C$}] (C) node[circ]{} -- (T.C);
+\draw (T.E) -- (G) node[circ]{} node[ground]{};
+\draw (C) to[C,name=Cout,l={$C_2$}] (7.7,2.8) to[R,l_={$R_L$}] (7.7,0) -- (G) -- (0,0);
+\node[above left=3pt and 4pt,inner sep=1pt] at (Cout.center) {$+$};
+\node[right] at (8.65,2.55) {$+$}; \node[right] at (8.65,1.4) {$u_o$}; \node[right] at (8.65,.2) {$-$};
 \end{circuitikz}

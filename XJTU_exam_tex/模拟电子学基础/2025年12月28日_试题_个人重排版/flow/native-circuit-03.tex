@@ -1,12 +1,21 @@
-% 原题图的原生元件重绘。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[nmosd] (T) at (6.1,2.8) {$T$};
-\draw (T.D) -- (T.D |- 0,5) node[circ]{} -- (9.1,5) node[ocirc,label=right:{$+V_{DD}=+20\,\mathrm V$}]{};
-\draw (T.D |- 0,5) -- (3.7,5) to[R,l={$R_{G1}=2\,\mathrm M\Omega$}] (3.7,1.6) node[circ]{} to[R,l={$R_{G2}=500\,\mathrm k\Omega$}] (3.7,0) -- (9.1,0);
-\draw (0,2.8) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (2,2.8) node[circ]{} -- (3.35,2.8) to[short] (4.05,2.8) -- (T.G);
-\node at (1.28,3.05) {$+$};
-\draw (2,2.8) -- (2,1.6) to[R,l_={$R_G=1\,\mathrm M\Omega$}] (3.7,1.6);
-\draw (T.S) -- (T.S |- 0,1.9) node[circ]{} to[R,l_={$R_S=10\,\mathrm k\Omega$}] (T.S |- 0,0) node[circ]{} node[ground]{};
-\draw (T.S |- 0,1.9) to[C,l={$C_2$}] (9.1,1.9) to[R,l_={$R_L=10\,\mathrm k\Omega$}] (9.1,0);
-\node at (7.1,2.16) {$+$}; \node[right] at (9.85,1.65) {$+$};\node[right] at (9.85,.95) {$u_o$};\node[right] at (9.85,.2) {$-$};
+% 题3：保留原图中偏置支路与栅极线的跨线关系；R_G 从输入端接到分压节点。
+\begin{circuitikz}[exam analog]
+\node[nigfetd,anchor=G] (T) at (5.45,2.65) {};
+\node[right=2pt] at (T.center) {$T$};
+\coordinate (P) at (T.D |- 0,4.7);
+\coordinate (S) at (T.S |- 0,1.8);
+\coordinate (G) at (T.S |- 0,0);
+\node[jump crossing] (J) at (3.25,2.65) {};
+\draw (0,2.65) node[ocirc,label=left:$u_i$]{} to[C,name=Cin,l={$C_1$}] (1.25,2.65) node[circ]{} -- (J.west);
+\draw (J.east) -- (T.G);
+\node[above right=3pt and 4pt,inner sep=1pt] at (Cin.center) {$+$};
+\draw (3.25,4.7) -- (P) node[circ]{} -- (8.8,4.7) node[ocirc,label=right:{$+V_{DD}=+20\,\mathrm V$}]{};
+\draw (3.25,4.7) to[R,l_={$R_{G1}=2\,\mathrm M\Omega$}] (J.north);
+\draw (J.south) -- (3.25,1.45) node[circ]{} to[R,l_={$R_{G2}=500\,\mathrm k\Omega$}] (3.25,0) -- (G) node[circ]{} node[ground]{};
+\draw (1.25,2.65) -- (1.25,1.45) to[R,l={$R_G=1\,\mathrm M\Omega$}] (3.25,1.45);
+\draw (P) -- (T.D);
+\draw (T.S) -- (S) node[circ]{} to[R,l_={$R_S=10\,\mathrm k\Omega$}] (G);
+\draw (S) to[C,name=Cout,l={$C_2$}] (9.25,1.8) to[R,l_={$R_L=10\,\mathrm k\Omega$}] (9.25,0) -- (G);
+\node[above left=3pt and 4pt,inner sep=1pt] at (Cout.center) {$+$};
+\node[right] at (10.65,1.6) {$+$};\node[right] at (10.65,.9) {$u_o$};\node[right] at (10.65,.15) {$-$};
 \end{circuitikz}

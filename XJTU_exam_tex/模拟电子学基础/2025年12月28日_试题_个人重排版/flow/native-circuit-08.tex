@@ -1,22 +1,40 @@
-% 原题图的原生元件重绘。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[op amp] (A1) at (4.1,2.35) {$A_1$};
-\node[op amp] (A2) at (8.15,2.35) {$A_2$};
-\node[op amp] (A3) at (12.15,2.35) {$A_3$};
-\node[op amp] (A4) at (17,2.35) {$A_4$};
-\draw (A1.out) -- (5.2,2.35) node[circ,label=below:$u_{o1}$]{} -- (5.2,4.85) -- (0,4.85) to[R,l_={$R$}] (0,3.35) to[C,l_={$C$}] (0,0 |- A1.+) node[circ]{} -- (1.55,0 |- A1.+) node[circ]{} -- (A1.+);
-\draw (0,0 |- A1.+) to[C,l_={$C$}] (0,0) -- (1.55,0) node[ground]{} -- (3,0);
-\draw (1.55,0 |- A1.+) to[R,l={$R$}] (1.55,0);
-\draw (3,4.85) node[circ]{} to[thermistor,l={$R_t$}] (3,0 |- A1.-) node[circ]{} -- (A1.-);
-\draw (3,0 |- A1.-) to[R,l_={$R_1$}] (3,0);
-\draw (5.2,2.35) to[R,l={$R_2\ 10\,\mathrm k\Omega$}] (6.95,2.35) -- (6.95,0 |- A2.-) node[circ]{} -- (A2.-);
-\draw (A2.out) -- (9.2,2.35) node[circ,label=below:$u_{o2}$]{} -- (9.2,4.2) to[R,l_={$R_3\ 10\,\mathrm k\Omega$}] (6.95,4.2) -- (6.95,0 |- A2.-);
-\draw (A2.+) -| (7.1,1.05) to[R,l_={$R_4\ 5.1\,\mathrm k\Omega$}] (7.1,0) node[ground]{};
-\draw (9.2,2.35) to[R,l={$R_5\ 10\,\mathrm k\Omega$}] (10.95,2.35) |- (A3.-);
-\draw (A3.+) -| (11.05,1.05) to[R,l_={$R_6\ 10\,\mathrm k\Omega$}] (11.05,0) node[ground]{};
-\draw (A3.out) to[R,l={$R_7\ 1\,\mathrm k\Omega$}] (14.2,2.35) node[circ,label=above:$u_{o3}$]{} to[R,l={$R_8\ 10\,\mathrm k\Omega$}] (15.8,2.35) -- (15.8,0 |- A4.-) node[circ]{} -- (A4.-);
-\draw (14.2,2.35) to[zzD,l_={$D_Z$}] (14.2,0) node[ground]{};
-\draw (A4.out) -- (18.1,2.35) node[circ]{} -- (18.7,2.35) node[ocirc,label=below:$u_{o4}$]{};
-\draw (18.1,2.35) -- (18.1,4.2) to[C,l_={$C_1$}] (15.8,4.2) -- (15.8,0 |- A4.-);
-\draw (A4.+) -| (15.95,1.05) to[R,l_={$R_9\ 10\,\mathrm k\Omega$}] (15.95,0) node[ground]{};
+% 题8：四级运放按原图逐级降低高度，文氏桥和反馈网络保留原接线。
+\begin{circuitikz}[exam analog]
+\node[op amp,anchor=out] (A1) at (4.2,2.65) {};
+\node[op amp,anchor=out] (A2) at (8.35,2.25) {};
+\node[op amp,anchor=out] (A3) at (12.15,1.85) {};
+\node[op amp,anchor=out] (A4) at (18.7,1.45) {};
+\foreach \i in {1,2,3,4}{\node at (A\i.center) {$A_\i$};}
+\coordinate (O1) at (4.35,0 |- A1.out);
+\coordinate (O2) at (8.5,0 |- A2.out);
+\coordinate (O3) at (13.9,0 |- A3.out);
+\coordinate (O4) at (18.85,0 |- A4.out);
+\coordinate (FB1) at (2.0,4.8);
+\coordinate (M1) at (2.0,0 |- A1.-);
+\coordinate (P1) at (0,0 |- A1.+);
+\node[jump crossing] (X) at (2.0,0 |- A1.+) {};
+% 文氏桥：串联 RC、并联 RC，正反馈输入；Rt/R1 是负反馈分压器。
+\draw (O1) -- (4.35,4.8) -- (FB1) node[circ]{} -- (0,4.8) to[R,l_={$R$}] (0,3.65) to[C,l_={$C$}] (P1) node[circ]{} -- (1.0,0 |- P1) node[circ]{} -- (X.west);
+\draw (X.east) -- (A1.+);
+\draw (P1) to[C,l_={$C$}] (0,.4) -- (1,.4) node[circ]{} -- (2,.4);
+\draw (1,0 |- P1) to[R,l_={$R$}] (1,.4) node[ground]{};
+\draw (FB1) to[thermistor,l={$R_t$}] (M1) node[circ]{} -- (A1.-);
+\draw (M1) -- (X.north); \draw (X.south) to[R,l={$R_1$}] (2,.4);
+\draw (A1.out) -- (O1) node[circ,label=below:$u_{o1}$]{};
+% 第二级反相比例放大器。
+\coordinate (S2) at (6.1,0 |- A2.-);
+\draw (O1) to[R,l={$R_2\ 10\,\mathrm k\Omega$}] (S2 |- O1) -- (S2) node[circ]{} -- (A2.-);
+\draw (A2.out) -- (O2) node[circ,label=below:$u_{o2}$]{} -- (8.5,3.85) to[R,l_={$R_3\ 10\,\mathrm k\Omega$}] (6.1,3.85) -- (S2);
+\draw (A2.+) -- ++(-.12,0) coordinate (R4top) to[R,l_={$R_4\ 5.1\,\mathrm k\Omega$}] (R4top |- 0,.05) node[ground]{};
+% 第三级比较及双向稳压限幅。
+\draw (O2) to[R,l={$R_5\ 10\,\mathrm k\Omega$}] (A3.- |- O2) -- (A3.-);
+\draw (A3.+) -- ++(-.12,0) coordinate (R6top) to[R,l_={$R_6\ 10\,\mathrm k\Omega$}] (R6top |- 0,-.25) node[ground]{};
+\draw (A3.out) to[R,l_={$R_7\ 1\,\mathrm k\Omega$}] (O3) node[circ,label=above:$u_{o3}$]{};
+\draw (O3) to[tvsD,l_={$D_Z$}] (13.9,-.55) node[ground]{};
+% 第四级积分器。
+\coordinate (S4) at (15.7,0 |- A4.-);
+\draw (O3) to[R,l_={$R_8\ 10\,\mathrm k\Omega$}] (S4 |- O3) -- (S4) node[circ]{} -- (A4.-);
+\draw (A4.out) -- (O4) node[circ,label=below:$u_{o4}$]{} -- (19.3,0 |- O4) node[ocirc]{};
+\draw (O4) -- (18.85,3.25) to[C,l_={$C_1$}] (15.7,3.25) -- (S4);
+\draw (A4.+) -- ++(-.12,0) coordinate (R9top) to[R,l={$R_9\ 10\,\mathrm k\Omega$}] (R9top |- 0,-.85) node[ground]{};
 \end{circuitikz}
