@@ -1,6 +1,6 @@
 % 按原图核对元件、方向及连接。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,0) to[V,invert,l={$12\,\mathrm V$}] (0,2) to[R,l={$1\,\Omega$}] (1.6,2) to[nos,l={$S\ (t=0)$}] (3,2) -- (3.7,2) node[circ]{} to[L,l={$1\,\mathrm H$}] (5.5,2) to[R,l={$2\,\Omega$}] (5.5,0) -- (0,0);
+\draw (0,0) to[V,v^<={$12\,\mathrm V$}] (0,2) to[R,l={$1\,\Omega$}] (1.6,2) to[nos,l={$S\ (t=0)$}] (3,2) -- (3.7,2) node[circ]{} to[L,l={$1\,\mathrm H$}] (5.5,2) to[R,l={$2\,\Omega$}] (5.5,0) -- (0,0);
 \draw (3.7,2) to[C,l={$0.25\,\mathrm F$},-*] (3.7,0);
 \node[left] at (3.3,1.6) {$+$}; \node[left] at (3.3,1) {$u_C(t)$}; \node[left] at (3.3,.4) {$-$};
 \end{circuitikz}

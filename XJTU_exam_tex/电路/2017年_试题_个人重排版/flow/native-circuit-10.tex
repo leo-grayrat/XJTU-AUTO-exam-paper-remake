@@ -1,7 +1,7 @@
 % Native circuit topology, verified against the original figure.
 \begin{circuitikz}[scale=0.85,transform shape]
 \node[draw,minimum width=1.5cm,minimum height=2.6cm] (N) at (3,1) {$N$};
-\draw (0,0) to[V,invert,l={$4\,\mathrm V$}] (0,2) -- (1.0,2) node[ocirc]{} to[short,i>^={$I_1$}] (N.west |- 0,2);
+\draw (0,0) to[V,v^<={$4\,\mathrm V$}] (0,2) -- (1.0,2) node[ocirc]{} to[short,i>^={$I_1$}] (N.west |- 0,2);
 \draw (0,0) -- (1,0) node[ocirc]{} -- (N.west |- 0,0);
 \draw (6,2) -- (5,2) node[ocirc]{} to[short,i>^={$I_2$}] (N.east |- 0,2);
 \draw (N.east |- 0,0) -- (5,0) node[ocirc]{} -- (6,0) to[vR,l_={$R_L$}] (6,2);
