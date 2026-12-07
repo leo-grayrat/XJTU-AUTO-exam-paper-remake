@@ -1,0 +1,17 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[op amp] (A) at (3.1,2.5) {$A$};
+\node[npn] (T1) at (7.3,3.8) {$T_1$};
+\node[pnp,yscale=-1] (T2) at (7.3,1.0) {$T_2$};
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_i$]{} to[R,l={$R_1$}] (1.5,0 |- A.-) node[circ]{} -- (A.-);
+\draw (A.+) -| (1.85,1.25) node[ground]{};
+\draw (A.out) to[R,l={$R$}] (5.5,2.5) node[circ]{} |- (T1.B);
+\draw (5.5,2.5) |- (T2.B);
+\draw (T1.C) -- (T1.C |- 0,5.1) node[circ]{} -- (9.5,5.1) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (T2.C) -- (T2.C |- 0,-.3) node[circ]{} -- (9.5,-.3) node[ocirc,label=right:$-V_{EE}$]{};
+\draw (A.up) |- (T1.C |- 0,5.1); \draw (A.down) |- (T2.C |- 0,-.3);
+\draw (T1.E) -- (T1.E |- 0,2.5) node[circ]{} -- (T2.E);
+\draw (T1.E |- 0,2.5) -- (8.85,2.5) node[circ]{} -- (10.25,2.5) to[R,l={$R_L$}] (10.25,0) node[ground]{};
+\draw (8.85,2.5) -- (8.85,4.5) to[R,l_={$R_2$}] (1.5,4.5) -- (1.5,0 |- A.-);
+\node[right] at (11,2.15) {$+$}; \node[right] at (11,1.25) {$u_o$}; \node[right] at (11,.35) {$-$};
+\end{circuitikz}

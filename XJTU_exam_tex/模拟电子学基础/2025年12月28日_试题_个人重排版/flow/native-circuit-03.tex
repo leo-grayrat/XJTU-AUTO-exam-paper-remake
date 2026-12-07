@@ -1,0 +1,12 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[nmosd] (T) at (6.1,2.8) {$T$};
+\draw (T.D) -- (T.D |- 0,5) node[circ]{} -- (9.1,5) node[ocirc,label=right:$+V_{DD}=+20\,\mathrm V$]{};
+\draw (T.D |- 0,5) -- (3.7,5) to[R,l={$R_{G1}=2\,\mathrm M\Omega$}] (3.7,1.6) node[circ]{} to[R,l={$R_{G2}=500\,\mathrm k\Omega$}] (3.7,0) -- (9.1,0);
+\draw (0,2.8) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (2,2.8) node[circ]{} -- (3.35,2.8) to[short] (4.05,2.8) -- (T.G);
+\node at (1.28,3.05) {$+$};
+\draw (2,2.8) -- (2,1.6) to[R,l_={$R_G=1\,\mathrm M\Omega$}] (3.7,1.6);
+\draw (T.S) -- (T.S |- 0,1.9) node[circ]{} to[R,l_={$R_S=10\,\mathrm k\Omega$}] (T.S |- 0,0) node[circ]{} node[ground]{};
+\draw (T.S |- 0,1.9) to[C,l={$C_2$}] (9.1,1.9) to[R,l_={$R_L=10\,\mathrm k\Omega$}] (9.1,0);
+\node at (7.1,2.16) {$+$}; \node[right] at (9.85,1.65) {$+$};\node[right] at (9.85,.95) {$u_o$};\node[right] at (9.85,.2) {$-$};
+\end{circuitikz}

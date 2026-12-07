@@ -1,0 +1,13 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[npn] (T1) at (3.5,2.7) {$T_1$};
+\node[npn,xscale=-1] (T2) at (6.5,2.7) {$T_2$};
+\draw (T1.C) to[R,l_={$R_C$}] (T1.C |- 0,5) -- (5,5) node[circ]{} -- (T2.C |- 0,5) to[R,l_={$R_C$}] (T2.C |- 0,3.6) node[circ]{} -- (T2.C);
+\draw (5,5) -- (5,5.7) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (0,2.7) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_B$}] (T1.B);
+\draw (10,2.7) node[ocirc,label=right:$u_{i2}$]{} to[R,l_={$R_B$}] (T2.B);
+\draw (T2.C |- 0,3.6) to[C,l={$C$}] (10,3.6) node[ocirc,label=right:$u_o$]{};
+\node at (8.1,3.88) {$+$};
+\draw (T2.E) -- (T2.E |- 0,1.35) to[potentiometer,name=RW,l_={$R_w$}] (T1.E |- 0,1.35) -- (T1.E);
+\draw (RW.wiper) to[R,l={$R_E$}] (RW.wiper |- 0,-.45) node[ocirc,label=right:$-V_{EE}$]{};
+\end{circuitikz}

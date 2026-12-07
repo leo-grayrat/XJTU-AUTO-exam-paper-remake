@@ -1,0 +1,22 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[op amp] (A1) at (4.1,2.35) {$A_1$};
+\node[op amp] (A2) at (8.15,2.35) {$A_2$};
+\node[op amp] (A3) at (12.15,2.35) {$A_3$};
+\node[op amp] (A4) at (17,2.35) {$A_4$};
+\draw (A1.out) -- (5.2,2.35) node[circ,label=below:$u_{o1}$]{} -- (5.2,4.85) -- (0,4.85) to[R,l_={$R$}] (0,3.35) to[C,l_={$C$}] (0,0 |- A1.+) node[circ]{} -- (1.55,0 |- A1.+) node[circ]{} -- (A1.+);
+\draw (0,0 |- A1.+) to[C,l_={$C$}] (0,0) -- (1.55,0) node[ground]{} -- (3,0);
+\draw (1.55,0 |- A1.+) to[R,l={$R$}] (1.55,0);
+\draw (3,4.85) node[circ]{} to[thermistor,l={$R_t$}] (3,0 |- A1.-) node[circ]{} -- (A1.-);
+\draw (3,0 |- A1.-) to[R,l_={$R_1$}] (3,0);
+\draw (5.2,2.35) to[R,l={$R_2\ 10\,\mathrm k\Omega$}] (6.95,2.35) -- (6.95,0 |- A2.-) node[circ]{} -- (A2.-);
+\draw (A2.out) -- (9.2,2.35) node[circ,label=below:$u_{o2}$]{} -- (9.2,4.2) to[R,l_={$R_3\ 10\,\mathrm k\Omega$}] (6.95,4.2) -- (6.95,0 |- A2.-);
+\draw (A2.+) -| (7.1,1.05) to[R,l_={$R_4\ 5.1\,\mathrm k\Omega$}] (7.1,0) node[ground]{};
+\draw (9.2,2.35) to[R,l={$R_5\ 10\,\mathrm k\Omega$}] (10.95,2.35) |- (A3.-);
+\draw (A3.+) -| (11.05,1.05) to[R,l_={$R_6\ 10\,\mathrm k\Omega$}] (11.05,0) node[ground]{};
+\draw (A3.out) to[R,l={$R_7\ 1\,\mathrm k\Omega$}] (14.2,2.35) node[circ,label=above:$u_{o3}$]{} to[R,l={$R_8\ 10\,\mathrm k\Omega$}] (15.8,2.35) -- (15.8,0 |- A4.-) node[circ]{} -- (A4.-);
+\draw (14.2,2.35) to[zzD,l_={$D_Z$}] (14.2,0) node[ground]{};
+\draw (A4.out) -- (18.1,2.35) node[circ]{} -- (18.7,2.35) node[ocirc,label=below:$u_{o4}$]{};
+\draw (18.1,2.35) -- (18.1,4.2) to[C,l_={$C_1$}] (15.8,4.2) -- (15.8,0 |- A4.-);
+\draw (A4.+) -| (15.95,1.05) to[R,l_={$R_9\ 10\,\mathrm k\Omega$}] (15.95,0) node[ground]{};
+\end{circuitikz}

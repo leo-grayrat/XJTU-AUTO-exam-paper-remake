@@ -1,0 +1,22 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[mixer] (M1) at (2,3.3) {};
+\node[mixer] (M2) at (2,.8) {};
+\node[op amp] (A1) at (7,2.25) {$A_1$};
+\node[op amp] (A2) at (12.6,2.25) {$A_2$};
+\node[mixer] (M3) at (12.6,4.9) {};
+\draw (0,3.3) node[ocirc,label=left:$u_{i1}$]{} -- (.9,3.3) node[circ]{} -- (M1.west);
+\draw (.9,3.3) |- (2,4.1) -- (M1.north);
+\draw (0,.8) node[ocirc,label=left:$u_{i2}$]{} -- (.9,.8) node[circ]{} -- (M2.west);
+\draw (.9,.8) |- (2,0) -- (M2.south);
+\draw (M1.east) to[R,l={$R_1\ 100\,\mathrm k\Omega$}] (5.2,3.3) node[circ]{} -- (5.2,0 |- A1.-) node[circ]{} -- (A1.-);
+\draw (M2.east) to[R,l_={$R_2\ 100\,\mathrm k\Omega$}] (5.2,.8) -- (5.2,0 |- A1.-);
+\draw (A1.+) -| (5.7,.4) to[R,l={$R_3$}] (5.7,-.7) node[ground]{};
+\draw (A1.out) -- (8.1,2.25) node[circ]{} -- (8.1,4.5) to[R,l_={$R_4\ 100\,\mathrm k\Omega$}] (5.2,4.5) -- (5.2,3.3);
+\draw (8.1,2.25) to[R,l={$R_5\ 100\,\mathrm k\Omega$}] (10.9,2.25) -- (10.9,0 |- A2.-) node[circ]{} -- (A2.-);
+\draw (A2.+) -| (11.3,.5) to[R,l={$R_7$}] (11.3,-.7) node[ground]{};
+\draw (A2.out) -- (14,2.25) node[circ]{} -- (14.6,2.25) node[ocirc,label=right:$u_o$]{};
+\draw (14,2.25) -- (14,4.9) node[circ]{} -- (M3.east);
+\draw (14,4.9) |- (12.6,5.65) -- (M3.north);
+\draw (M3.west) -- (10.9,4.9) to[R,l_={$R_6\ 100\,\mathrm k\Omega$}] (10.9,0 |- A2.-);
+\end{circuitikz}

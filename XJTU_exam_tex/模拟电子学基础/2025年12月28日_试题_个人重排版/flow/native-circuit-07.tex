@@ -1,0 +1,15 @@
+% 原题图的原生元件重绘。
+\begin{circuitikz}[scale=0.85,transform shape]
+\node[npn,rotate=90] (T) at (3.1,4) {};
+\node[above] at (3.1,4.75) {$T$};
+\node[op amp,xscale=-1] (A) at (4.05,1.7) {$A$};
+\draw (0,0 |- T.C) node[ocirc]{} -- (T.C);
+\draw (T.E) to[short,i>^={$I_E$}] (5.9,0 |- T.E) node[circ]{} -- (8.45,0 |- T.E) node[circ]{} to[short,i>^={$I_O$}] (11,0 |- T.E) to[R,l={$R_L$}] (11,0) -- (0,0) node[ocirc]{};
+\draw (A.out) -- (T.B |- A.out) to[short,i>^={$I_B$}] (T.B);
+\draw (5.9,0 |- T.E) to[R,l={$R_3$}] (5.9,.95) node[circ]{} to[zD,invert,l_={$D_Z\quad U_Z$}] (5.9,0);
+\draw (A.+) -| (5.9,.95);
+\draw (8.45,0) node[circ]{} to[R,l_={$R_2$}] (8.45,1.55) to[potentiometer,name=RP,l_={$R_1$}] (8.45,0 |- T.E);
+\draw (A.-) -- (RP.wiper |- A.-) -- (RP.wiper);
+\node[ground] at (5.9,0) {};
+\foreach \x/\u in {0/U_I,11/U_O}{\node at (\x+.45,3.5) {$+$};\node at (\x+.45,1.8) {$\u$};\node at (\x+.45,.35) {$-$};}
+\end{circuitikz}
