@@ -9,6 +9,9 @@
 \ExamParagraph{\textbf{说明：}取室温\(U _{T} = 26\) mV，忽略未给出的晶体管交流输出电阻与寄生参数。输出电阻均在撤去负载、独立输入源置零后求取。}
 \ExamHeading{\textbf{一、稳压管电路}}
 \ExamParagraph{考点：分段模型与节点电压}
-\ExamParagraph{先假设截止，则\(u _{o} = u _{i} R _{L} /( R + R _{L} ) = 5 u _{i} /6\)。截止成立条件为\(u _{i} \le 1 . 5\) V；超过此值时用击穿}
-\ExamBlock{\resizebox{\ifdim 378.546bp>\linewidth\linewidth\else 378.546bp\fi}{!}{\input{flow/block-01-02.tex}}}
+\ExamParagraph{先假设截止，则\(u _{o} = u _{i} R _{L} /( R + R _{L} ) = 5 u _{i} /6\)。截止成立条件为\(u _{i} \le 1 . 5\) V；超过此值时用击穿模型：}
+\[
+\frac{u_i-u_o}{200}=\frac{u_o}{1000}+\frac{u_o-1.25}{5},\qquad
+u_o=\frac{u_i/200+1.25/5}{1/200+1/1000+1/5}.
+\]
 \ExamBlock{\resizebox{\ifdim 111.254bp>\linewidth\linewidth\else 111.254bp\fi}{!}{\input{flow/block-01-03.tex}}}
