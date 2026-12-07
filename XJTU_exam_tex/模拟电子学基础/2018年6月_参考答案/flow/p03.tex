@@ -2,21 +2,33 @@
 \ExamHeading{\textbf{三、深度负反馈}}
 \ExamParagraph{考点：反馈效果及其适用条件}
 \ExamParagraph{按常规稳定负反馈及主极点近似分析，选择\textbf{c、d、g、h}。}
-\ExamBlock{\resizebox{\ifdim 193.149bp>\linewidth\linewidth\else 193.149bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\[
+A_f=\frac{A}{1+AF},\qquad \frac{\mathrm dA_f/A_f}{\mathrm dA/A}=\frac{1}{1+AF}.
+\]
 \ExamParagraph{稳定的中频负反馈通常使增益下降、增益稳定性提高；常规主极点模型下带宽展宽，反馈环内的非线性失真受到抑制。\textbf{原题“必然”并非对任意频率、任意反馈结构都成立。}带宽与稳定性取决于环路频响，环外失真不会被此环路抑制。电压取样使输出电阻减小，电流取样使其增大；功耗没有固定变化方向。}
 \ExamHeading{\textbf{四、场效应管放大电路}}
 \ExamParagraph{考点：分压偏置、跨导与源极退化}
 \ExamParagraph{\textbf{1. 静态工作点。}采用饱和区平方律模型，栅极电流近似为零。}
-\ExamBlock{\resizebox{\ifdim 262.844bp>\linewidth\linewidth\else 262.844bp\fi}{!}{\input{flow/block-03-02.tex}}}
+\[
+V_G=15\frac{200}{510+200}=4.2254\,\mathrm V,\qquad U_{GS}=V_G-I_DR_S.
+\]
 \ExamParagraph{代入\(I _{D} = 0.05( U _{GS} - 2) ^{2}\)，选取\(U _{GS} > 2\,\mathrm{V}\) 的物理解，得}
-\ExamBlock{\resizebox{\ifdim 257.756bp>\linewidth\linewidth\else 257.756bp\fi}{!}{\input{flow/block-03-03.tex}}}
+\[
+\boxed{U_{GSQ}=2.2872\,\mathrm V,\quad I_{DQ}=4.124\,\mathrm{mA},\quad U_{DSQ}=6.876\,\mathrm V.}
+\]
 \ExamParagraph{其中\(U _{DSQ} = 15 - I _{D} ( R _{D} + R _{S} ) > U _{GSQ} - U _{GS ( th )}\)，满足饱和区条件。}
 \ExamParagraph{\textbf{2. 中频增益。}}
-\ExamBlock{\resizebox{\ifdim 339.599bp>\linewidth\linewidth\else 339.599bp\fi}{!}{\input{flow/block-03-04.tex}}}
+\[
+g_m=2K(U_{GSQ}-2)=28.72\,\mathrm{mS},\qquad \boxed{A_u=-g_m(R_D\parallel R_L)=-21.54.}
+\]
 \ExamParagraph{\textbf{3. 输入、输出电阻。}}
-\ExamBlock{\resizebox{\ifdim 223.033bp>\linewidth\linewidth\else 223.033bp\fi}{!}{\input{flow/block-03-05.tex}}}
+\[
+\boxed{R_i=R_{G1}\parallel R_{G2}=143.7\,\mathrm{k}\Omega,\qquad R_o\simeq1.5\,\mathrm{k}\Omega.}
+\]
 \ExamParagraph{\textbf{4. 拔掉}\(C _{S}\)\textbf{。}直流时电容本已开路，因此静态工作点不变；交流源极负反馈增强，}
-\ExamBlock{\resizebox{\ifdim 151.147bp>\linewidth\linewidth\else 151.147bp\fi}{!}{\input{flow/block-03-06.tex}}}
+\[
+A'_u=-\frac{g_m(R_D\parallel R_L)}{1+g_mR_S}\approx-1.49,
+\]
 \ExamParagraph{增益绝对值减小。}
 \ExamHeading{\textbf{五、运算电路}}
 \ExamParagraph{考点：虚短、虚断与非线性反馈}
@@ -26,6 +38,8 @@ u_+=\frac{R_2u_{i2}+R_1u_{i3}}{R_1+R_2},\qquad
 u_o=u_{i3}+\frac{R_2}{R_1}(u_{i2}-u_{i1}).
 \]
 \ExamParagraph{\textbf{2. 图（b）。}乘法器输出\(u_m=Ku_o^2\)，虚地节点满足\(u_{i4}/R_a+u_m/R_b=0\)，故}
-\ExamBlock{\resizebox{\ifdim 79.606bp>\linewidth\linewidth\else 79.606bp\fi}{!}{\input{flow/block-03-08.tex}}}
+\[
+\boxed{u_o^2=-\frac{R_b}{KR_a}u_{i4}.}
+\]
 \ExamParagraph{将乘法器输出视为理想电压源，\(R _{c}\)只改变支路电流，不改变上述关系。}
 \ExamParagraph{\textbf{3. 稳定支。}反相反馈要求小信号反馈斜率\(2 Ku _{o} > 0\)。当\(u _{i 4} = - 1\,\mathrm{V}\) 时，实数解要求\(K > 0\)，故稳定支取\textbf{正平方根}，\(u _{o} > 0\)。}

@@ -2,7 +2,9 @@
 \ExamHeading{\textbf{五、模拟运算电路}}
 \ExamParagraph{考点：模拟乘法器、求和电路与平方根反馈}
 \ExamParagraph{左侧两个乘法器构成平方器，分别输出\(ku_{i1}^2\)和\(ku_{i2}^2\)。\(A_1\)的输入电阻和反馈电阻等值，故其输出}
-\ExamBlock{\resizebox{\ifdim 101.934bp>\linewidth\linewidth\else 101.934bp\fi}{!}{\input{flow/block-03-02.tex}}}
+\[
+u_{A1}=-k(u_{i1}^2+u_{i2}^2).
+\]
 \ExamParagraph{右侧乘法器给反相端反馈\(ku_o^2\)。由\(A_2\)反相端虚地且两支路电阻等值，\(u_{A1}+ku_o^2=0\)。对非零输出，稳定负反馈要求\(2ku_o>0\)。因\(k>0\)，取正根：}
 \[u_o=\sqrt{u_{i1}^2+u_{i2}^2}.\]
 \ExamParagraph{电路实现平方和开方，即两个输入组成的二维向量的模。两输入同时为零时取零。}
@@ -12,10 +14,14 @@
 \ExamParagraph{从负载两端取样输出电压，反馈电流和输入电流在反相端同一点汇合。输出升高会抑制原来的上升趋势，故为\textbf{电压并联负反馈}。}
 \ExamParagraph{\textbf{2. 考点：闭环增益}}
 \ExamParagraph{深度负反馈下反相端近似虚地，列节点电流方程：}
-\ExamBlock{\resizebox{\ifdim 221.093bp>\linewidth\linewidth\else 221.093bp\fi}{!}{\input{flow/block-03-07.tex}}}
+\[
+\frac{u_i}{R_1}+\frac{u_o}{R_2}=0,\qquad \boxed{A_{uf}=\frac{u_o}{u_i}=-\frac{R_2}{R_1}=-10}.
+\]
 \ExamParagraph{\textbf{3. 考点：输出功率与效率}}
 \ExamParagraph{按理想乙类互补推挽模型，输出峰值\(U _{om} = 10\,\mathrm{V}\)，峰值电流\(I _{om} = U _{om} / R _{L} = 1.25\,\mathrm{A}\)。每侧电源的平均电流为\(I _{om} / \pi\)，故}
-\ExamBlock{\resizebox{\ifdim 341.737bp>\linewidth\linewidth\else 341.737bp\fi}{!}{\input{flow/block-03-09.tex}}}
+\[
+\boxed{P_O=\frac{U_{om}^2}{2R_L}=6.25\,\mathrm W,\quad P_V=\frac{2V_{CC}I_{om}}{\pi}\approx9.55\,\mathrm W,\quad \eta=\frac{P_O}{P_V}\approx65.45\%.}
+\]
 \ExamHeading{\textbf{七、串联型稳压电源}}
 \ExamParagraph{考点：反馈分压、调整管电流与功耗}
 \ExamParagraph{\textbf{1. 考点：稳压电源的组成}}
@@ -23,10 +29,14 @@
 \ExamParagraph{\textbf{2. 考点：输出调节范围}}
 \ExamParagraph{\textbf{勘误}按理想稳压模型求调节范围，\(6\,\mathrm{V}\) 为稳压管导通的边界。}
 \ExamParagraph{设滑片至\(R _{1}\)下端的电阻为\(x\)，\(0 \le x \le R _{1}\)。稳压时\(U _{-} = U _{+} = U _{Z}\)，故}
-\ExamBlock{\resizebox{\ifdim 204.681bp>\linewidth\linewidth\else 204.681bp\fi}{!}{\input{flow/block-03-12.tex}}}
+\[
+U_O=U_Z\frac{R_1+R_2}{R_2+x},\qquad \boxed{6\,\mathrm V\le U_O\le12\,\mathrm V}.
+\]
 \ExamParagraph{在下限处，\(R _{3}\)上压降趋于零。实际\(D _{Z}\)需要最小稳压电流，最低稳定输出会略高于\(6\,\mathrm{V}\)。}
 \ExamParagraph{\textbf{3. 考点：调整管功耗与基极电流}}
 \ExamParagraph{\(I_O=10/(100\,\Omega)=100\,\mathrm{mA}\)，取样支路电流为\(10/(4\,\mathrm{k}\Omega)=2.5\,\mathrm{mA}\)，基准支路电流为\((10-6)/(2\,\mathrm{k}\Omega)=2.0\,\mathrm{mA}\)。因后两个支路均由调整管发射极供电，}
-\ExamBlock{\resizebox{\ifdim 283.231bp>\linewidth\linewidth\else 283.231bp\fi}{!}{\input{flow/block-03-14.tex}}}
+\[
+I_E=104.5\,\mathrm{mA},\qquad I_B=\frac{I_E}{51}\approx2.049\,\mathrm{mA},\qquad I_C\approx102.45\,\mathrm{mA}.
+\]
 \ExamParagraph{按主功耗\(U_{CE}I_C\)估算，\(P_T\approx(15-10)\times0.10245=0.512\,\mathrm W\)。}
 \ExamParagraph{运放向基极提供电流，\(I_{A,o}\approx2.05\,\mathrm{mA}\)。若计入基极输入功耗，另加\(U_{BE}I_B\)。}
