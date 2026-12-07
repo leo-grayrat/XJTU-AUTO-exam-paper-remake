@@ -8,23 +8,35 @@
 \ExamParagraph{\textbf{八（4）}\(u _{o 3}\)取自稳压管限幅节点。波形从已建立振荡的向上过零点开始，令积分电容初始电压为零。}
 \ExamHeading{\textbf{一、硅稳压管稳压电路}}
 \ExamParagraph{考点：稳压管状态判别、分压和基尔霍夫电流定律}
-\ExamBlock{\resizebox{\ifdim 222.701bp>\linewidth\linewidth\else 222.701bp\fi}{!}{\input{flow/block-01-01.tex}}}
+\[
+I=\frac{U_I-U_O}{R},\qquad I_O=\frac{U_O}{R_L},\qquad I_Z=I-I_O.
+\]
 \ExamParagraph{假设稳压管截止，因\(R = R _{L} = 2\,\mathrm{k}\Omega\)，输出为\(U _{I} /2\)。若该值超过\(8\,\mathrm{V}\)，再按击穿区\(U _{O} = 8\,\mathrm{V}\) 计算。}
 \ExamParagraph{\textbf{1. 考点：稳压管击穿状态}}
 \ExamParagraph{\(U _{I} = 20\,\mathrm{V}\) 时，截止假设给出\(10\,\mathrm{V}\)\(> 8\,\mathrm{V}\)，故稳压管击穿。}
-\ExamBlock{\resizebox{\ifdim 244.364bp>\linewidth\linewidth\else 244.364bp\fi}{!}{\input{flow/block-01-03.tex}}}
+\[
+\boxed{U_O=8\,\mathrm V,\quad I_O=4\,\mathrm{mA},\quad I=6\,\mathrm{mA},\quad I_Z=2\,\mathrm{mA}.}
+\]
 \ExamParagraph{\textbf{2. 考点：稳压管截止状态}}
 \ExamParagraph{\(U _{I} = 15\,\mathrm{V}\) 时，分压为\(7.5\,\mathrm{V}\)\(< 8\,\mathrm{V}\)，稳压管截止。}
-\ExamBlock{\resizebox{\ifdim 207.402bp>\linewidth\linewidth\else 207.402bp\fi}{!}{\input{flow/block-01-05.tex}}}
+\[
+\boxed{U_O=7.5\,\mathrm V,\qquad I_O=I=3.75\,\mathrm{mA},\qquad I_Z=0.}
+\]
 \ExamHeading{\textbf{二、固定偏置共射放大电路}}
 \ExamParagraph{考点：静态工作点、小信号等效电路与交流负载线}
 \ExamParagraph{\textbf{1. 考点：静态偏置}}
 \ExamParagraph{\(C _{1} , C _{2}\)对直流开路。设晶体管在放大区，}
-\ExamBlock{\resizebox{\ifdim 412.048bp>\linewidth\linewidth\else 412.048bp\fi}{!}{\input{flow/block-01-07.tex}}}
+\[
+I_{BQ}=\frac{12-0.7}{300\,\mathrm{k}\Omega}=37.67\,\mu\mathrm A,\quad \boxed{I_{CQ}=1.883\,\mathrm{mA},\quad U_{CEQ}=12-I_{CQ}R_C=4.467\,\mathrm V.}
+\]
 \ExamParagraph{\textbf{2. 考点：输入输出电阻与电压增益}}
 \ExamParagraph{\(I _{EQ} = ( \beta + 1) I _{BQ}\)，故\(r _{be} = r_{bb'} + ( \beta + 1) U _{T} / I _{EQ} \approx 990\,\Omega\)。中频时\(C _{1} , C _{2}\)视为短路，计算输出电阻时移去\(R _{L}\)：}
-\ExamBlock{\resizebox{\ifdim 247.368bp>\linewidth\linewidth\else 247.368bp\fi}{!}{\input{flow/block-01-09.tex}}}
-\ExamBlock{\resizebox{\ifdim 294.554bp>\linewidth\linewidth\else 294.554bp\fi}{!}{\input{flow/block-01-10.tex}}}
+\[
+R_i=R_B\parallel r_{be}\approx\boxed{987\,\Omega},\qquad R_o=R_C=\boxed{4\,\mathrm{k}\Omega},
+\]
+\[
+A_u=-\frac{\beta(R_C\parallel R_L)}{r_{be}}\approx\boxed{-101},\qquad A_{us}=A_u\frac{R_i}{R_s+R_i}\approx\boxed{-67.0}.
+\]
 \ExamParagraph{\textbf{3. 考点：最大输出摆幅}}
 \ExamParagraph{交流负载为\(R_C\parallel R_L=2\,\mathrm{k}\Omega\)，到截止侧允许摆幅\(I_{CQ}(R_C\parallel R_L)=3.77\,\mathrm V\)。到饱和侧的摆幅为\(U_{CEQ}-U_{CE(\mathrm{sat})}\)，取\(U_{CE(\mathrm{sat})}\approx0.2\,\mathrm V\)时约为\(4.27\,\mathrm V\)。取较小值，得\(U_{om}\approx3.77\,\mathrm V\)。}
 \ExamParagraph{\textbf{4. 考点：截止失真与偏置调整}}

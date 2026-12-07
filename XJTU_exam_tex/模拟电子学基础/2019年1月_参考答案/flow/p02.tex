@@ -2,26 +2,42 @@
 \ExamHeading{\textbf{二、场效应管放大电路}}
 \ExamParagraph{考点：分压偏置与源极负反馈}
 \ExamParagraph{\textbf{1. 偏置电阻。}采用饱和区平方律模型，\(K\) 的单位为\(\mathrm{mA}/\mathrm{V}^2\)。}
-\ExamBlock{\resizebox{\ifdim 358.689bp>\linewidth\linewidth\else 358.689bp\fi}{!}{\input{flow/block-02-01.tex}}}
-\ExamBlock{\resizebox{\ifdim 185.262bp>\linewidth\linewidth\else 185.262bp\fi}{!}{\input{flow/block-02-02.tex}}}
+\[
+I_{DQ}=0.05(4.5-3)^2=0.1125\,\mathrm{mA},\quad V_G=4.5+0.1125\times5.1=5.07375\,\mathrm V.
+\]
+\[
+\boxed{R_{G1}=R_{G2}\left(\frac{V_{DD}}{V_G}-1\right)=3.7302\,\mathrm M\Omega.}
+\]
 \ExamParagraph{\(U _{DSQ} = 24 - 0.1125(5.1 + 5.1) = 22.8525\) V\(> 1.5\,\mathrm{V}\)，满足饱和区条件。}
 \ExamParagraph{\textbf{2. 两路增益。}\(u _{o 1}\)从源极输出，\(u _{o 2}\)从漏极输出。}
 \ExamParagraph{\(g _{m} = 2 K ( U _{GSQ} - U _{GS ( th )} ) = 0.15\) mS\(.\)}
 \ExamParagraph{由\(i _{d} = g _{m} ( u _{i} - i _{d} R _{S} )\) 得}
-\ExamBlock{\resizebox{\ifdim 299.152bp>\linewidth\linewidth\else 299.152bp\fi}{!}{\input{flow/block-02-03.tex}}}
+\[
+\boxed{A_{u1}=\frac{g_mR_S}{1+g_mR_S}=+0.4334,\qquad A_{u2}=-\frac{g_mR_D}{1+g_mR_S}=-0.4334.}
+\]
 \ExamHeading{\textbf{三、晶体管共射放大电路}}
 \ExamParagraph{考点：偏置、小信号增益与截止频率}
 \ExamParagraph{\textbf{1. 静态工作点。}}
-\ExamBlock{\resizebox{\ifdim 341.842bp>\linewidth\linewidth\else 341.842bp\fi}{!}{\input{flow/block-02-04.tex}}}
+\[
+I_{BQ}=\frac{12-0.7}{300\,\mathrm{k}\Omega}=37.667\,\mu\mathrm A,\quad \boxed{I_{CQ}=1.8833\,\mathrm{mA},\quad U_{CEQ}=4.4667\,\mathrm V.}
+\]
 \ExamParagraph{\textbf{2. 中频参数。}}
 \[
 r_{be}=r_{bb'}+(\beta+1)\frac{U_T}{I_{EQ}}=990.27\,\Omega.
 \]
-\ExamBlock{\resizebox{\ifdim 265.863bp>\linewidth\linewidth\else 265.863bp\fi}{!}{\input{flow/block-02-06.tex}}}
-\ExamBlock{\resizebox{\ifdim 347.555bp>\linewidth\linewidth\else 347.555bp\fi}{!}{\input{flow/block-02-07.tex}}}
+\[
+R_i=R_B\parallel r_{be}=987.0\,\Omega,\qquad R_o=4\,\mathrm{k}\Omega,
+\]
+\[
+A_u=-\frac{\beta(R_C\parallel R_L)}{r_{be}}=-100.98,\qquad A_{us}=A_u\frac{R_i}{R_s+R_i}=-67.03.
+\]
 \ExamParagraph{\textbf{3. 频率响应。}对\(u _{s} \to u _{o}\)：}
-\ExamBlock{\resizebox{\ifdim 334.805bp>\linewidth\linewidth\else 334.805bp\fi}{!}{\input{flow/block-02-08.tex}}}
+\[
+f_1=\frac1{2\pi(R_s+R_i)C_1}=10.70\,\mathrm{Hz},\qquad f_2=\frac1{2\pi(R_C+R_L)C_2}=1.989\,\mathrm{Hz}.
+\]
 \ExamParagraph{主导极点估算\(f _{L} \approx 10.7\,\mathrm{Hz}\)。合成两个极点，解}
 \ExamParagraph{\([1 + ( f _{1} / f _{L} ) ^{2} ][1 + ( f _{2} / f _{L} ) ^{2} ] = 2\)}
 \ExamParagraph{得\(f_L\approx11.1\,\mathrm{Hz}\)。若定义\(u_i\to u_o\)，则输入支路改用\(R_s=0\)，合成结果约为\(16.4\,\mathrm{Hz}\)。不能将两种传递函数的截止频率混用。}
-\ExamBlock{\resizebox{\ifdim 174.979bp>\linewidth\linewidth\else 174.979bp\fi}{!}{\input{flow/block-02-10.tex}}}
+\[
+\boxed{f_H=\frac1{2\pi C_L(R_C\parallel R_L)}=49.74\,\mathrm{kHz}.}
+\]

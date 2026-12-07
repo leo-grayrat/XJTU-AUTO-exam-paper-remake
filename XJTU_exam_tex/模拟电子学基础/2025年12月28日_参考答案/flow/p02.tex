@@ -3,25 +3,39 @@
 \ExamParagraph{考点：分压偏置、源极跟随与输入输出电阻}
 \ExamParagraph{\textbf{1. 考点：分压偏置与静态工作点}}
 \ExamParagraph{栅极直流电流近似为零，\(R _{G}\)上没有直流压降。故}
-\ExamBlock{\resizebox{\ifdim 306.314bp>\linewidth\linewidth\else 306.314bp\fi}{!}{\input{flow/block-02-02.tex}}}
+\[
+U_{GQ}=20\frac{500}{2000+500}=4.0\,\mathrm V,\qquad U_{SQ}=U_{GQ}-U_{GSQ}=4.2\,\mathrm V.
+\]
 \ExamParagraph{漏极直接接\(20\,\mathrm{V}\) 电源，因而}
-\ExamBlock{\resizebox{\ifdim 293.135bp>\linewidth\linewidth\else 293.135bp\fi}{!}{\input{flow/block-02-03.tex}}}
+\[
+\boxed{I_{DQ}=U_{SQ}/R_S=0.42\,\mathrm{mA},\qquad U_{DSQ}=20-U_{SQ}=15.8\,\mathrm V.}
+\]
 \ExamParagraph{\textbf{2. 考点：源极跟随器的中频性能}}
 \ExamParagraph{中频时\(R _{S} \parallel R _{L} = 5\,\mathrm{k}\Omega\)，由\(i _{d} = g _{m} ( u _{i} - u _{o} )\) 得}
-\ExamBlock{\resizebox{\ifdim 181.398bp>\linewidth\linewidth\else 181.398bp\fi}{!}{\input{flow/block-02-05.tex}}}
+\[
+\boxed{\dot A_u=\frac{g_m(R_S\parallel R_L)}{1+g_m(R_S\parallel R_L)}=\frac67\approx0.857}.
+\]
 \ExamParagraph{输入经\(R _{G}\)到达分压支路。将输入置零、移去\(R _{L}\)，从源极看入管子的等效电阻为\(1/ g _{m}\)。所以}
-\ExamBlock{\resizebox{\ifdim 338.782bp>\linewidth\linewidth\else 338.782bp\fi}{!}{\input{flow/block-02-06.tex}}}
+\[
+\boxed{R_i=R_G+(R_{G1}\parallel R_{G2})=1.40\,\mathrm M\Omega,\qquad R_o=R_S\parallel(1/g_m)\approx0.769\,\mathrm{k}\Omega.}
+\]
 \ExamHeading{\textbf{四、单端输出差分放大电路}}
 \ExamParagraph{考点：差模与共模半电路}
 \ExamParagraph{\textbf{1. 考点：对称直流偏置}}
 \ExamParagraph{滑片居中，每一侧的发射极串联\(R _{w} /2 = 100\,\Omega\)，共用\(R _{E}\)通过两管的发射极电流。两输入的直流分量取零，故}
-\ExamBlock{\resizebox{\ifdim 228.619bp>\linewidth\linewidth\else 228.619bp\fi}{!}{\input{flow/block-02-08.tex}}}
+\[
+I_{EQ}=\frac{V_{EE}-U_{BE}}{2R_E+R_w/2+R_B/(\beta+1)}\approx1.414\,\mathrm{mA}.
+\]
 \ExamParagraph{两管均有\(I_{CQ}=\beta I_{EQ}/(\beta+1)\approx1.400\,\mathrm{mA}\)。由右管集电极电压\(15-I_{CQ}R_C\)和发射极电压\(-I_{BQ}R_B-U_{BE}\)得\(I_{CQ}\approx1.400\,\mathrm{mA},\ U_{CEQ}\approx7.311\,\mathrm V\)。}
 \ExamParagraph{\textbf{2. 考点：差模与共模电压增益}}
 \ExamParagraph{取\(u _{id} = u _{i 1} - u _{i 2}\)、\(u _{ic} = ( u _{i 1} + u _{i 2} )/2\)，从右侧集电极取输出。\(r _{be} \approx 2.157\,\mathrm{k}\Omega\)。令}
-\ExamBlock{\resizebox{\ifdim 358.801bp>\linewidth\linewidth\else 358.801bp\fi}{!}{\input{flow/block-02-11.tex}}}
+\[
+Z_d=R_B+r_{be}+(\beta+1)R_w/2,\qquad Z_c=R_B+r_{be}+(\beta+1)(R_w/2+2R_E).
+\]
 \ExamParagraph{差模时滑片为交流地，右输入为\(- u _{id} /2\)。共模时两管同向变化，每一半电路中的公用\(R _{E}\)等效为\(2 R _{E}\)。因此}
-\ExamBlock{\resizebox{\ifdim 250.247bp>\linewidth\linewidth\else 250.247bp\fi}{!}{\input{flow/block-02-12.tex}}}
+\[
+\boxed{A_{ud}=\frac{\beta R_C}{2Z_d}\approx+22.63,\qquad A_{uc}=-\frac{\beta R_C}{Z_c}\approx-0.586.}
+\]
 \ExamParagraph{\textbf{3. 考点：差模与共模输入电阻}}
 \ExamParagraph{\textbf{勘误}明确共模输入电阻的端口定义。}
 \ExamParagraph{差模电阻按两输入端之间定义，\(R_{id}=2Z_d\approx26.51\,\mathrm{k}\Omega\)。共模电阻若按每端定义，\(R_{ic}=Z_c\approx1.023\,\mathrm{M}\Omega\)；若将两端并接、按共模源看到的总电流定义，\(R_{ic,\parallel}=Z_c/2\approx511.6\,\mathrm{k}\Omega\)。从单端集电极看出，\(R_o=6\,\mathrm{k}\Omega\)。}

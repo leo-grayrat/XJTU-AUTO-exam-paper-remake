@@ -3,12 +3,18 @@
 \ExamParagraph{考点：桥式整流、平均电压估算与故障判断}
 \ExamParagraph{\textbf{估算说明。}\(3.6\,\mathrm{W}\) 来自常用带载经验式，理想且纹波趋零时另按峰值估算。}
 \ExamParagraph{\textbf{1. 输出电流。}LM7812 正常稳压时\(U _{o} = 12\,\mathrm{V}\)，}
-\ExamBlock{\resizebox{\ifdim 102.483bp>\linewidth\linewidth\else 102.483bp\fi}{!}{\input{flow/block-04-01.tex}}}
+\[
+\boxed{I_L=12/20=0.60\,\mathrm A.}
+\]
 \ExamParagraph{\textbf{2. 稳压器耗散。}忽略静态电流时，通用式为}
-\ExamBlock{\resizebox{\ifdim 107.911bp>\linewidth\linewidth\else 107.911bp\fi}{!}{\input{flow/block-04-02.tex}}}
+\[
+\boxed{P\simeq(\overline U_1-12)\times0.60.}
+\]
 \ExamParagraph{1. 常用带载电容滤波经验式取\(\overline U_1\approx1.2U_2=18\,\mathrm V\)，则\(P\approx3.6\,\mathrm W\)。}
 \ExamParagraph{2. 理想二极管、理想电源内阻、滤波纹波趋零的极限为：}
-\ExamBlock{\resizebox{\ifdim 203.718bp>\linewidth\linewidth\else 203.718bp\fi}{!}{\input{flow/block-04-04.tex}}}
+\[
+\boxed{\overline U_1\to\sqrt2 U_2=21.21\,\mathrm V,\qquad P\to5.53\,\mathrm W.}
+\]
 \ExamParagraph{实际\(P\) 还取决于二极管压降、源内阻、纹波与稳压器静态电流。题目只给“电容足够大”，不能唯一确定精确平均输入电压；\(1.2 U _{2}\)不是该理想极限的必然值。}
 \ExamParagraph{\textbf{3. 典型故障。}}
 \ExamParagraph{‧\(13.5\,\mathrm{V}\)\(= 0.9 U _{2}\)：接近无电容滤波时全波整流的平均值，常见于\(C _{1}\)开路或滤波失效。}
