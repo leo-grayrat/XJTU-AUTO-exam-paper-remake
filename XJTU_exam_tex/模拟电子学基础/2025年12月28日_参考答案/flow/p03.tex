@@ -1,33 +1,32 @@
 % 原 PDF 第 3 页；复杂图、表和分式用局部可编辑坐标块保留。
 \ExamHeading{\textbf{五、模拟运算电路}}
 \ExamParagraph{考点：模拟乘法器、求和电路与平方根反馈}
-\ExamBlock{\resizebox{\ifdim 462.939bp>\linewidth\linewidth\else 462.939bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\ExamParagraph{左侧两个乘法器构成平方器，分别输出\(ku_{i1}^2\)和\(ku_{i2}^2\)。\(A_1\)的输入电阻和反馈电阻等值，故其输出}
 \ExamBlock{\resizebox{\ifdim 101.934bp>\linewidth\linewidth\else 101.934bp\fi}{!}{\input{flow/block-03-02.tex}}}
-\ExamBlock{\resizebox{\ifdim 484.89bp>\linewidth\linewidth\else 484.89bp\fi}{!}{\input{flow/block-03-03.tex}}}
-\ExamBlock{\resizebox{\ifdim 287.511bp>\linewidth\linewidth\else 287.511bp\fi}{!}{\input{flow/block-03-04.tex}}}
+\ExamParagraph{右侧乘法器给反相端反馈\(ku_o^2\)。由\(A_2\)反相端虚地且两支路电阻等值，\(u_{A1}+ku_o^2=0\)。对非零输出，稳定负反馈要求\(2ku_o>0\)。因\(k>0\)，取正根：}
+\[u_o=\sqrt{u_{i1}^2+u_{i2}^2}.\]
 \ExamParagraph{电路实现平方和开方，即两个输入组成的二维向量的模。两输入同时为零时取零。}
 \ExamHeading{\textbf{六、运放驱动的互补功率放大电路}}
 \ExamParagraph{考点：电压并联负反馈、闭环增益与乙类功率}
-\ExamBlock{\resizebox{\ifdim 98.749bp>\linewidth\linewidth\else 98.749bp\fi}{!}{\input{flow/block-03-05.tex}}}
+\ExamParagraph{\textbf{1. 考点：反馈类型}}
 \ExamParagraph{从负载两端取样输出电压，反馈电流和输入电流在反相端同一点汇合。输出升高会抑制原来的上升趋势，故为\textbf{电压并联负反馈}。}
-\ExamBlock{\resizebox{\ifdim 98.749bp>\linewidth\linewidth\else 98.749bp\fi}{!}{\input{flow/block-03-06.tex}}}
+\ExamParagraph{\textbf{2. 考点：闭环增益}}
 \ExamParagraph{深度负反馈下反相端近似虚地，列节点电流方程：}
 \ExamBlock{\resizebox{\ifdim 221.093bp>\linewidth\linewidth\else 221.093bp\fi}{!}{\input{flow/block-03-07.tex}}}
-\ExamBlock{\resizebox{\ifdim 131.476bp>\linewidth\linewidth\else 131.476bp\fi}{!}{\input{flow/block-03-08.tex}}}
+\ExamParagraph{\textbf{3. 考点：输出功率与效率}}
 \ExamParagraph{按理想乙类互补推挽模型，输出峰值\(U _{om} = 10\) V，峰值电流\(I _{om} = U _{om} / R _{L} = 1 . 25\) A。每侧电源的平均电流为\(I _{om} / \pi\)，故}
 \ExamBlock{\resizebox{\ifdim 341.737bp>\linewidth\linewidth\else 341.737bp\fi}{!}{\input{flow/block-03-09.tex}}}
 \ExamHeading{\textbf{七、串联型稳压电源}}
 \ExamParagraph{考点：反馈分压、调整管电流与功耗}
-\ExamBlock{\resizebox{\ifdim 131.476bp>\linewidth\linewidth\else 131.476bp\fi}{!}{\input{flow/block-03-10.tex}}}
+\ExamParagraph{\textbf{1. 考点：稳压电源的组成}}
 \ExamParagraph{调整环节为串联管\(T\)；放大环节为运放\(A\)；基准环节为\(R _{3} , D _{Z}\)；取样环节为\(R _{1} , R _{2}\)及\(R _{1}\)的滑动端。}
-\ExamBlock{\resizebox{\ifdim 120.567bp>\linewidth\linewidth\else 120.567bp\fi}{!}{\input{flow/block-03-11.tex}}}
+\ExamParagraph{\textbf{2. 考点：输出调节范围}}
 \ExamParagraph{\textbf{勘误}按理想稳压模型求调节范围，\(6\) V 为稳压管导通的边界。}
 \ExamParagraph{设滑片至\(R _{1}\)下端的电阻为\(x\)，\(0 \le x \le R _{1}\)。稳压时\(U _{-} = U _{+} = U _{Z}\)，故}
 \ExamBlock{\resizebox{\ifdim 204.681bp>\linewidth\linewidth\else 204.681bp\fi}{!}{\input{flow/block-03-12.tex}}}
 \ExamParagraph{在下限处，\(R _{3}\)上压降趋于零。实际\(D _{Z}\)需要最小稳压电流，最低稳定输出会略高于\(6\) V。}
-\ExamBlock{\resizebox{\ifdim 164.204bp>\linewidth\linewidth\else 164.204bp\fi}{!}{\input{flow/block-03-13.tex}}}
-\ExamParagraph{\(I _{O} = 10/(100 \Omega ) = 100\) mA，取样支路电流为\(10/(4\) k\(\Omega ) = 2 . 5\) mA，基准支路电流为\((10 - 6)/(2\) k\(\Omega ) =\)}
-\ExamParagraph{\(2 . 0\) mA。因后两个支路均由调整管发射极供电，}
+\ExamParagraph{\textbf{3. 考点：调整管功耗与基极电流}}
+\ExamParagraph{\(I_O=10/(100\,\Omega)=100\,\mathrm{mA}\)，取样支路电流为\(10/(4\,\mathrm{k}\Omega)=2.5\,\mathrm{mA}\)，基准支路电流为\((10-6)/(2\,\mathrm{k}\Omega)=2.0\,\mathrm{mA}\)。因后两个支路均由调整管发射极供电，}
 \ExamBlock{\resizebox{\ifdim 283.231bp>\linewidth\linewidth\else 283.231bp\fi}{!}{\input{flow/block-03-14.tex}}}
-\ExamBlock{\resizebox{\ifdim 310.7bp>\linewidth\linewidth\else 310.7bp\fi}{!}{\input{flow/block-03-15.tex}}}
-\ExamBlock{\resizebox{\ifdim 379.787bp>\linewidth\linewidth\else 379.787bp\fi}{!}{\input{flow/block-03-16.tex}}}
+\ExamParagraph{按主功耗\(U_{CE}I_C\)估算，\(P_T\approx(15-10)\times0.10245=0.512\,\mathrm W\)。}
+\ExamParagraph{运放向基极提供电流，\(I_{A,o}\approx2.05\,\mathrm{mA}\)。若计入基极输入功耗，另加\(U_{BE}I_B\)。}

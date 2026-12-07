@@ -1,23 +1,25 @@
 % 原 PDF 第 3 页；复杂图、表和分式用局部可编辑坐标块保留。
 \ExamHeading{\textbf{三、晶体管共射放大电路（续）}}
 \ExamParagraph{考点：交流负载线与先发生的失真}
-\ExamParagraph{\({}_{L} = R _{C} \parallel R _{L} = 2\) k\(\Omega\)。}
-\ExamParagraph{\textbf{4. 最大摆幅。}交流负载\(R ^{\prime}\)}
-\ExamParagraph{\(U _{om,}\)cutoff\(= I _{CQ} R ^{\prime}\)}
-\ExamParagraph{\({}_{L} = 3 . 7667\) V\(,\)}
-\ExamBlock{\resizebox{\ifdim 285.231bp>\linewidth\linewidth\else 285.231bp\fi}{!}{\input{flow/block-03-01.tex}}}
-\ExamBlock{\resizebox{\ifdim 138.306bp>\linewidth\linewidth\else 138.306bp\fi}{!}{\input{flow/block-03-02.tex}}}
+\ExamParagraph{\textbf{4. 最大摆幅。}交流负载\(R'_L=R_C\parallel R_L=2\,\mathrm{k}\Omega\)。}
+\begin{align*}
+U_{om,\mathrm{cutoff}}&=I_{CQ}R'_L=3.7667\,\mathrm V,\\
+U_{om,\mathrm{sat}}&=U_{CEQ}-U_{CE(\mathrm{sat})}\approx4.2667\,\mathrm V\quad(U_{CE(\mathrm{sat})}\approx0.2\,\mathrm V).
+\end{align*}
+\ExamParagraph{取较小值，\(U_{om}\approx3.77\,\mathrm V\)。}
 \ExamParagraph{\textbf{5. 失真与调整。}先截止，输出正半周顶部削平。适当减小\(R _{B}\)以提高\(I _{CQ}\)，使截止与饱和两侧余量接近；不能无限减小\(R _{B}\)，否则会转为饱和失真。}
 \ExamHeading{\textbf{四、运算电路}}
 \ExamParagraph{考点：乘法器增量反馈与除法}
-\ExamBlock{\resizebox{\ifdim 459.377bp>\linewidth\linewidth\else 459.377bp\fi}{!}{\input{flow/block-03-03.tex}}}
+\ExamParagraph{\textbf{1. 输入极性。}反馈至反相端的增量系数为\(ku_{i3}\)。负反馈要求\(ku_{i3}>0\)；因\(k=-0.1\,\mathrm V^{-1}\)，故\(u_{i3}<0\)。\(u_{i3}=0\)时除法关系不成立。}
 \ExamParagraph{\textbf{2. 输出关系。}将运放视为理想器件，对输入节点列式：}
 \ExamBlock{\resizebox{\ifdim 171.343bp>\linewidth\linewidth\else 171.343bp\fi}{!}{\input{flow/block-03-04.tex}}}
-\ExamBlock{\resizebox{\ifdim 324.083bp>\linewidth\linewidth\else 324.083bp\fi}{!}{\input{flow/block-03-05.tex}}}
+\ExamParagraph{结合\(u'_o=ku_ou_{i3}\)，}
+\[u_o=\frac{R_2(u_{i2}-u_{i1})}{kR_1u_{i3}}=(100\,\mathrm V)\frac{u_{i1}-u_{i2}}{u_{i3}}.\]
 \ExamHeading{\textbf{五、差分放大与反馈}}
 \ExamParagraph{考点：差分级负载效应及反馈连接}
 \ExamParagraph{\textbf{1. 开环增益。}解答假设两管匹配、尾电流源和运放理想，得\(v _{gs 1} = u _{i} /2\)。}
-\ExamBlock{\resizebox{\ifdim 324.625bp>\linewidth\linewidth\else 324.625bp\fi}{!}{\input{flow/block-03-06.tex}}}
+\ExamParagraph{左漏极同时受到\(R_2\)和接至运放虚地的\(R_6\)的负载作用，故}
+\[\frac{v_{d1}}{u_i}=-\frac{g_m}{2}(R_2\parallel R_6),\qquad\frac{u_o}{v_{d1}}=-\frac{R_7}{R_6}.\]
 \ExamBlock{\resizebox{\ifdim 181.411bp>\linewidth\linewidth\else 181.411bp\fi}{!}{\input{flow/block-03-07.tex}}}
 \ExamParagraph{题目未给\(g _{m}\)、电阻数值，只能得到参数式，不能凭空填写数值增益。}
 \ExamParagraph{\textbf{2. 电压串联负反馈。}框内b 接\(u _{o}\)，a 接\(T _{2}\)栅极，即右侧接地\(R _{1}\)的上端。输出升高使\(v _{g 2}\)增大，差模电压\(v _{g 1} - v _{g 2}\)减小。}
