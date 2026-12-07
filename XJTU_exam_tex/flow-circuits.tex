@@ -5,3 +5,9 @@
 \newcommand{\ExamNativeCircuit}[1]{%
   \adjustbox{max width=\linewidth}{\input{#1}}%
 }
+
+% 保留复杂电路的路径与标签锚点；数学标注使用自然字宽，不按原提取字宽拉伸。
+\newcommand{\CircuitLabel}[5]{%
+  \put(#1,#2){\makebox(#3,0)[b]{%
+    \raisebox{0pt}[0pt][0pt]{\fontsize{#4bp}{#4bp}\selectfont\ensuremath{#5}}}}%
+}
