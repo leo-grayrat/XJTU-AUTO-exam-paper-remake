@@ -1,0 +1,7 @@
+% 保留原图的输入端口、阻抗及参考极性；分别标注两段电压。
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,2.6) node[ocirc]{} to[short,i>^={$I$}] (1,2.6) to[R,l={$Z_1$}] (3,2.6) -- (4.5,2.6) to[R,l={$Z_2$}] (4.5,0) -- (0,0) node[ocirc]{};
+\node[left] at (0,2.2) {$+$};\node[left] at (0,1.3) {$U$};\node[left] at (0,.4) {$-$};
+\node at (1.15,2.05) {$+$};\node at (2,2.05) {$U_1$};\node at (2.85,2.05) {$-$};
+\node at (3.95,2.2) {$+$};\node at (3.95,1.3) {$U_2$};\node at (3.95,.4) {$-$};
+\end{circuitikz}

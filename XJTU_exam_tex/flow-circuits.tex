@@ -1,0 +1,13 @@
+% 图形以自然尺寸排版，仅在超过正文宽度时等比缩小。
+\usepackage[european resistors,american voltages,american currents]{circuitikz}
+\usepackage{adjustbox}
+\ctikzset{bipoles/length=0.95cm}
+\newcommand{\ExamNativeCircuit}[1]{%
+  \adjustbox{max width=\linewidth}{\input{#1}}%
+}
+
+% 保留复杂电路的路径与标签锚点；数学标注使用自然字宽，不按原提取字宽拉伸。
+\newcommand{\CircuitLabel}[5]{%
+  \put(#1,#2){\makebox(#3,0)[b]{%
+    \raisebox{0pt}[0pt][0pt]{\fontsize{#4bp}{#4bp}\selectfont\ensuremath{#5}}}}%
+}
