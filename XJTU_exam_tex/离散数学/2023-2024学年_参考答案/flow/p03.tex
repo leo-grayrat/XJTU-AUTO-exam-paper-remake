@@ -3,13 +3,28 @@
 \ExamParagraph{（1）是。\(X = \{ i ^{k} | k = 0, 1, 2, 3\}\)，任意两元素的积为 \(i ^{r + s}\)，指数可化到模 4 的剩余类中，因此乘法在 \(X\) 上封闭。}
 \ExamParagraph{（2）是。\(i\) 的阶为 4，生成 \(X\)。\((- i ) ^{2} = -1\) 且 \((- i ) ^{4} = 1\)，也有阶 4。其余两个元素的阶为 1 和 2，故生成元恰为 \(i , - i\)。}
 \ExamParagraph{（3）子群为 \(\{1\}\)、\(\{1, -1\}\)、\(X\)。子群阶整除 4，唯一的 2 阶元素是 \(-1\)。群是交换的，所以各子群的左右陪集划分相同。}
-\ExamBlock{\resizebox{\ifdim 323bp>\linewidth\linewidth\else 323bp\fi}{!}{\input{flow/block-03-01.tex}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|c|l|}\hline
+子群 & \multicolumn{1}{c|}{左、右陪集划分}\\ \hline
+\(\{1\}\) & \(\{\{1\},\{i\},\{-1\},\{-i\}\}\)\\ \hline
+\(\{1,-1\}\) & \(\{\{1,-1\},\{i,-i\}\}\)\\ \hline
+\(X\) & \(\{X\}\)\\ \hline
+\end{tabular}
+\end{center}
 \ExamHeading{\textbf{五、有理数域}}
 \ExamParagraph{设 \(a / b , c / d \in  \mathbb{Q}\)，其中 \(a , b , c , d \in  \mathbb{Z}\)，\(b , d \ne  0\)。两数之和为 \(( ad + bc )/( bd )\)，积为 \(ac /( bd )\)，仍为有理数。加法的单位元为 0，每个 \(a / b\) 的加法逆元为 \(- a / b\)。非零有理数的积非零，乘法的单位元为 1，非零 \(a / b\) 的乘法逆元为 \(b / a\)。两种运算继承实数运算的结合律和交换律，且乘法对加法满足分配律。由 \(0 \ne  1\) 及上述性质，\(\langle \mathbb{Q}, +, \times \rangle\) 是域。}
 \begin{ExamQuestionGroup}
 \ExamHeading{\textbf{六、最短路、Euler 路与 Hamilton 路}}
 \ExamParagraph{（1）\textbf{最短路径长为 16，共两条。}由 \(a\) 用 Dijkstra 算法更新各顶点，最短距离及前驱如下。}
-\ExamBlock{\resizebox{\ifdim 243.57bp>\linewidth\linewidth\else 243.57bp\fi}{!}{\input{flow/block-03-02.tex}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|c|*{7}{c|}}\hline
+顶点 & \(a\) & \(b\) & \(c\) & \(d\) & \(f\) & \(e\) & \(g\)\\ \hline
+最短距离 & 0 & 5 & 6 & 8 & 9 & 11 & 16\\ \hline
+最短前驱 & — & \(a\) & \(b\) & \(b\)、\(c\) & \(d\) & \(c\)、\(f\) & \(f\)\\ \hline
+\end{tabular}
+\end{center}
 \ExamParagraph{最短路由 \(f\) 进入 \(g\)，而 \(f\) 的最短前驱是 \(d\)。到 \(d\) 有两种走法，可以从 \(b\) 直接到达，也可以经 \(c\) 到达。}
 \ExamParagraph{\(a - b - d - f - g (5+3+1+7=16)\)}
 \ExamParagraph{\(a - b - c - d - f - g (5+1+2+1+7=16)\)}
