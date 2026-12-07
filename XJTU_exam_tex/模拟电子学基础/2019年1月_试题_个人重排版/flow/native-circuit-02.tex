@@ -1,12 +1,18 @@
-% 使用内置电气元件及可编辑曲线恢复原题图。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[nmos] (T) at (5.2,2.6) {$T$};
-\draw (0,2.6) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (2.6,2.6) node[circ]{} -- (T.G);
-\draw (2.6,2.6) to[R,l_={$R_{G1}$}] (2.6,5) node[circ]{} -- (T.D |- 0,5);
-\draw (4,5) -- (4,5.4) node[above] {$+V_{DD}=24\,\mathrm V$};
-\draw (T.D |- 0,5) to[R,l={$R_D=5.1\,\mathrm k\Omega$}] (T.D |- 0,3.75) node[circ]{} -- (T.D);
-\draw (T.D |- 0,3.75) to[C,l={$C_2$}] (9.4,3.75) node[ocirc,label=right:$u_{o2}$]{};
-\draw (T.S) -- (T.S |- 0,1.6) node[circ]{} to[R,l={$R_S=5.1\,\mathrm k\Omega$}] (T.S |- 0,0) node[circ]{} node[ground]{};
-\draw (T.S |- 0,1.6) to[C,l={$C_3$}] (9.4,1.6) node[ocirc,label=right:$u_{o1}$]{};
-\draw (2.6,2.6) to[R,l_={$R_{G2}=1\,\mathrm M\Omega$}] (2.6,0) -- (9.4,0) node[ocirc]{};
+% 题2：保留漏极及源极两个交流输出端，分压偏置不变。
+\begin{circuitikz}[exam analog]
+\node[nigfete,anchor=G] (T) at (4.4,2.65) {};
+\node[right=2pt] at (T.center) {$T$};
+\coordinate (P) at (T.D |- 0,5.0);
+\coordinate (D) at (T.D |- 0,3.65);
+\coordinate (S) at (T.S |- 0,1.8);
+\coordinate (G) at (T.S |- 0,0);
+\coordinate (B) at (2.4,2.65);
+\draw (0,2.65) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (B) node[circ]{} -- (T.G);
+\draw (B) to[R,l={$R_{G1}$}] (2.4,5) node[circ]{} -- (P);
+\draw (3.75,5) -- ++(0,.25) node[above] {$+V_{DD}=24\,\mathrm V$};
+\draw (P) to[R,l_={$R_D=5.1\,\mathrm{k}\Omega$}] (D) node[circ]{} -- (T.D);
+\draw (D) to[C,l={$C_2$}] (8.8,3.65) node[ocirc,label=right:$u_{o2}$]{};
+\draw (T.S) -- (S) node[circ]{} to[R,l={$R_S=5.1\,\mathrm{k}\Omega$}] (G) node[circ]{} node[ground]{};
+\draw (S) to[C,l={$C_3$}] (8.8,1.8) node[ocirc,label=right:$u_{o1}$]{};
+\draw (B) to[R,l_={$R_{G2}=1\,\mathrm M\Omega$}] (2.4,0) -- (G) -- (8.8,0) node[ocirc]{};
 \end{circuitikz}

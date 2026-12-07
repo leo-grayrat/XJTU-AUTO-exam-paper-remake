@@ -1,14 +1,18 @@
-% 使用内置电气元件及可编辑曲线恢复原题图。
-\begin{circuitikz}[scale=0.85,transform shape]
-\node[op amp] (A) at (5.6,2.2) {$A$};
-\node[mixer] (M) at (8.3,4.3) {};
-\draw (0,0 |- A.-) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_1=10\,\mathrm k\Omega$}] (3.2,0 |- A.-) node[circ]{} -- (A.-);
-\draw (0,.95) node[ocirc,label=left:$u_{i2}$]{} to[R,l_={$R_1$}] (3.55,.95) node[circ]{} |- (A.+);
-\draw (3.55,.95) to[R,l={$R_2$}] (3.55,-.6) node[ground]{};
-\draw (3.2,0 |- A.-) to[R,l_={$R_2=100\,\mathrm k\Omega$}] (3.2,4.3) -- (M.west);
-\node[above] at (6.4,4.3) {$u'_o$};
-\draw (M.north) -- (8.3,5.15) -- (11,5.15) node[ocirc,label=right:$u_{i3}$]{};
-\draw (A.out) -- (10,2.2) node[circ]{} -- (11,2.2) node[ocirc,label=right:$u_o$]{};
-\draw (10,2.2) |- (M.east);
-\node[below] at (8.3,3.8) {$k=-0.1\,\mathrm V^{-1}$};
+% 题4：按原图保留乘法器的输出、两个输入及反馈电阻。
+\begin{circuitikz}[exam analog]
+\tikzset{exam multiplier/.append style={shape=rectangle}}
+\ExamMultiplier{M}{(8.2,5.05)}{west}
+\node[op amp] (A) at (5.7,2.3) {};
+\node at (A.center) {$A$};
+\coordinate (S) at (3.35,0 |- A.-);
+\coordinate (P) at (3.7,1.45);
+\coordinate (O) at (9.85,0 |- A.out);
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_1=10\,\mathrm{k}\Omega$}] (S) node[circ]{} -- (A.-);
+\draw (0,1.45) node[ocirc,label=left:$u_{i2}$]{} to[R,l_={$R_1$}] (P) node[circ]{} |- (A.+);
+\draw (P) to[R,l={$R_2$}] (3.7,0) node[ground]{};
+\draw (S) to[R,l={$R_2=100\,\mathrm{k}\Omega$}] (3.35,0 |- M-out) -- (M-out) node[pos=.55,above] {$u'_o$};
+\draw (M-in1) -- (10.65,0 |- M-in1) node[ocirc,label=right:$u_{i3}$]{};
+\draw (A.out) -- (O) node[circ]{} -- (10.65,0 |- O) node[ocirc,label=right:$u_o$]{};
+\draw (O) |- (M-in2);
+\node[below=3pt] at (M.south) {$k=-0.1\,\mathrm V^{-1}$};
 \end{circuitikz}
