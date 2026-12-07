@@ -2,11 +2,36 @@
 \usepackage{tabularx,array}
 \newlength{\ExamQuestionIndent}
 \setlength{\ExamQuestionIndent}{2.4em}
-\newcommand{\ExamQuestion}[2]{%
-  \par\smallskip\noindent
-  \hangindent=\ExamQuestionIndent\hangafter=1
-  \makebox[\ExamQuestionIndent][l]{#1、}#2\par
+% 标签和题干分离，保留各卷原有编号标点。
+\newcommand{\ExamNumbered}[3]{%
+  \par\smallskip
+  \begingroup
+  \leftskip=#1\relax
+  \noindent\llap{\makebox[#1][l]{#2}}#3\par
+  \endgroup
 }
+\newcommand{\ExamQuestion}[2]{\ExamNumbered{\ExamQuestionIndent}{#1、}{#2}}
+% 小题标签在大题/普通题号内侧，正文续行与首行内容对齐。
+\newcommand{\ExamSubquestion}[2]{%
+  \par\smallskip
+  \begingroup
+  \leftskip=4em\relax
+  \noindent\llap{\makebox[3em][l]{#1}}#2\par
+  \endgroup
+}
+\newcommand{\ExamMajorQuestion}[2]{%
+  \par\medskip\ExamNumbered{3.3em}{\textbf{#1}}{#2}}
+\newcommand{\ExamMajorHeading}[2]{%
+  \par\medskip\noindent\textbf{#1\enspace#2}\par\nobreak\smallskip\nobreak}
+% 多选项按原字母、原次序排为两列。长选项允许自然换行。
+\newcommand{\ExamMultiOptions}[1]{%
+  \par\smallskip\noindent\hspace*{\ExamQuestionIndent}%
+  \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQ@{}}
+    #1
+  \end{tabularx}\par
+}
+\newcommand{\ExamOption}[2]{\textnormal{#1.}\enspace#2}
+
 \newcommand{\ExamBlank}[1][3em]{\leavevmode\mbox{\rule[-0.4ex]{#1}{0.4pt}}}
 \newcolumntype{Q}{>{\raggedright\arraybackslash}X}
 \newcommand{\ExamChoiceCell}[2]{\textnormal{#1.}\enspace#2}
