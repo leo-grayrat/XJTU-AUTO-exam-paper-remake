@@ -1,7 +1,8 @@
 % 图形以自然尺寸排版，仅在超过正文宽度时等比缩小。
 \usepackage[european,EFvoltages]{circuitikz}
 \usepackage{adjustbox}
-\ctikzset{bipoles/length=0.95cm,label/align=straight}
+% 电感采用连续圆弧线圈，其余元件保持欧式。
+\ctikzset{inductor=american,bipoles/length=0.95cm,label/align=straight}
 \newcommand{\ExamNativeCircuit}[1]{%
   \adjustbox{max width=\linewidth}{\input{#1}}%
 }
