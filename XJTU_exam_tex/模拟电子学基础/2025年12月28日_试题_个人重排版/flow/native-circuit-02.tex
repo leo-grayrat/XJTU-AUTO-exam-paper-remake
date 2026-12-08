@@ -8,7 +8,7 @@
 \coordinate (P) at (T.C |- 0,3.95);
 \draw (0,0) to[V,v^<={$u_s$}] (0,.87) to[R,l={$R_s$}] (0,1.95) to[C,name=Cin,l={$C_1$}] (B) node[circ]{} -- (T.B);
 \node[above right=3pt and 4pt,inner sep=1pt] at (Cin.center) {$+$};
-\node[right] at (.35,1.6) {$+$}; \node[right] at (.35,1.0) {$u_i$};
+\node[right] at (.35,1.6) {$+$}; \node[right] at (.35,1.0) {$u_i$}; \node[right] at (.35,.2) {$-$};
 \draw (B) to[R,l={$R_B$}] (2.6,3.95) -- (P) node[circ]{} -- (8,3.95) node[ocirc,label=right:$+V_{CC}$]{};
 \draw (P) to[R,l_={$R_C$}] (C) node[circ]{} -- (T.C);
 \draw (T.E) -- (G) node[circ]{} node[ground]{};
