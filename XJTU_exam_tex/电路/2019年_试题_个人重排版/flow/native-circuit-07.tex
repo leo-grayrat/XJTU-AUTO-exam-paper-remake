@@ -7,8 +7,10 @@
 \draw (W1.south) -- (W1.south |- 0,2.4) node[circ]{} -- (W2.north);
 \draw (W1.north) -- (W1.north |- 0,4.2) -| (1.8,3.5);
 \draw (W2.south) -- (W2.south |- 0,.6) -| (1.8,1.3);
-\node at (.35,3.85) {$*$};\node at (1.15,4.05) {$*$};
-\node at (.35,1.65) {$*$};\node at (1.15,.85) {$*$};
+\node at ($(W1.west)+(-.18,.18)$) {$*$};
+\node at ($(W1.north)+(.16,.2)$) {$*$};
+\node at ($(W2.west)+(-.18,.18)$) {$*$};
+\node at ($(W2.south)+(.16,-.2)$) {$*$};
 \draw (4.5,1.3) node[circ]{} -- (4.5,-.8) node[circ]{} to[R,l_={$Z_\Delta$}] (7.8,-.8) node[circ]{} -- (7.8,3.5) node[circ]{};
 \draw (6.15,2.4) node[circ]{} -- (6.15,.3) node[circ]{} to[R,l_={$Z_\Delta$}] (4.5,-.8);
 \draw (6.15,.3) to[R,l={$Z_\Delta$}] (7.8,-.8);

@@ -1,6 +1,8 @@
 % 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,0) to[V,v^<={$u_s(t)$}] (0,3) to[L,l={$0.1\,\mathrm H$}] (2.2,3) to[C,l={$0.5\times10^{-4}\,\mathrm F$}] (4.8,3) -- (4.8,2.5) to[L] (4.8,0) -- (0,0);
-\draw (6.2,0) to[L] (6.2,3) -- (8.8,3) to[R,l={$1\,\Omega$}] (8.8,0) -- (6.2,0);
-\node[circ] at (5.08,2.02) {}; \node[circ] at (5.92,2.02) {}; \node at (5.5,3.5) {$10:1$};
+\draw (0,0) to[V,v^<={$u_s(t)$}] (0,3) to[L,l={$0.1\,\mathrm H$}] (2.2,3) to[C,l={$0.5\times10^{-4}\,\mathrm F$}] (4.8,3) to[L,name=Lone] (4.8,0) -- (0,0);
+\draw (6.2,0) to[L,name=Ltwo] (6.2,3) -- (8.8,3) to[R,l={$1\,\Omega$}] (8.8,0) -- (6.2,0);
+\node[circ] at ($(Lone.left)+(.24,0)$) {};
+\node[circ] at ($(Ltwo.right)+(-.24,0)$) {};
+\node at ($(Lone.left)!.5!(Ltwo.right)+(0,.5)$) {$10:1$};
 \end{circuitikz}
