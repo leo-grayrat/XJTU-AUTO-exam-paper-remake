@@ -1,6 +1,6 @@
 % 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,3) node[ocirc,label=left:$a$]{} to[R,l={$12\,\Omega$}] (2,3) to[L,name=Lone,l={$j10\,\Omega$}] (4.7,3) node[circ]{} to[R,l={$6\,\Omega$}] (6.6,3) to[nos,l={$S$}] (8.1,3) -- (8.5,3) to[C,l={$-j6\,\Omega$}] (8.5,0) -- (0,0) node[ocirc,label=left:$b$]{};
+\draw (0,3) node[ocirc,label=left:$a$]{} to[R,l={$12\,\Omega$}] (2,3) to[L,name=Lone,l={$j10\,\Omega$}] (4.7,3) node[circ]{} to[R,l={$6\,\Omega$}] (6.6,3) to[cosw,l={$S$}] (8.1,3) -- (8.5,3) to[C,l={$-j6\,\Omega$}] (8.5,0) -- (0,0) node[ocirc,label=left:$b$]{};
 \draw (4.7,3) to[L,name=Ltwo,l={$j12\,\Omega$}] (4.7,0) node[circ]{};
 \node[circ] (D1) at ($(Lone.left)+(0,-.24)$) {};
 \node[circ] (D2) at ($(Ltwo.right)+(-.24,0)$) {};
