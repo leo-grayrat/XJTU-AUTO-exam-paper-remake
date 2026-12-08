@@ -1,0 +1,27 @@
+% 题5：两只乘法器分别自乘；第三级乘法器在 A2 的反馈支路中。
+\begin{circuitikz}[exam analog]
+\ExamMultiplier{M1}{(1.9,3.9)}{east}
+\ExamMultiplier{M2}{(1.9,1.75)}{east}
+\ExamMultiplier{M3}{(12.4,4.55)}{west}
+\node[op amp] (A1) at (6.55,2.65) {};
+\node[op amp] (A2) at (12,2.25) {};
+\node at (A1.center) {$A_1$}; \node at (A2.center) {$A_2$};
+\coordinate (S1) at (4.9,0 |- A1.-);
+\coordinate (S2) at (10.4,0 |- A2.-);
+\coordinate (O1) at (7.95,0 |- A1.out);
+\coordinate (O2) at (13.65,0 |- A2.out);
+\draw (0,3.9) node[ocirc,label=left:$u_{i1}$]{} -- (.65,3.9) node[circ]{} |- (M1-in1);
+\draw (.65,3.9) |- (M1-in2);
+\draw (0,1.75) node[ocirc,label=left:$u_{i2}$]{} -- (.65,1.75) node[circ]{} |- (M2-in1);
+\draw (.65,1.75) |- (M2-in2);
+\draw (M1-out) to[R,l={$R_1\ 100\,\mathrm k\Omega$}] (4.9,0 |- M1-out) node[circ]{} -- (S1) node[circ]{} -- (A1.-);
+\draw (M2-out) -- (3.15,0 |- M2-out) |- (3.15,0 |- S1) to[R,l_={$R_2\ 100\,\mathrm k\Omega$}] (S1);
+\draw (A1.+) -- ++(-.12,0) coordinate (R3top) to[R,l_={$R_3$}] (R3top |- 0,0) node[ground]{};
+\draw (A1.out) -- (O1) node[circ]{} -- (7.95,4.95) to[R,l_={$R_4\ 100\,\mathrm k\Omega$}] (4.9,4.95) -- (4.9,0 |- M1-out);
+\draw (O1) to[R,l_={$R_5\ 100\,\mathrm k\Omega$}] (S2 |- O1) -- (S2) node[circ]{} -- (A2.-);
+\draw (A2.+) -- ++(-.12,0) coordinate (R7top) to[R,l_={$R_7$}] (R7top |- 0,-.2) node[ground]{};
+\draw (A2.out) -- (O2) node[circ]{} -- (14.1,0 |- O2) node[ocirc,label=right:$u_o$]{};
+\draw (O2) -- (13.65,4.55) node[circ]{} |- (M3-in1);
+\draw (13.65,4.55) |- (M3-in2);
+\draw (M3-out) -- (10.4,0 |- M3-out) to[R,l_={$R_6\ 100\,\mathrm k\Omega$}] (S2);
+\end{circuitikz}

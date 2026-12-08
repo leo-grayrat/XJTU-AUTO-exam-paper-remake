@@ -1,0 +1,26 @@
+% 题7：串联调整管，R3-DZ 基准支路，R1 滑动触头接反相输入。
+\begin{circuitikz}[exam analog]
+\node[npn,rotate=90,anchor=C] (T) at (2.05,4.55) {};
+\node[above=2pt] at (T.center) {$T$};
+\node[op amp,xscale=-1] (A) at (3.9,2.05) {};
+\node at (A.center) {$A$};
+\coordinate (P) at (5.75,0 |- T.E);
+\coordinate (G) at (5.75,0);
+\coordinate (F) at (8.65,0 |- P);
+\coordinate (L) at (11.1,0 |- P);
+\node[jump crossing] (X) at (5.75,0 |- A.-) {};
+\draw (0,0 |- T.C) node[ocirc]{} -- (T.C);
+\draw (T.E) -- (P) node[circ]{} -- (F) node[circ]{} -- (L) to[R,l_={$R_L$}] (L |- G) -- (G) node[circ]{} -- (0,0) node[ocirc]{};
+\draw (A.out) -- (T.B |- A.out) -- (T.B);
+\draw[->,>=latex] ($(T.B)+(-.42,-.9)$) -- ($(T.B)+(-.42,-.22)$) node[midway,left] {$I_B$};
+\draw[->,>=latex] ($(T.E)+(.25,.42)$) -- ($(T.E)+(1.35,.42)$) node[midway,above] {$I_E$};
+\draw[->,>=latex] ($(F)+(.65,.42)$) -- ($(F)+(1.65,.42)$) node[midway,above] {$I_O$};
+\draw (P) to[R,l_={$R_3$}] (X.north);
+\draw (X.south) -- (5.75,0 |- A.+) node[circ]{} to[zD,invert,l_={$D_Z\quad U_Z$}] (G);
+\draw (A.+) -- (5.75,0 |- A.+);
+\draw (G) node[ground]{};
+\draw (8.65,0) node[circ]{} to[R,l_={$R_2$}] (8.65,1.9) to[potentiometer,name=RW,l_={$R_1$}] (F);
+\draw (A.-) -- (X.west); \draw (X.east) -- (RW.wiper |- A.-) -- (RW.wiper);
+\node[left] at (-.08,4.15) {$+$};\node[left] at (-.08,2.2) {$U_I$};\node[left] at (-.08,.2) {$-$};
+\node[right] at (12,4.1) {$+$};\node[right] at (12,2.2) {$U_O$};\node[right] at (12,.2) {$-$};
+\end{circuitikz}

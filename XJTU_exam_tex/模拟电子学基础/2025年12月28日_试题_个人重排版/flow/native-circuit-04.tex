@@ -1,0 +1,17 @@
+% 题4：原图的对称差分级，滑动触头接发射极公共电阻。
+\begin{circuitikz}[exam analog]
+\node[npn,anchor=B] (T1) at (2.65,2.5) {};
+\node[npn,xscale=-1,anchor=B] (T2) at (6.35,2.5) {};
+\node[right] at (T1.center) {$T_1$};
+\node[left] at (T2.center) {$T_2$};
+\coordinate (P) at (4.5,5.1);
+\coordinate (D) at (T2.C |- 0,3.6);
+\draw (0,2.5) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_B$}] (1.8,2.5) -- (T1.B);
+\draw (T2.B) -- (7.2,2.5) to[R,l={$R_B$}] (9,2.5) node[ocirc,label=right:$u_{i2}$]{};
+\draw (T1.C) -- (T1.C |- D) to[R,l={$R_C$}] (T1.C |- P) -- (P) node[circ]{} -- (T2.C |- P) to[R,l={$R_C$}] (D) node[circ]{} -- (T2.C);
+\draw (P) -- ++(0,.55) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (D) to[C,name=Cout,l={$C$}] (9,3.6) node[ocirc,label=right:$u_o$]{};
+\node[above left=3pt and 4pt,inner sep=1pt] at (Cout.center) {$+$};
+\draw (T2.E) -- (T2.E |- 0,1.15) to[potentiometer,name=RW,l_={$R_w$}] (T1.E |- 0,1.15) -- (T1.E);
+\draw (RW.wiper) to[R,l={$R_E$}] (RW.wiper |- 0,-.45) node[ocirc,label=right:$-V_{EE}$]{};
+\end{circuitikz}

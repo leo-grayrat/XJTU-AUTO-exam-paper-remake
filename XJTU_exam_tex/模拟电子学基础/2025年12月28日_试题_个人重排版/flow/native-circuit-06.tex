@@ -1,0 +1,26 @@
+% 题6：运放驱动互补输出级；保留 R2 负反馈及独立的正负电源支路。
+\begin{circuitikz}[exam analog]
+\node[op amp] (A) at (3.65,2.9) {};
+\node at (A.center) {$A$};
+\node[npn,anchor=B] (T1) at (7.35,3.95) {};
+\node[pnp,anchor=B] (T2) at (7.35,1.9) {};
+\node[right] at (T1.center) {$T_1$}; \node[right] at (T2.center) {$T_2$};
+\coordinate (P) at (T1.C |- 0,5.65);
+\coordinate (N) at (T2.C |- 0,0);
+\coordinate (J) at (T1.E |- 0,2.9);
+\coordinate (F) at (9.55,2.9);
+\coordinate (B) at (6.15,0 |- A.out);
+\coordinate (S) at (1.9,0 |- A.-);
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_i$]{} to[R,l={$R_1$}] (S) node[circ]{} -- (A.-);
+\draw (A.+) -- ++(-.35,0) node[ground]{};
+\draw (A.out) to[R,l={$R$}] (B) node[circ]{} |- (T1.B);
+\draw (B) |- (T2.B);
+\draw (T1.C) -- (P) node[circ]{} -- (10.1,5.65) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (A.up) |- (P);
+\draw (T2.C) -- (N) node[circ]{} -- (10.1,0) node[ocirc,label=right:$-V_{EE}$]{};
+\draw (A.down) |- (N);
+\draw (T1.E) -- (J) node[circ]{} -- (T2.E);
+\draw (J) -- (F) node[circ]{} -- (10.9,2.9) to[R,l_={$R_L$}] (10.9,.65) node[ground]{};
+\draw (F) -- (9.55,4.85) to[R,l_={$R_2$}] (1.9,4.85) -- (S);
+\node[right] at (11.85,2.55) {$+$};\node[right] at (11.85,1.75) {$u_o$};\node[right] at (11.85,.95) {$-$};
+\end{circuitikz}
