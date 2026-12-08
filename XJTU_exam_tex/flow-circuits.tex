@@ -2,7 +2,9 @@
 \usepackage[european,EFvoltages]{circuitikz}
 \usepackage{adjustbox}
 % 电感采用连续圆弧线圈，其余元件保持欧式。
-\ctikzset{inductor=american,bipoles/length=0.95cm,label/align=straight}
+\ctikzset{inductor=american,bipoles/length=0.95cm,label/align=straight,bipoles/thickness=1.45}
+% 统一导线与两端元件的线宽比例，仅作用于电路绘图环境。
+\AddToHook{env/circuitikz/begin}{\tikzset{every picture/.append style={line width=.50pt}}}
 \newcommand{\ExamNativeCircuit}[1]{%
   \adjustbox{max width=\linewidth}{\input{#1}}%
 }
@@ -16,7 +18,7 @@
 
 % 模电图：只在对应绘图环境中调整晶体管、运放、元件轮廓与跨线尺寸。
 \usetikzlibrary{positioning,shapes.symbols}
-\tikzset{exam analog/.style={font=\small,circuitikz/bipoles/thickness=1.35,circuitikz/bipoles/crossing/size=.55,circuitikz/transistors/scale=1.55,circuitikz/amplifiers/scale=1.32}}
+\tikzset{exam analog/.style={font=\small,circuitikz/bipoles/thickness=1.45,circuitikz/bipoles/crossing/size=.55,circuitikz/transistors/scale=1.55,circuitikz/amplifiers/scale=1.32}}
 % 模拟乘法器：使用有明确输入、输出的可复用功能模块。
 \tikzset{exam multiplier/.style={shape=signal,signal from=nowhere,signal pointer angle=90,draw,minimum width=1.65cm,minimum height=1.1cm,inner sep=0pt,font=\Large}}
 \newcommand{\ExamMultiplier}[3]{%
