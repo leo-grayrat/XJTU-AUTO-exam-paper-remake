@@ -1,7 +1,7 @@
 % 使用 CircuiTikZ 内置元件，按原题图恢复连接、标注及参考方向。
 \begin{circuitikz}[scale=0.85,transform shape]
 \draw (0,0) to[V,v^<={$6\,\mathrm V$}] (0,3) to[R,l={$8\,\Omega$}] (2.5,3) node[circ]{} to[L,name=Lone,l={$3\,\mathrm H$}] (6.7,3) to[L,name=Ltwo,l={$2\,\mathrm H$}] (6.7,1.5) to[R,l={$4\,\Omega$}] (6.7,0) -- (0,0);
-\draw (2.5,3) to[R,l={$8\,\Omega$}] (2.5,1.45) to[nos,l={$K$}] (2.5,0) node[circ]{};
+\draw (2.5,3) to[R,l={$8\,\Omega$}] (2.5,1.45) to[cosw,l={$K$}] (2.5,0) node[circ]{};
 \node[circ] (D1) at ($(Lone.left)+(0,-.24)$) {};
 \node[circ] (D2) at ($(Ltwo.right)+(-.24,0)$) {};
 \draw ($(D1.center)+(0,-.13)$) to[bend right=23] node[midway,below=4pt] {$M=1\,\mathrm H$} ($(D2.center)+(-.13,0)$);
