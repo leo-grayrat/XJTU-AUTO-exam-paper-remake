@@ -1,0 +1,27 @@
+% 题7：二极管偏置的互补功率级和外部负反馈。
+\begin{circuitikz}[exam analog]
+\node[op amp] (A) at (3.7,3.45) {};
+\node at (A.center) {$A_1$};
+\node[npn,anchor=B] (T1) at (8.1,5.45) {};
+\node[pnp,anchor=B] (T2) at (8.1,1.45) {};
+\node[right] at (T1.center) {$T_1$};\node[right] at (T2.center) {$T_2$};
+\coordinate (S) at (2.1,0 |- A.-);
+\coordinate (B1) at (6.15,0 |- T1.B);
+\coordinate (B2) at (6.15,0 |- T2.B);
+\coordinate (J) at (T1.E |- A.out);
+\coordinate (F) at (10.35,0 |- A.out);
+\coordinate (O) at (11.3,0 |- A.out);
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_i$]{} to[R,l={$R_G=1\,\mathrm{k}\Omega$}] (S) node[circ]{} -- (A.-);
+\draw (A.+) -- ++(-.35,0) coordinate (G) -- (G |- 0,2.1) node[ground]{};
+\draw (A.up) -- ++(0,.4) node[above] {$+V_{CC}$};
+\draw (A.down) -- ++(0,-.45) node[below] {$-V_{EE}$};
+\draw (A.out) -- (6.15,0 |- A.out) node[circ]{};
+\draw (T1.C) -- (T1.C |- 0,7) -- (6.15,7) to[R,l_={$R_2=15\,\mathrm{k}\Omega$}] (B1) node[circ]{} -- (T1.B);
+\draw (B1) to[D,l_={$D_1$}] (6.15,0 |- A.out) to[D,l_={$D_2$}] (B2) node[circ]{} -- (T2.B);
+\draw (B2) to[R,l_={$R_1=15\,\mathrm{k}\Omega$}] (6.15,0) -- (T2.C |- 0,0) -- (T2.C);
+\draw (7.45,7) -- ++(0,.2) node[above] {$+15\,\mathrm V$};
+\draw (7.45,0) -- ++(0,-.2) node[below] {$-15\,\mathrm V$};
+\draw (T1.E) -- (J) node[circ]{} -- (T2.E);
+\draw (J) -- (F) node[circ]{} -- (O) node[ocirc,label=right:$u_o$]{} to[R,l={$R_L=32\,\Omega$}] (11.3,.35) node[ground]{};
+\draw (F) -- (10.35,8.15) to[R,l_={$R_F=10\,\mathrm{k}\Omega$}] (2.1,8.15) -- (S);
+\end{circuitikz}

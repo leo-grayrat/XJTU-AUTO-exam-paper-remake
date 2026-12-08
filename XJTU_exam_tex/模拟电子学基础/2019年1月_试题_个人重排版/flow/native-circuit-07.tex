@@ -1,0 +1,17 @@
+\begin{circuitikz}[exam analog]
+\node[op amp] (A) at (3,2) {}; \node at (A.center) {$A$};
+\coordinate (S) at (0,0 |- A.-); \coordinate (F) at (1.65,0 |- A.+);
+\coordinate (O) at (8.8,2); \coordinate (J) at (4.45,4.8);
+\draw (S) node[circ]{} -- (A.-); \draw (S) to[C,l_=$C$] (0,0) node[ground]{};
+\node[right] at (.35,1.15) {$u_C$};
+\draw (A.+)--(F)--(1.65,.8) node[circ]{} to[R,l_=$R_1$] (1.65,-.25) node[ground]{};
+\draw (1.65,.8) to[R,l=$R_2$] (O |- 0,.8)--(O) node[circ]{};
+\draw (A.out) to[R,l=$R_3$] (O)--(10,2) node[ocirc]{} node[right] {$u_o$};
+\draw (10,2) to[tvsD,l=$\begin{array}{c}D_Z\\\pm U_Z\end{array}$] (10,-.25) node[ground]{};
+\draw (S)--(0,4.8) to[R,l=$R$] (J) node[circ]{};
+\draw (J)--(4.45,5.95) to[D,l=$D_1$,invert] (7.45,5.95);
+\draw (J)--(4.45,3.65) to[D,l_=$D_2$] (7.45,3.65);
+\draw (7.45,5.95) to[potentiometer,name=P,l_=$R_P$] (7.45,3.65);
+\draw (P.wiper)-|(O);
+\node[right] at (7.75,5.65) {$R_{P1}$}; \node[right] at (7.75,3.95) {$R_{P2}$};
+\end{circuitikz}

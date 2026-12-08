@@ -1,0 +1,33 @@
+% 题5：保留上下两幅子图及乘法器的双输入反馈连接。
+\begin{circuitikz}[exam analog]
+\begin{scope}
+\node[op amp] (A) at (5.25,2.6) {};
+\coordinate (S) at (2.7,0 |- A.-);
+\coordinate (P) at (3.45,1.2);
+\coordinate (O) at (8,0 |- A.out);
+\draw (0,0 |- A.-) node[ocirc,label=left:$u_{i1}$]{} to[R,l={$R_1$}] (S) node[circ]{} -- (A.-);
+\draw (A.out) -- (O) node[circ]{} -- (9.2,0 |- O) node[ocirc,label=right:$u_o$]{};
+\draw (S) -- (2.7,4.55) to[R,l={$R_2$}] (8,4.55) -- (O);
+\draw (0,1.2) node[ocirc,label=left:$u_{i2}$]{} to[R,l={$R_1$}] (P) node[circ]{} |- (A.+);
+\draw (P) to[R,l={$R_2$}] (3.45,0) node[ocirc,label=right:$u_{i3}$]{};
+\node at (10.7,2.6) {(a)};
+\end{scope}
+\begin{scope}[yshift=-5.8cm]
+\tikzset{exam multiplier/.append style={shape=rectangle}}
+\ExamMultiplier{M}{(8,4.35)}{west}
+\node[below=2pt] at (M.south) {$K$};
+\node[op amp] (A) at (5.25,2.45) {};
+\coordinate (I) at (0,0 |- A.-);
+\coordinate (S) at (2.9,0 |- A.-);
+\coordinate (F) at (2.9,0 |- M-out);
+\coordinate (O) at (9.2,0 |- A.out);
+\draw (0,0) node[ground]{} to[V,v^<={$u_{i4}$}] (I) node[circ]{} to[R,l={$R_a$}] (S) node[circ]{} -- (A.-);
+\draw (I) -- (0,0 |- F) to[R,l={$R_c$}] (F) node[circ]{} -- (M-out);
+\draw (F) to[R,l={$R_b$}] (S);
+\draw (A.+) -- ++(-.35,0) coordinate (G) -- (G |- 0,0) node[ground]{};
+\draw (A.out) -- (O) node[circ]{} -- (9.65,0 |- O) node[ocirc,label=right:$u_o$]{};
+\draw (O) -- (9.2,4.35) node[circ]{} |- (M-in1);
+\draw (9.2,4.35) |- (M-in2);
+\node at (10.7,2.45) {(b)};
+\end{scope}
+\end{circuitikz}

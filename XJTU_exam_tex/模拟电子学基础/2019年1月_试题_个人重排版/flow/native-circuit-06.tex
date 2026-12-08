@@ -1,0 +1,23 @@
+\begin{circuitikz}[exam analog]
+\node[transformer core] (T) at (1.5,2) {};
+\draw (T.A1) -| (0,3.45) node[ocirc]{} (T.A2) -| (0,.55) node[ocirc]{};
+\node[left] at (0,2) {$\sim u_1$};
+\coordinate (P) at (5.35,3.45); \coordinate (N) at (5.35,.55);
+\coordinate (L) at (3.75,2); \coordinate (R) at (6.95,2);
+\draw (T.B1) |- (P) (2.95,3.45) node[ocirc]{};
+\node[above] at (4.1,3.45) {$U_2=15\,\mathrm V$};
+\node at (2.95,2) {$\sim$};
+\node[jump crossing,yscale=-1] (X) at (3.45,.55) {};
+\draw (T.B2) |- (X.west) (2.95,.55) node[ocirc]{}; \draw (X.east)--(N);
+\draw (L) to[D,l=$D_3$] (P) to[D,l=$D_1$] (R) node[circ]{};
+\draw (L) to[D,l_=$D_4$] (N) to[D,l_=$D_2$] (R);
+\draw (L)-|(X.south); \draw (X.north)--(3.45,-.35)--(14.65,-.35) node[ocirc]{};
+\node[draw,minimum width=2.1cm,minimum height=.85cm] (REG) at (10.05,2) {LM7812};
+\draw (R)--(8.1,2) node[circ]{}--(REG.west);
+\draw (8.1,2) to[C,l_=$C_1$] (8.1,-.35) node[circ]{};
+\node at (8.5,1.5) {$+$}; \node[right] at (8.48,.78) {$U_1$};
+\draw (REG.south)--(10.05,-.35) node[circ]{} node[ground]{};
+\draw (REG.east)--(11.95,2) node[circ]{}--(13.55,2) node[circ]{}--(14.65,2) node[ocirc]{} node[right] {$U_o$};
+\draw (11.95,2) to[C,l_=$C_2$] (11.95,-.35) node[circ]{};
+\draw (13.55,2) to[R,l=$R_L$] (13.55,-.35) node[circ]{};
+\end{circuitikz}

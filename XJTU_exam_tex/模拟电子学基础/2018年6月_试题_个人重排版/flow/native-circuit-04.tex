@@ -1,0 +1,19 @@
+% 题4：2N7000 共源放大器，源极电阻与旁路电容并联。
+\begin{circuitikz}[exam analog]
+\node[nigfete,anchor=G] (T) at (5.4,2.95) {};
+\node[right=2pt] at (T.center) {2N7000};
+\coordinate (D) at (T.D |- 0,3.95);
+\coordinate (S) at (T.S |- 0,2.0);
+\coordinate (G) at (T.S |- 0,0);
+\coordinate (P) at (T.D |- 0,5.45);
+\coordinate (B) at (2.8,2.95);
+\draw (0,2.95) node[ocirc,label=left:$u_i$]{} to[C,l={$C_1$}] (B) node[circ]{} -- (T.G);
+\draw (B) to[R,l={\shortstack{$R_{G1}$\\$510\,\mathrm{k}\Omega$}}] (2.8,5.45) node[circ]{} -- (P) node[circ]{};
+\draw (4.4,5.45) -- ++(0,.25) node[above] {$+V_{DD}=15\,\mathrm V$};
+\draw (P) to[R,l_={\shortstack{$R_D$\\$1.5\,\mathrm{k}\Omega$}}] (D) node[circ]{} -- (T.D);
+\draw (B) to[R,l_={\shortstack{$R_{G2}$\\$200\,\mathrm{k}\Omega$}}] (2.8,0) -- (G) node[circ]{} node[ground]{};
+\draw (T.S) -- (S) node[circ]{} to[R,l_={\shortstack{$R_S$\\$470\,\Omega$}}] (G);
+\draw (S) -- (7.7,2) to[C,l={$C_S$}] (7.7,0) node[circ]{} -- (G);
+\draw (D) to[C,l={$C_2$}] (9.7,3.95) node[circ]{} -- (11,3.95) node[ocirc,label=right:$u_o$]{};
+\draw (9.7,3.95) to[R,l={\shortstack{$R_L$\\$1.5\,\mathrm{k}\Omega$}}] (9.7,0) -- (7.7,0);
+\end{circuitikz}

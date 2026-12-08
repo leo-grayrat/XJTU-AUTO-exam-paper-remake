@@ -1,0 +1,17 @@
+% 题3：信号源内阻、基极偏置、输出负载和结电容按原图布置。
+\begin{circuitikz}[exam analog]
+\node[npn,anchor=B] (T) at (5.6,2.5) {};
+\node[right] at (T.center) {$T$};
+\coordinate (B) at (3.5,2.5);
+\coordinate (P) at (T.C |- 0,5.2);
+\coordinate (D) at (T.C |- 0,3.5);
+\coordinate (G) at (T.E |- 0,0);
+\draw (0,0) node[ground]{} to[V,v^<={$u_s$}] (0,2.5) to[R,l={$R_s$}] (1.85,2.5) node[circ,label=below:$u_i$]{} to[C,l={$C_1$}] (B) node[circ]{} -- (T.B);
+\draw (B) to[R,l={$R_B$}] (3.5,5.2) node[circ]{} -- (P);
+\draw (4.75,5.2) -- ++(0,.24) node[above] {$+V_{CC}$};
+\draw (P) to[R,l={$R_C$}] (D) node[circ]{} -- (T.C);
+\draw (D) to[C,l={$C_2$}] (9.5,3.5) node[circ]{} -- (11.55,3.5) node[ocirc,label=right:$u_o$]{};
+\draw (T.E) -- (G) node[ground]{} -- (9.5,0) node[circ]{} -- (11.55,0);
+\draw (9.5,3.5) to[C,l_={$C_L$}] (9.5,0);
+\draw (11.55,3.5) to[R,l={$R_L$}] (11.55,0);
+\end{circuitikz}

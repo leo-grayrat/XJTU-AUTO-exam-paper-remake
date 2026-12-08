@@ -1,0 +1,15 @@
+\begin{circuitikz}[exam analog]
+\node[npn] (T1) at (6,4.7) {}; \node[pnp] (T2) at (6,1.5) {};
+\node[right] at (T1.center) {$T_1$}; \node[right] at (T2.center) {$T_2$};
+\coordinate (B1) at (3.5,0 |- T1.B); \coordinate (B2) at (3.5,0 |- T2.B);
+\coordinate (P) at (3.5,6.3); \coordinate (N) at (3.5,0);
+\draw (P)--(T1.C |- P)--(T1.C) (P) to[vR,l_=$R_1$] (B1) node[circ]{}--(T1.B);
+\draw (4.8,6.3)--++(0,.25) node[above] {$+V_{CC}=15\,\mathrm V$};
+\draw (B1) to[D,l_=$D$] (3.5,3.65) to[vR,l_=$R_2$] (B2) node[circ]{}--(T2.B);
+\draw (B2) to[R,l_=$R_3$] (N)--(T2.C |- N)--(T2.C);
+\draw (4.8,0)--++(0,-.25) node[below] {$-V_{CC}$};
+\draw (0,0 |- B1) node[ocirc]{} node[left] {$u_i$} to[C,l=$C$] (B1);
+\node[above] at (2.13,0 |- B1) {$+$};
+\draw (T1.E)--(T2.E) (T1.E |- 0,3.1) node[circ]{}--(9,3.1) node[ocirc]{} node[right] {$u_o$};
+\draw (9,3.1) to[R,l={$R_L=8\,\Omega$}] (9,0) node[ground]{};
+\end{circuitikz}

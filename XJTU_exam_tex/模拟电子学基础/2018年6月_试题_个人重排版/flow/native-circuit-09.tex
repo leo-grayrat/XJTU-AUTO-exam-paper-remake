@@ -1,0 +1,17 @@
+% 题9：乘法器输出经 R 反馈，运放输出经 C 反馈；Uc 是第二个输入端。
+\begin{circuitikz}[exam analog]
+\tikzset{exam multiplier/.append style={shape=rectangle}}
+\ExamMultiplier{M}{(8.45,1.8)}{east}
+\node[op amp] (A) at (4.55,2.15) {};
+\coordinate (S) at (2.45,0 |- A.-);
+\coordinate (P) at (6.6,0 |- A.out);
+\coordinate (O) at (10.8,0 |- M-out);
+\draw (0,0) node[ground]{} to[V,v^<={$u_i$}] (0,0 |- A.-) to[R,l={$R_i=1\,\mathrm{k}\Omega$}] (S) node[circ]{} -- (A.-);
+\draw (A.+) -- ++(-.35,0) coordinate (G) -- (G |- 0,0) node[ground]{};
+\draw (A.out) -- (P) node[circ,label=below:$u_{\mathrm{OUT1}}$]{} |- (M-in1);
+\draw (M-in2) node[ocirc,label=below left:$U_C$]{};
+\node[below=3pt] at (M.south) {$K=0.2\,\mathrm V^{-1}$};
+\draw (M-out) -- (O) node[circ]{} -- (11.8,0 |- O) node[ocirc,label=right:$u_o$]{};
+\draw (S) -- (2.45,3.9) node[circ]{} to[C,l={$C=10\,\mathrm{nF}$}] (6.6,3.9) -- (P);
+\draw (2.45,3.9) -- (2.45,5.15) to[R,l={$R=10\,\mathrm{k}\Omega$}] (10.8,5.15) -- (O);
+\end{circuitikz}
