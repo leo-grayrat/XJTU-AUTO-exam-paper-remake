@@ -4,13 +4,13 @@
 \setlength{\headsep}{8pt}
 \setlength{\footskip}{24pt}
 \newcommand{\ExamPageNumber}{第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
-\newcommand{\ExamSetPageStyle}[2]{%
+\newcommand{\ExamSetPageStyle}[3]{%
   \fancypagestyle{examflow}{%
     \fancyhf{}%
     \fancyhead[L]{\small #1}%
     \fancyhead[R]{\small #2}%
     \fancyfoot[C]{\small\ExamPageNumber}%
-    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\headrulewidth}{#3}%
     \renewcommand{\footrulewidth}{0pt}%
   }%
   \fancypagestyle{examfirst}{%
@@ -26,8 +26,18 @@
     \par\Needspace{5\baselineskip}\medskip\noindent\textbf{##1}\par\nobreak\smallskip\nobreak
   }%
 }
-\newcommand{\ExamPaperStyle}[1]{\ExamSetPageStyle{#1}{试题}}
-\newcommand{\ExamAnswerStyle}[1]{\ExamSetPageStyle{#1}{参考答案与解析}}
+\newcommand{\ExamPaperStyle}[1]{%
+  \ExamSetPageStyle{#1}{试题}{0pt}%
+  \setlength{\footskip}{36pt}%
+  \AddToHook{shipout/background}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \ifnum\value{page}=1\relax\def\ExamFrameTop{32bp}\else\def\ExamFrameTop{40bp}\fi
+      \draw[line width=.4pt] ([xshift=45bp,yshift=-\ExamFrameTop]current page.north west)
+        rectangle ([xshift=-45bp,yshift=47bp]current page.south east);
+    \end{tikzpicture}%
+  }%
+}
+\newcommand{\ExamAnswerStyle}[1]{\ExamSetPageStyle{#1}{参考答案与解析}{0.4pt}}
 
 % Native cover fields: values remain ordinary LaTeX text.
 \newcommand{\ExamField}[2]{\makebox[#1][c]{\strut #2}\kern-#1\rule[-2pt]{#1}{0.4pt}}
@@ -59,3 +69,7 @@
   \par\noindent{\centering\large\bfseries #1\par}
   {\centering\small #2\par}\smallskip
 }
+
+% Relative workload determines the allocation of the available space on the original page.
+\newcommand{\ExamWorkSpace}[1]{\par\nobreak\vspace{0pt plus #1fill}}
+\newcommand{\ExamReadingGap}{\par\addvspace{.65\baselineskip}}
