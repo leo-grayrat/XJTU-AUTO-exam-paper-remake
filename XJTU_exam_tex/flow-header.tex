@@ -28,6 +28,14 @@
 }
 \newcommand{\ExamPaperStyle}[1]{%
   \ExamSetPageStyle{#1}{试题}{0pt}%
+  % Moderate Chinese text leading; answer sheets retain their existing spacing.
+  \linespread{1.15}%
+  \ifdefined\ExamSubquestionSkip
+    \setlength{\ExamSubquestionSkip}{6pt plus 1pt minus 1pt}%
+  \fi
+  \ifdefined\ExamFigureGap
+    \setlength{\ExamFigureGap}{5pt plus 1pt minus 1pt}%
+  \fi
   \setlength{\footskip}{36pt}%
   \AddToHook{shipout/background}{%
     \begin{tikzpicture}[remember picture,overlay]
@@ -56,10 +64,10 @@
       \end{tabular}
     \end{minipage}\par\smallskip
     {\small
-    \noindent\makebox[4.5em][l]{课\quad 程}\ExamField{.30\linewidth}{\textbf{#1}}\par\smallskip
+    \noindent\makebox[4.5em][l]{课\quad 程}\ExamField{.30\linewidth}{\textbf{#1}}\par\vspace{6.5pt plus 1pt minus 1pt}
     \noindent\makebox[4.5em][l]{学\quad 院}\ExamField{.32\linewidth}{#2}\hfill
-    考试日期\enspace\ExamField{.29\linewidth}{#3}\par\smallskip
-    \noindent\makebox[4.5em][l]{专业班号}\ExamField{.32\linewidth}{}\par\smallskip
+    考试日期\enspace\ExamField{.29\linewidth}{#3}\par\vspace{6.5pt plus 1pt minus 1pt}
+    \noindent\makebox[4.5em][l]{专业班号}\ExamField{.32\linewidth}{}\par\vspace{6.5pt plus 1pt minus 1pt}
     \noindent\makebox[4.5em][l]{姓\quad 名}\ExamField{.23\linewidth}{}\enspace
     学号\enspace\ExamField{.20\linewidth}{}\hfill #5\par
     }

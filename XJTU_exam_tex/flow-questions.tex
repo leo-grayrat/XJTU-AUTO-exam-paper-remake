@@ -2,6 +2,8 @@
 \usepackage{tabularx,array}
 \newlength{\ExamQuestionIndent}
 \setlength{\ExamQuestionIndent}{2.4em}
+\newlength{\ExamSubquestionSkip}
+\setlength{\ExamSubquestionSkip}{\smallskipamount}
 % 标签和题干分离，保留各卷原有编号标点。
 \newcommand{\ExamNumbered}[3]{%
   \par\smallskip
@@ -13,7 +15,7 @@
 \newcommand{\ExamQuestion}[2]{\ExamNumbered{\ExamQuestionIndent}{#1、}{#2}}
 % 小题标签在大题/普通题号内侧，正文续行与首行内容对齐。
 \newcommand{\ExamSubquestion}[2]{%
-  \par\smallskip
+  \par\vspace{\ExamSubquestionSkip}
   \begingroup
   \leftskip=4em\relax
   \noindent\llap{\makebox[3em][l]{#1}}#2\par

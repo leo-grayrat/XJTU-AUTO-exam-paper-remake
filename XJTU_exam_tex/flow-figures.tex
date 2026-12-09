@@ -1,8 +1,10 @@
 % 单幅图及其图题作为同一排版单元。并排图可在同一排版单元内使用独立作用域。
+\newlength{\ExamFigureGap}
+\setlength{\ExamFigureGap}{\smallskipamount}
 \newcommand{\ExamFigure}[2]{%
-  \par\smallskip\noindent
+  \par\vspace{\ExamFigureGap}\noindent
   \begin{minipage}{\linewidth}
-    \centering #1\par\smallskip
+    \centering #1\par\vspace{\ExamFigureGap}
     {\small #2\par}
   \end{minipage}\par\smallskip
 }
