@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\foreach \n/\x/\y in {u/0/3,a/0/1.5,b/0/0,c/2.6/3,d/2.6/1.5,e/2.6/0,f/5.2/3,g/5.2/1.5,v/5.2/0}{\node[v] (\n) at (\x,\y) {};}
+\node[above left] at (u) {$u$}; \node[right] at (v) {$v$};
+\draw (u)--node[above]{3}(c)--node[above]{4}(f)--node[right]{3}(g)--node[right]{1}(v)--node[below]{9}(e)--node[below]{2}(b)--node[left]{4}(a)--node[left]{2}(u);
+\draw (c)--node[right]{1}(d)--node[right]{$t$}(e) (a)--node[above]{7}(d)--node[above]{6}(g);
+\draw (u)--node[above right,pos=.43]{5}(d)--node[above right,pos=.57]{8}(v) (b)--node[below right,pos=.43]{3}(d)--node[above left,pos=.57]{2}(f);
+\node at (2.6,-.65) {二、7 题图};
+\begin{scope}[xshift=9cm,yshift=1.5cm]
+\foreach \a/\b/\ang/\lab in {a/f/90/right,e/j/18/below left,d/i/-54/above left,c/h/-126/above right,b/g/162/above right}{\node[v,label=\ang:$\a$] (\a) at (\ang:1.55) {};\node[v,label=\lab:$\b$] (\b) at (\ang:1.08) {};\draw (\a)--(\b);}
+\node[v,label=above right:$k$] (k) at (0,0) {};
+\draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(g)--(h)--(i)--(j)--(f) (g)--(k)--(i);
+\node at (0,-2.15) {二、8 题图};
+\end{scope}
+\end{tikzpicture}
