@@ -11,16 +11,22 @@
 \coordinate (F) at (9.55,2.9);
 \coordinate (B) at (6.15,0 |- A.out);
 \coordinate (S) at (1.9,0 |- A.-);
+\node[jump crossing] (XL) at (A.up |- 0,4.85) {};
+\node[jump crossing] (XR) at (P |- 0,4.85) {};
 \draw (0,0 |- A.-) node[ocirc,label=left:$u_i$]{} to[R,l={$R_1$}] (S) node[circ]{} -- (A.-);
 \draw (A.+) -- ++(-.35,0) node[ground]{};
 \draw (A.out) to[R,l={$R$}] (B) node[circ]{} |- (T1.B);
 \draw (B) |- (T2.B);
-\draw (T1.C) -- (P) node[circ]{} -- (10.1,5.65) node[ocirc,label=right:$+V_{CC}$]{};
-\draw (A.up) |- (P);
+\draw (T1.C) -- (XR.south);
+\draw (XR.north) -- (P) node[circ]{} -- (10.1,5.65) node[ocirc,label=right:$+V_{CC}$]{};
+\draw (A.up) -- (XL.south);
+\draw (XL.north) |- (P);
 \draw (T2.C) -- (N) node[circ]{} -- (10.1,0) node[ocirc,label=right:$-V_{EE}$]{};
 \draw (A.down) |- (N);
 \draw (T1.E) -- (J) node[circ]{} -- (T2.E);
 \draw (J) -- (F) node[circ]{} -- (10.9,2.9) to[R,l_={$R_L$}] (10.9,.65) node[ground]{};
-\draw (F) -- (9.55,4.85) to[R,l_={$R_2$}] (1.9,4.85) -- (S);
+\draw (F) -- (9.55,4.85) -- (XR.east);
+\draw (XR.west) to[R,l_={$R_2$}] (XL.east);
+\draw (XL.west) -- (1.9,4.85) -- (S);
 \node[right] at (11.85,2.55) {$+$};\node[right] at (11.85,1.75) {$u_o$};\node[right] at (11.85,.95) {$-$};
 \end{circuitikz}

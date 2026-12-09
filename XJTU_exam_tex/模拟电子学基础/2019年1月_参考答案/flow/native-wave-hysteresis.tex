@@ -1,5 +1,5 @@
 \begin{tikzpicture}[font=\small,>=stealth]
-\begin{scope}[x=.68cm,y=.31cm,yshift=1.45cm]
+\begin{scope}[x=.60cm,y=.31cm,yshift=1.45cm]
 \draw[->] (-1.3,-6)--(-1.3,6.2) node[above] {$u_o/\mathrm V$};
 \draw[->] (-1.3,-6)--(5.2,-6) node[right] {$u_i/\mathrm V$};
 \foreach \v in {-5,5}{\draw (-1.3,\v)--++(-.13,0) node[left] {$\v$};}
@@ -9,14 +9,15 @@
 \draw[->] (2.35,5)--(3.1,5);\draw[->] (3.5,0)--(3.5,-2.3);
 \draw[->] (3.15,-5)--(2.45,-5);\draw[->] (2,0)--(2,2.3);
 \end{scope}
-\begin{scope}[xshift=6.1cm,x=1.35cm,y=.13cm]
+\begin{scope}[xshift=5.8cm,x=1.05cm,y=.15cm]
 % 三角波的两个极值在 t=1,3，末端 t=4.5；阈值交点由线性关系给出。
 \pgfmathsetmacro{\ta}{3.5/10}\pgfmathsetmacro{\tb}{1+(10-2)/10}\pgfmathsetmacro{\tc}{3+(10+3.5)/10}
-\begin{scope}[yshift=3.0cm]
+\begin{scope}[yshift=3.6cm]
 \draw[->] (-.15,-11)--(-.15,12) node[above] {$u_i/\mathrm V$};
 \draw[->] (-.15,-11)--(4.7,-11);
 \foreach \v in {-10,0,10}{\draw (-.15,\v)--++(-.09,0) node[left] {$\v$};}
 \foreach \x in {\ta,\tb,\tc}{\draw[densely dashed,gray] (\x,-11)--(\x,11);}
+\foreach \v in {2,3.5}{\draw[densely dotted,gray!80] (0,\v)--(4.5,\v);}
 \draw[thick] (0,0)--(1,10)--(3,-10)--(4.5,5);
 \end{scope}
 \draw[->] (-.15,-6)--(-.15,6.5) node[above] {$u_o/\mathrm V$};
