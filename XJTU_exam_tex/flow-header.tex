@@ -28,9 +28,11 @@
 }
 \newcommand{\ExamPaperStyle}[1]{%
   \ExamSetPageStyle{#1}{试题}{0pt}%
+  \setlength{\footskip}{36pt}%
   \AddToHook{shipout/background}{%
     \begin{tikzpicture}[remember picture,overlay]
-      \draw[line width=.4pt] ([xshift=45bp,yshift=-48bp]current page.north west)
+      \ifnum\value{page}=1\relax\def\ExamFrameTop{32bp}\else\def\ExamFrameTop{48bp}\fi
+      \draw[line width=.4pt] ([xshift=45bp,yshift=-\ExamFrameTop]current page.north west)
         rectangle ([xshift=-45bp,yshift=47bp]current page.south east);
     \end{tikzpicture}%
   }%
