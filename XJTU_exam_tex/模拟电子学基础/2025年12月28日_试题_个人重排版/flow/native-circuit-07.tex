@@ -9,8 +9,11 @@
 \coordinate (F) at (8.65,0 |- P);
 \coordinate (L) at (11.1,0 |- P);
 \node[jump crossing] (X) at (5.75,0 |- A.-) {};
-\draw (0,0 |- T.C) node[ocirc]{} -- (T.C);
-\draw (T.E) -- (P) node[circ]{} -- (F) node[circ]{} -- (L) to[R,l_={$R_L$}] (L |- G) -- (G) node[circ]{} -- (0,0) node[ocirc]{};
+\coordinate (InTop) at (0,0 |- T.C);
+\coordinate (InBottom) at (0,0);
+\coordinate (OutBottom) at (L |- G);
+\draw (InTop) node[ocirc]{} -- (T.C);
+\draw (T.E) -- (P) node[circ]{} -- (F) node[circ]{} -- (L) to[R,l_={$R_L$}] (OutBottom) -- (G) node[circ]{} -- (InBottom) node[ocirc]{};
 \draw (A.out) -- (T.B |- A.out) -- (T.B);
 \draw[->,>=latex] ($(T.B)+(-.42,-.9)$) -- ($(T.B)+(-.42,-.22)$) node[midway,left] {$I_B$};
 \draw[->,>=latex] ($(T.E)+(.25,.42)$) -- ($(T.E)+(1.35,.42)$) node[midway,above] {$I_E$};
@@ -21,6 +24,6 @@
 \draw (G) node[ground]{};
 \draw (8.65,0) node[circ]{} to[R,l_={$R_2$}] (8.65,1.9) to[potentiometer,name=RW,l_={$R_1$}] (F);
 \draw (A.-) -- (X.west); \draw (X.east) -- (RW.wiper |- A.-) -- (RW.wiper);
-\node[left] at (-.08,4.15) {$+$};\node[left] at (-.08,2.2) {$U_I$};\node[left] at (-.08,.2) {$-$};
-\node[right] at (12,4.1) {$+$};\node[right] at (12,2.2) {$U_O$};\node[right] at (12,.2) {$-$};
+\ExamVoltageMark[left]{InTop}{InBottom}{U_I}{(-.08,0)}{.088}{.044}
+\ExamVoltageMark[right]{L}{OutBottom}{U_O}{(.9,0)}{.10}{.044}
 \end{circuitikz}

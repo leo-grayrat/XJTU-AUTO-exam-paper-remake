@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{tikzpicture}[exam graph,v/.style={exam graph vertex}]
 \foreach \n/\x/\y in {u/0/3,a/0/1.5,b/0/0,c/2.6/3,d/2.6/1.5,e/2.6/0,f/5.2/3,g/5.2/1.5,v/5.2/0}{\node[v] (\n) at (\x,\y) {};}
 \node[above left] at (u) {$u$}; \node[right] at (v) {$v$};
 \draw (u)--node[above]{3}(c)--node[above]{4}(f)--node[right]{3}(g)--node[right]{1}(v)--node[below]{9}(e)--node[below]{2}(b)--node[left]{4}(a)--node[left]{2}(u);

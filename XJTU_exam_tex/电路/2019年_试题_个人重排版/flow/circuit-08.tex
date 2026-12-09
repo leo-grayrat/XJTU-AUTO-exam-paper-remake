@@ -1,10 +1,10 @@
 % 图 8：开关 K 初始断开；电容电压参考方向上正下负。
 \begin{circuitikz}[scale=0.83,transform shape]
+\coordinate (CapTop) at (5,2.2);
+\coordinate (CapBottom) at (5,0);
 \draw (0,0) to[V,v^<=$u_s(t)$] (0,2.2)
   to[R,l=$R$] (2,2.2) to[cosw,l=$K$] (3.5,2.2)
-  -- (5,2.2) to[C,l_=$C$] (5,0) -- (0,0);
+  -- (CapTop) to[C,l_=$C$] (CapBottom) -- (0,0);
 \draw (3.5,2.2) to[R,l_=$R$,*-*] (3.5,0);
-\node[right] at (5.35,1.8) {$+$};
-\node[right] at (5.35,1.1) {$u_C(t)$};
-\node[right] at (5.35,.4) {$-$};
+\ExamVoltageMark[right]{CapTop}{CapBottom}{u_C(t)}{(.35,0)}{.182}{.182}
 \end{circuitikz}

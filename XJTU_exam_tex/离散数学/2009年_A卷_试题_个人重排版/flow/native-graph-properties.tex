@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{tikzpicture}[exam graph,v/.style={exam graph vertex}]
 \begin{scope}
 \foreach \a/\b/\ang in {a/f/90,b/g/18,c/h/-54,d/i/-126,e/j/162}{\node[v] (\a) at (\ang:1.55) {};\node[v] (\b) at (\ang:.94) {};\draw (\a)--(\b);}
 \draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(h)--(j)--(g)--(i)--(f);

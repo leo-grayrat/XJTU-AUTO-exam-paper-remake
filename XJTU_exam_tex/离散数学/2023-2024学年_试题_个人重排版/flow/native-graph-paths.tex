@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{tikzpicture}[exam graph,vertex/.style={exam graph vertex}]
 \foreach \shift/\tag in {0/a,7/b}{
 \begin{scope}[xshift=\shift cm]
 \foreach \v/\x/\y/\lab in {a/0/0/left,b/1/0/above,c/2/1/above,d/2/-1/below,e/4/1/above,f/4/-1/below,g/5.1/0/right}{\node[vertex,label=\lab:$\v$] (\v) at (\x,\y) {};}

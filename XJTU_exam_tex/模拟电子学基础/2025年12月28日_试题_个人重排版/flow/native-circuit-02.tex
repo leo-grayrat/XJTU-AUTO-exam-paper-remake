@@ -6,13 +6,17 @@
 \coordinate (G) at (T.E |- 0,0);
 \coordinate (C) at (T.C |- 0,2.8);
 \coordinate (P) at (T.C |- 0,3.95);
-\draw (0,0) to[V,v^<={$u_s$}] (0,.87) to[R,l={$R_s$}] (0,1.95) to[C,name=Cin,l={$C_1$}] (B) node[circ]{} -- (T.B);
+\coordinate (InTop) at (0,1.95);
+\coordinate (InBottom) at (0,0);
+\coordinate (OutTop) at (7.7,2.8);
+\coordinate (OutBottom) at (7.7,0);
+\draw (InBottom) to[V,v^<={$u_s$}] (0,.87) to[R,l={$R_s$}] (InTop) to[C,name=Cin,l={$C_1$}] (B) node[circ]{} -- (T.B);
 \node[above right=3pt and 4pt,inner sep=1pt] at (Cin.center) {$+$};
-\node[right] at (.35,1.6) {$+$}; \node[right] at (.35,1.0) {$u_i$}; \node[right] at (.35,.2) {$-$};
+\ExamVoltageMark[right]{InTop}{InBottom}{u_i}{(.35,0)}{.18}{.10}
 \draw (B) to[R,l={$R_B$}] (2.6,3.95) -- (P) node[circ]{} -- (8,3.95) node[ocirc,label=right:$+V_{CC}$]{};
 \draw (P) to[R,l_={$R_C$}] (C) node[circ]{} -- (T.C);
 \draw (T.E) -- (G) node[circ]{} node[ground]{};
-\draw (C) to[C,name=Cout,l={$C_2$}] (7.7,2.8) to[R,l_={$R_L$}] (7.7,0) -- (G) -- (0,0);
+\draw (C) to[C,name=Cout,l={$C_2$}] (OutTop) to[R,l_={$R_L$}] (OutBottom) -- (G) -- (InBottom);
 \node[above left=3pt and 4pt,inner sep=1pt] at (Cout.center) {$+$};
-\node[right] at (8.65,2.55) {$+$}; \node[right] at (8.65,1.4) {$u_o$}; \node[right] at (8.65,.2) {$-$};
+\ExamVoltageMark[right]{OutTop}{OutBottom}{u_o}{(.95,0)}{.09}{.07}
 \end{circuitikz}

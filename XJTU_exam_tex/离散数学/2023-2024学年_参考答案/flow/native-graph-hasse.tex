@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{tikzpicture}[exam graph,vertex/.style={exam graph vertex}]
 \foreach \v/\x/\y/\lab in {1/1.4/2.4/right,2/1.4/1.7/right,4/.6/.9/left,6/2.2/.9/right,8/-.25/0/left,12/1.4/0/below right}{\node[vertex,label=\lab:$\v$] (v\v) at (\x,\y) {};}
 \draw (v1)--(v2)--(v4)--(v8) (v2)--(v6)--(v12)--(v4);
 \end{tikzpicture}

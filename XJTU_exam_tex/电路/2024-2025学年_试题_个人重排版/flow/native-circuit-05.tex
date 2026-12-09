@@ -1,7 +1,13 @@
 % 保留原图的输入端口、阻抗及参考极性；分别标注两段电压。
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,2.6) node[ocirc]{} to[short,i>^={$I$}] (1,2.6) to[R,l={$Z_1$}] (3,2.6) -- (4.5,2.6) to[R,l={$Z_2$}] (4.5,0) -- (0,0) node[ocirc]{};
-\node[left] at (0,2.2) {$+$};\node[left] at (0,1.3) {$U$};\node[left] at (0,.4) {$-$};
-\node at (1.15,2.05) {$+$};\node at (2,2.05) {$U_1$};\node at (2.85,2.05) {$-$};
-\node at (3.95,2.2) {$+$};\node at (3.95,1.3) {$U_2$};\node at (3.95,.4) {$-$};
+\coordinate (InTop) at (0,2.6);
+\coordinate (InBottom) at (0,0);
+\coordinate (ZOneLeft) at (1,2.6);
+\coordinate (ZOneRight) at (3,2.6);
+\coordinate (ZTwoTop) at (4.5,2.6);
+\coordinate (ZTwoBottom) at (4.5,0);
+\draw (InTop) node[ocirc]{} to[short,i>^={$I$}] (ZOneLeft) to[R,l={$Z_1$}] (ZOneRight) -- (ZTwoTop) to[R,l={$Z_2$}] (ZTwoBottom) -- (InBottom) node[ocirc]{};
+\ExamVoltageMark[left]{InTop}{InBottom}{U}{(0,0)}{.154}{.154}
+\ExamVoltageMark[]{ZOneLeft}{ZOneRight}{U_1}{(0,-.55)}{.075}{.075}
+\ExamVoltageMark[]{ZTwoTop}{ZTwoBottom}{U_2}{(-.55,0)}{.154}{.154}
 \end{circuitikz}

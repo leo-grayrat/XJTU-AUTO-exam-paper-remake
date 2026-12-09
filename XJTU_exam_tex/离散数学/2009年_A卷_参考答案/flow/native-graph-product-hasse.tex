@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt},every label/.append style={fill=white,inner sep=1pt}]
+\begin{tikzpicture}[exam graph,vertex/.style={exam graph vertex},exam graph labels]
 \foreach \i/\val in {0/1,1/2,2/4,3/8}{
 \begin{scope}[shift={({3.1*\i},{.86*\i})}]
 \node[vertex,label=below:{$(\val,1)$}] (v\i-1) at (0,0) {};
