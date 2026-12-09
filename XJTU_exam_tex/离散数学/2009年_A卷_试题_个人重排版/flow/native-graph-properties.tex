@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{scope}
+\foreach \a/\b/\ang in {a/f/90,b/g/18,c/h/-54,d/i/-126,e/j/162}{\node[v] (\a) at (\ang:1.55) {};\node[v] (\b) at (\ang:.94) {};\draw (\a)--(\b);}
+\draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(h)--(j)--(g)--(i)--(f);
+\node at (0,-2.05) {(a)};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\foreach \n/\x/\y in {a/-1.2/1.2,b/1.2/1.2,c/1.2/-1.2,d/-1.2/-1.2,e/-.48/.48,f/.48/.48,g/.48/-.48,h/-.48/-.48}{\node[v] (\n) at (\x,\y) {};}
+\draw (a)--(b)--(c)--(d)--(a) (e)--(f)--(g)--(h)--(e) (a)--(e) (b)--(f) (c)--(h) (d)--(g);
+\node at (0,-2.05) {(b)};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\foreach \n/\ang in {a/112.5,b/67.5,c/22.5,d/-22.5,e/-67.5,f/-112.5,g/-157.5,h/157.5}{\node[v] (\n) at (\ang:1.6) {};}
+\node[v] (z) at (0,0) {};
+\draw (a)--(g)--(h)--(a) (a)--(z)--(g) (h)--(z);
+\draw (d)--(a) (d)--(g) (d)--(z) (f)--(d) (f)--(g) (f)--(z) (e)--(d) (e)--(f) (e)--(z) (c)--(a) (c)--(d) (c)--(z) (b)--(a) (b)--(c) (b)--(z);
+\node at (0,-2.05) {(c)};
+\end{scope}
+\end{tikzpicture}
