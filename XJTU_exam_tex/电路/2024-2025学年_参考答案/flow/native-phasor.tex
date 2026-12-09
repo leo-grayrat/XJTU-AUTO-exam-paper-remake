@@ -1,8 +1,9 @@
 \begin{tikzpicture}[font=\small,>=stealth,x=1cm,y=1cm]
 % U1 = I Z1, U2 = I Z2；比例尺为 80 V/cm。
 \coordinate (O) at (0,0);
-\coordinate (P) at (.75,2.0016);
-\coordinate (Q) at (.75213,-.9984);
+\def\VoltageScale{80}
+\coordinate (P) at ({4*15/\VoltageScale},{4*40.032/\VoltageScale});
+\coordinate (Q) at ({4*(15+.0426)/\VoltageScale},{4*(40.032-59.99998)/\VoltageScale});
 \draw[->] (-.65,0)--(3.25,0) node[right] {$\mathrm{Re}$};
 \draw[->] (0,-1.45)--(0,2.55) node[above] {$\mathrm{Im}$};
 % I is a phase reference, not a voltage vector on the 80 V/cm scale.

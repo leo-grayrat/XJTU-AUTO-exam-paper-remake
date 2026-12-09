@@ -6,6 +6,8 @@
 \coordinate (S) at (T.S |- 0,1.8);
 \coordinate (G) at (T.S |- 0,0);
 \node[jump crossing] (J) at (3.25,2.65) {};
+\coordinate (OutTop) at (9.25,1.8);
+\coordinate (OutBottom) at (9.25,0);
 \draw (0,2.65) node[ocirc,label=left:$u_i$]{} to[C,name=Cin,l={$C_1$}] (1.25,2.65) node[circ]{} -- (J.west);
 \draw (J.east) -- (T.G);
 \node[above right=3pt and 4pt,inner sep=1pt] at (Cin.center) {$+$};
@@ -15,7 +17,7 @@
 \draw (1.25,2.65) -- (1.25,1.45) to[R,l={$R_G=1\,\mathrm M\Omega$}] (3.25,1.45);
 \draw (P) -- (T.D);
 \draw (T.S) -- (S) node[circ]{} to[R,l_={$R_S=10\,\mathrm k\Omega$}] (G);
-\draw (S) to[C,name=Cout,l={$C_2$}] (9.25,1.8) to[R,l_={$R_L=10\,\mathrm k\Omega$}] (9.25,0) -- (G);
+\draw (S) to[C,name=Cout,l={$C_2$}] (OutTop) to[R,l_={$R_L=10\,\mathrm k\Omega$}] (OutBottom) -- (G);
 \node[above left=3pt and 4pt,inner sep=1pt] at (Cout.center) {$+$};
-\node[right] at (10.65,1.6) {$+$};\node[right] at (10.65,.9) {$u_o$};\node[right] at (10.65,.15) {$-$};
+\ExamVoltageMark[right]{OutTop}{OutBottom}{u_o}{(1.4,0)}{.11}{.083}
 \end{circuitikz}

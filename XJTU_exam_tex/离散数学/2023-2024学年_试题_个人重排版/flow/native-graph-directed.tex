@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm,width=1.4mm]},v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]
+\begin{tikzpicture}[exam graph,exam graph arrows,v/.style={exam graph vertex,minimum size=5pt}]
 \foreach \n/\x/\y/\lab in {1/1.2/2.5/above,2/0/0/below,3/2.4/0/below,4/4.9/2.5/above,5/3.7/0/below,6/6.1/0/below,7/7.65/2.4/above}{\node[v,label=\lab:$\n$] (v\n) at (\x,\y) {};}
 \draw[->,shorten >=.4pt] (v2)--node[left]{$e_1$}(v1);
 \draw[->,shorten >=.4pt] (v3)--node[above]{$e_2$}(v2);

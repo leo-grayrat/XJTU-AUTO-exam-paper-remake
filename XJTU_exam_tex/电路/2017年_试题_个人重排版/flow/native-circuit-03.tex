@@ -1,7 +1,11 @@
 % Native circuit topology, verified against the original figure.
 \begin{circuitikz}[scale=0.85,transform shape]
-\draw (0,1.5) node[ocirc]{} -- (1.1,1.5) node[circ]{} -- (1.1,2.3) to[L,l={$L_1$}] (3.1,2.3) -- (3.1,1.5) node[circ]{} to[L,l={$L_2$}] (5,1.5) -- (5.6,1.5) to[R,l_={$R$}] (5.6,0) -- (0,0) node[ocirc]{};
+\coordinate (InTop) at (0,1.5);
+\coordinate (InBottom) at (0,0);
+\coordinate (OutTop) at (5.6,1.5);
+\coordinate (OutBottom) at (5.6,0);
+\draw (InTop) node[ocirc]{} -- (1.1,1.5) node[circ]{} -- (1.1,2.3) to[L,l={$L_1$}] (3.1,2.3) -- (3.1,1.5) node[circ]{} to[L,l={$L_2$}] (5,1.5) -- (OutTop) to[R,l_={$R$}] (OutBottom) -- (InBottom) node[ocirc]{};
 \draw (1.1,1.5) -- (1.1,.9) to[C,l_={$C$}] (3.1,.9) -- (3.1,1.5);
-\node[left] at (0,1.2) {$+$}; \node[left] at (0,.75) {$u_i$}; \node[left] at (0,.25) {$-$};
-\node[right] at (6.1,1.25) {$+$}; \node[right] at (6.1,.75) {$u_o$}; \node[right] at (6.1,.25) {$-$};
+\ExamVoltageMark[left]{InTop}{InBottom}{u_i}{(InBottom)}{.2}{.167}
+\ExamVoltageMark[right]{OutTop}{OutBottom}{u_o}{(.5,0)}{.167}{.167}
 \end{circuitikz}

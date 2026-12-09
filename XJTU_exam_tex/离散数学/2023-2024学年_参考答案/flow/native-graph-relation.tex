@@ -1,5 +1,5 @@
-\begin{tikzpicture}[font=\small,>={Stealth[length=1.9mm,width=1.2mm]},vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4pt}]
-\foreach \v/\x in {a/0,b/1.9,c/3.8,d/5.7}{\node[vertex,label=below:$\v$] (\v) at (\x,0) {};\draw[->,shorten >=.3pt] (\v) edge[loop above,out=135,in=45,min distance=13mm,looseness=5] (\v);}
+\begin{tikzpicture}[exam graph,exam graph arrows,>={Stealth[length=1.9mm,width=1.2mm]},vertex/.style={exam graph vertex,minimum size=4pt}]
+\foreach \v/\x in {a/0,b/1.9,c/3.8,d/5.7}{\node[vertex,label=below:$\v$] (\v) at (\x,0) {};\draw[->,shorten >=.3pt] (\v) edge[exam graph loop,loop above,out=135,in=45,min distance=13mm,looseness=5] (\v);}
 \draw[->,shorten >=.3pt] (a) to[bend left=22] (b);
 \draw[->,shorten >=.3pt] (b) to[bend left=22] (a);
 \end{tikzpicture}

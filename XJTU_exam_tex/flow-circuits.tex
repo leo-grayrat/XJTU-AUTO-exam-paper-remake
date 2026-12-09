@@ -37,3 +37,18 @@
 
 % 常开开关的触点由内置元件绘制；减细活动触杆。
 \ctikzset{bipoles/cuteswitch/thickness=.45}
+
+% Voltage labels are anchored to the actual positive and negative endpoints.
+% Optional node anchor; positive node; negative node; math label; offset;
+% positive-end inset; negative-end inset (fractions of branch length).
+\usetikzlibrary{calc}
+\newcommand{\ExamVoltageMark}[7][right]{%
+  \node[#1] at ($(#2)!#6!(#3)+#5$) {$+$};%
+  \node[#1] at ($(#2)!.5!(#3)+#5$) {$#4$};%
+  \node[#1] at ($(#3)!#7!(#2)+#5$) {$-$};%
+}
+\newcommand{\ExamPortVoltage}[3]{%
+  \node[below] at (#1) {$+$};%
+  \node at ($(#1)!.5!(#2)$) {$#3$};%
+  \node[above] at (#2) {$-$};%
+}

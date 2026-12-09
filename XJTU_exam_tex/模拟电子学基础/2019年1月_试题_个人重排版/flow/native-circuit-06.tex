@@ -1,5 +1,7 @@
 \begin{circuitikz}[exam analog]
 \node[transformer core] (T) at (1.5,2) {};
+\coordinate (CapTop) at (8.1,2);
+\coordinate (CapBottom) at (8.1,-.35);
 \draw (T.A1) -| (0,3.45) node[ocirc]{} (T.A2) -| (0,.55) node[ocirc]{};
 \node[left] at (0,2) {$\sim u_1$};
 \coordinate (P) at (5.35,3.45); \coordinate (N) at (5.35,.55);
@@ -13,9 +15,10 @@
 \draw (L) to[D,l_=$D_4$] (N) to[D,l_=$D_2$] (R);
 \draw (L)-|(X.south); \draw (X.north)--(3.45,-.35)--(14.65,-.35) node[ocirc]{};
 \node[draw,minimum width=2.1cm,minimum height=.85cm] (REG) at (10.05,2) {LM7812};
-\draw (R)--(8.1,2) node[circ]{}--(REG.west);
-\draw (8.1,2) to[C,l_=$C_1$] (8.1,-.35) node[circ]{};
-\node at (8.5,1.5) {$+$}; \node[right] at (8.48,.78) {$U_1$};
+\draw (R)--(CapTop) node[circ]{}--(REG.west);
+\draw (CapTop) to[C,l_=$C_1$] (CapBottom) node[circ]{};
+\node at ($(CapTop)!.21277!(CapBottom)+(.4,0)$) {$+$};
+\node[right] at ($(CapTop)!.51915!(CapBottom)+(.38,0)$) {$U_1$};
 \draw (REG.south)--(10.05,-.35) node[circ]{} node[ground]{};
 \draw (REG.east)--(11.95,2) node[circ]{}--(13.55,2) node[circ]{}--(14.65,2) node[ocirc]{} node[right] {$U_o$};
 \draw (11.95,2) to[C,l_=$C_2$] (11.95,-.35) node[circ]{};

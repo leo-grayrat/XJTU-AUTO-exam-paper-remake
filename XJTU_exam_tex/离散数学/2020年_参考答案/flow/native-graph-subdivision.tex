@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\begin{tikzpicture}[exam graph,vertex/.style={exam graph vertex}]
 \draw (0,0) circle (1.75);
 \foreach \v/\ang in {a/140,b/112,c/68,d/40,e/0,f/-40,g/-68,h/-112,i/-140}{\node[vertex,label=\ang:$\v$] (\v) at (\ang:1.75) {};}
 \node[vertex,label=above right:$j$] (j) at ({1.75*cos(68)},0) {};

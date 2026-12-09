@@ -1,4 +1,4 @@
-\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4pt}]
+\begin{tikzpicture}[exam graph,vertex/.style={exam graph vertex,minimum size=4pt}]
 \foreach \v/\ang in {a/90,b/162,c/234,d/306,e/18}{\node[vertex,label=\ang:$\v$] (\v) at (\ang:1.25) {};}
 \draw (a)--(c) (a)--(d) (a)--(e) (b)--(d) (b)--(e) (c)--(e);
 \end{tikzpicture}
