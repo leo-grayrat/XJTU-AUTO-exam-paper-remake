@@ -1,12 +1,13 @@
 \begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt},every label/.append style={fill=white,inner sep=1pt}]
-\foreach \v/\x/\y/\lab in {8/3/3.6/above,7/0/0/below left,4/6/0/below right,3/3/1.25/below,2/1.65/1.45/above left,9/4.35/1.45/above right,6/1.4/.72/below,10/4.6/.72/below,1/.95/.65/above,5/5.05/.65/above}{\node[vertex,label=\lab:$v_{\v}$] (v\v) at (\x,\y) {};}
+% Balanced straight-line embedding with readable vertex identifiers.
+\foreach \v/\x/\y in {8/0/5.6,7/-3.4/0,4/3.4/0,3/0/.702,2/-.791/2.806,9/.791/2.806,6/-.747/1.145,10/.747/1.145,1/-1.432/1.391,5/1.432/1.391}{\node[vertex,font=\scriptsize,inner sep=1pt,minimum size=13pt] (v\v) at (\x,\y) {$v_{\v}$};}
 \draw (v8)--(v9)--(v4)--(v8) (v3)--(v8) (v3)--(v9) (v3)--(v4);
 \draw (v7)--(v8) (v7)--(v3) (v7)--(v4) (v2)--(v7) (v2)--(v8) (v2)--(v3) (v6)--(v7) (v6)--(v2) (v6)--(v3) (v10)--(v3) (v10)--(v9) (v10)--(v4) (v5)--(v10) (v5)--(v9) (v5)--(v4) (v1)--(v7) (v1)--(v2) (v1)--(v6);
-\node at (3,-.65) {图 (a) 的无交叉画法};
-\begin{scope}[xshift=9cm,yshift=1.8cm]
-\foreach \v/\w/\ang in {a/f/90,b/g/18,c/h/-54,d/i/-126,e/j/162}{\node[vertex,label=\ang:$\v$] (\v) at (\ang:1.45) {};\node[vertex,label=\ang:$\w$] (\w) at (\ang:.9) {};\draw (\v)--(\w);}
+\node at (0,-.65) {图 (a) 的无交叉画法};
+\begin{scope}[xshift=6.5cm,yshift=2.8cm]
+\foreach \v/\w/\ang/\innerlab in {a/f/90/0,b/g/18/-65,c/h/-54/200,d/i/-126/-75,e/j/162/75}{\node[vertex,label=\ang:$\v$] (\v) at (\ang:2.0) {};\node[vertex,label=\innerlab:$\w$] (\w) at (\ang:1.2) {};\draw (\v)--(\w);}
 \draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(h)--(j)--(g)--(i)--(f);
 \draw[dashed] (a)--(g) (b)--(h) (c)--(i) (d)--(j) (e)--(f);
-\node at (0,-1.85) {图 (b) 的新增边};
+\node at (0,-3.45) {图 (b) 的新增边};
 \end{scope}
 \end{tikzpicture}
