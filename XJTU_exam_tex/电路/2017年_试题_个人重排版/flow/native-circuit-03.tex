@@ -6,6 +6,6 @@
 \coordinate (OutBottom) at (5.6,0);
 \draw (InTop) node[ocirc]{} -- (1.1,1.5) node[circ]{} -- (1.1,2.3) to[L,l={$L_1$}] (3.1,2.3) -- (3.1,1.5) node[circ]{} to[L,l={$L_2$}] (5,1.5) -- (OutTop) to[R,l_={$R$}] (OutBottom) -- (InBottom) node[ocirc]{};
 \draw (1.1,1.5) -- (1.1,.9) to[C,l_={$C$}] (3.1,.9) -- (3.1,1.5);
-\ExamVoltageMark[left]{InTop}{InBottom}{u_i}{(InBottom)}{.2}{.167}
+\ExamVoltageMark[left]{InTop}{InBottom}{u_i}{(0,0)}{.2}{.167}
 \ExamVoltageMark[right]{OutTop}{OutBottom}{u_o}{(.5,0)}{.167}{.167}
 \end{circuitikz}

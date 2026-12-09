@@ -7,7 +7,7 @@
 \coordinate (ZTwoTop) at (4.5,2.6);
 \coordinate (ZTwoBottom) at (4.5,0);
 \draw (InTop) node[ocirc]{} to[short,i>^={$I$}] (ZOneLeft) to[R,l={$Z_1$}] (ZOneRight) -- (ZTwoTop) to[R,l={$Z_2$}] (ZTwoBottom) -- (InBottom) node[ocirc]{};
-\ExamVoltageMark[left]{InTop}{InBottom}{U}{(InBottom)}{.154}{.154}
+\ExamVoltageMark[left]{InTop}{InBottom}{U}{(0,0)}{.154}{.154}
 \ExamVoltageMark[]{ZOneLeft}{ZOneRight}{U_1}{(0,-.55)}{.075}{.075}
 \ExamVoltageMark[]{ZTwoTop}{ZTwoBottom}{U_2}{(-.55,0)}{.154}{.154}
 \end{circuitikz}
