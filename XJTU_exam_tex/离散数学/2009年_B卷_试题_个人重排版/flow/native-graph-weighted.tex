@@ -1,5 +1,5 @@
 \begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
 \foreach \n/\x/\y/\lab in {1/0/3/above left,2/2.5/3/above,3/3.75/1.5/right,4/2.5/0/below,5/0/0/below,6/-1.25/1.5/left}{\node[v,label=\lab:$v_\n$] (v\n) at (\x,\y) {};}
 \draw (v1)--node[above]{15}(v2)--node[above right]{10}(v3)--node[below right]{10}(v4)--node[below]{55}(v5)--node[below left]{10}(v6)--node[above left]{50}(v1);
-\draw (v1)--node[pos=.63,right]{25}(v5) (v2)--node[pos=.26,right]{25}(v4) (v6)--node[above,pos=.36]{25}(v3) (v6)--node[above,pos=.5]{25}(v2) (v5)--node[below,pos=.68]{25}(v3);
+\draw (v1)--node[pos=.63,right]{25}(v5) (v2)--node[pos=.26,right]{25}(v4) (v6)--node[above,pos=.36]{25}(v3) (v6)--node[above,pos=.5]{25}(v2) (v5)--node[below,pos=.45]{25}(v3);
 \end{tikzpicture}
