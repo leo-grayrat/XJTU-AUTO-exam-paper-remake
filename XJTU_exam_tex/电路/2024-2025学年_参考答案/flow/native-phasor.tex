@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,>=stealth,x=1cm,y=1cm]
+% U1 = I Z1, U2 = I Z2；比例尺为 80 V/cm。
+\coordinate (O) at (0,0);
+\coordinate (P) at (.75,2.0016);
+\coordinate (Q) at (.75213,-.9984);
+\draw[->] (-.65,0)--(4.1,0) node[right] {$\mathrm{Re}$};
+\draw[dashed] (O)--(0,2.15) node[above] {$+j$};
+\draw[->,thick] (O)--(P) node[midway,left] {$U_1$};
+\draw[->,thick] (P)--(Q) node[midway,right] {$U_2$};
+\draw[->,thick] (O)--(Q) node[midway,below left] {$U$};
+\node[above] at (3.65,0) {$I$};
+\end{tikzpicture}
