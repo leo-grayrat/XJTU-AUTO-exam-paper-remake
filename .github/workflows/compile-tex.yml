@@ -24,6 +24,16 @@ jobs:
         mode: [flow, layout]
     steps:
       - uses: actions/checkout@v4
+      - name: Identify checkout
+        id: source
+        shell: bash
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_REF" == refs/heads/tex-recovery ]]; then
+            echo "kind=integrated" >> "$GITHUB_OUTPUT"
+          else
+            echo "kind=preview" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check source manifest
         run: test -f XJTU_exam_tex/manifest.json
       - name: Install XeLaTeX and fonts
@@ -59,20 +69,23 @@ jobs:
               dest = Path("compiled") / item["file"]
               dest.parent.mkdir(parents=True, exist_ok=True)
               shutil.copyfile(src, dest)
+          info = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(), "ref": os.environ["GITHUB_REF"], "event": os.environ["GITHUB_EVENT_NAME"], "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "mode": mode, "kind": os.environ["BUILD_KIND"]}
+          Path("compiled/BUILD-INFO.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
           PY
         env:
           MODE: ${{ matrix.mode }}
+          BUILD_KIND: ${{ steps.source.outputs.kind }}
       - name: Upload PDFs
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: exam-pdfs-${{ matrix.mode }}
+          name: exam-pdfs-${{ matrix.mode }}-${{ steps.source.outputs.kind }}-${{ steps.source.outputs.sha }}
           path: compiled/
           if-no-files-found: error
       - name: Upload compilation logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tex-logs-${{ matrix.mode }}
+          name: tex-logs-${{ matrix.mode }}-${{ steps.source.outputs.kind }}-${{ steps.source.outputs.sha }}
           path: XJTU_exam_tex/**/${{ matrix.mode }}.log
           if-no-files-found: ignore
