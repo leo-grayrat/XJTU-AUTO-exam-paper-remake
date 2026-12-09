@@ -1,17 +1,17 @@
 \begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt},every label/.append style={fill=white,inner sep=1pt}]
 \foreach \shift/\tag in {0/1,7/2}{
 \begin{scope}[xshift=\shift cm]
-\foreach \v/\w/\ang in {a/f/90,b/g/18,c/h/-54,d/i/-126,e/j/162}{
-\node[vertex,label=\ang:$\v$] (\v) at (\ang:1.65) {};
-\node[vertex,label=\ang:$\w$] (\w) at (\ang:1.02) {};
+\foreach \v/\w/\ang/\innerlab in {a/f/90/0,b/g/18/-65,c/h/-54/200,d/i/-126/-75,e/j/162/75}{
+\node[vertex,label=\ang:$\v$] (\v) at (\ang:2.05) {};
+\node[vertex,label=\innerlab:$\w$] (\w) at (\ang:1.22) {};
 \draw (\v)--(\w);}
 \draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(h)--(j)--(g)--(i)--(f);
 \ifnum\tag=1
 \draw[dashed] (a)--(g) (b)--(h) (c)--(i) (d)--(j) (e)--(f);
-\node at (0,-2.05) {(a$'$) 虚线表示新增边};
+\node at (0,-2.65) {(a$'$) 虚线表示新增边};
 \else
 \draw[dashed] (a)--(c);
-\node at (0,-2.05) {(a$''$) 虚线表示新增边};
+\node at (0,-2.65) {(a$''$) 虚线表示新增边};
 \fi
 \end{scope}}
 \end{tikzpicture}

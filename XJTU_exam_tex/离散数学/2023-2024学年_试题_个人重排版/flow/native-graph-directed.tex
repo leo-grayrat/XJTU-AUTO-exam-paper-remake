@@ -1,11 +1,11 @@
-\begin{tikzpicture}[font=\small,>=stealth,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]
+\begin{tikzpicture}[font=\small,>={Stealth[length=3.2mm,width=2.2mm]},v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]
 \foreach \n/\x/\y/\lab in {1/1.2/2.5/above,2/0/0/below,3/2.4/0/below,4/4.9/2.5/above,5/3.7/0/below,6/6.1/0/below,7/7.65/2.4/above}{\node[v,label=\lab:$\n$] (v\n) at (\x,\y) {};}
-\draw[->] (v2)--node[left]{$e_1$}(v1);
-\draw[->] (v3)--node[above]{$e_2$}(v2);
-\draw[->] (v1)--node[right]{$e_3$}(v3);
-\draw[->] (v1)--node[above]{$e_4$}(v4);
-\draw[->] (v5)--node[left]{$e_5$}(v4);
-\draw[->] (v4)--node[right]{$e_6$}(v6);
-\draw[->] (v6)--node[above]{$e_7$}(v5);
-\draw[->] (v7)--node[right]{$e_8$}(v6);
+\draw[->,shorten >=.4pt] (v2)--node[left]{$e_1$}(v1);
+\draw[->,shorten >=.4pt] (v3)--node[above]{$e_2$}(v2);
+\draw[->,shorten >=.4pt] (v1)--node[right]{$e_3$}(v3);
+\draw[->,shorten >=.4pt] (v1)--node[above]{$e_4$}(v4);
+\draw[->,shorten >=.4pt] (v5)--node[left]{$e_5$}(v4);
+\draw[->,shorten >=.4pt] (v4)--node[right]{$e_6$}(v6);
+\draw[->,shorten >=.4pt] (v6)--node[above]{$e_7$}(v5);
+\draw[->,shorten >=.4pt] (v7)--node[right]{$e_8$}(v6);
 \end{tikzpicture}

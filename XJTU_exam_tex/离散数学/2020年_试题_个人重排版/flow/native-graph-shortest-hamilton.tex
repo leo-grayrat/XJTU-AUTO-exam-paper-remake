@@ -6,9 +6,9 @@
 \draw (u)--node[above right,pos=.43]{5}(d)--node[above right,pos=.57]{8}(v) (b)--node[below right,pos=.43]{3}(d)--node[above left,pos=.57]{2}(f);
 \node at (2.6,-.65) {二、7 题图};
 \begin{scope}[xshift=9cm,yshift=1.5cm]
-\foreach \a/\b/\ang/\lab in {a/f/90/right,e/j/18/below left,d/i/-54/above left,c/h/-126/above right,b/g/162/above right}{\node[v,label=\ang:$\a$] (\a) at (\ang:1.55) {};\node[v,label=\lab:$\b$] (\b) at (\ang:1.08) {};\draw (\a)--(\b);}
+\foreach \a/\b/\ang/\lab in {a/f/90/right,e/j/18/-20,d/i/-54/right,c/h/-126/100,b/g/162/90}{\node[v,label=\ang:$\a$] (\a) at (\ang:1.85) {};\node[v,label=\lab:$\b$] (\b) at (\ang:1.12) {};\draw (\a)--(\b);}
 \node[v,label=above right:$k$] (k) at (0,0) {};
 \draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(g)--(h)--(i)--(j)--(f) (g)--(k)--(i);
-\node at (0,-2.15) {二、8 题图};
+\node at (0,-2.45) {二、8 题图};
 \end{scope}
 \end{tikzpicture}
