@@ -1,18 +1,21 @@
-\begin{tikzpicture}[x=.45cm,y=.20cm,font=\small,>=stealth]
-\foreach \offset/\tag in {0/a,7.4/b}{
-\begin{scope}[xshift=\offset cm]
-\draw[->] (0,0)--(0,11.2) node[above] {$u_o/\mathrm V$};
+\begin{tikzpicture}[x=.36cm,y=.20cm,font=\small,>=stealth]
+% Both panels use the same physical voltage and time scales.
+\begin{scope}
+\draw[->] (0,0)--(0,11.5) node[above] {$u_o/\mathrm V$};
 \draw[->] (0,0)--(13.15,0) node[right] {$\omega t$};
-\foreach \p/\lab in {0/0,3.14159/\pi,6.28319/2\pi,9.42478/3\pi,12.56637/4\pi}{\draw (\p,0)--++(0,-.2) node[below] {$\lab$};}
-\node at (6.283,12.7) {(\tag)};
-\end{scope}}
-\foreach \v in {0,5,10}{\draw (0,\v)--++(-.13,0) node[left] {$\v$};}
-\draw[densely dashed,gray] (0,5)--(12.566,5);
+\foreach \p/\lab in {0/0,3.14159/\pi,6.28319/2\pi,9.42478/3\pi,12.56637/4\pi}{\draw (\p,0)--++(0,-.22) node[below] {$\lab$};}
+\foreach \v in {5,10}{\draw (0,\v)--++(-.15,0) node[left] {$\v$};}
+\draw[densely dashed,gray] (0,5)--(12.56637,5);
 \draw[thick,domain=0:12.56637,samples=241] plot (\x,{max(5,10*sin(deg(\x)))});
-\begin{scope}[xshift=7.4cm]
-\foreach \v in {-10,-5,0,5}{\draw (0,{(\v+10)*.65+.15})--++(-.13,0) node[left] {$\v$};}
-\draw[gray!60] (0,6.65)--(12.566,6.65);
-\draw[densely dashed,gray] (0,9.9)--(12.566,9.9);
-\draw[thick,domain=0:12.56637,samples=241] plot (\x,{(min(5,10*sin(deg(\x)))+10)*.65+.15});
+\node at (6.283,13.2) {(a)};
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\draw[->] (0,-11)--(0,11.5) node[above] {$u_o/\mathrm V$};
+\draw[->] (0,0)--(13.15,0) node[right] {$\omega t$};
+\foreach \v in {-10,-5,0,5,10}{\draw (0,\v)--++(-.15,0) node[left] {$\v$};}
+\foreach \p/\lab in {3.14159/\pi,6.28319/2\pi,9.42478/3\pi,12.56637/4\pi}{\draw (\p,0)--++(0,-.22);\draw[densely dotted,gray!65] (\p,-.25)--(\p,-11);\node[below] at (\p,-11) {$\lab$};}
+\draw[densely dashed,gray] (0,5)--(12.56637,5);
+\draw[thick,domain=0:12.56637,samples=241] plot (\x,{min(5,10*sin(deg(\x)))});
+\node at (6.283,13.2) {(b)};
 \end{scope}
 \end{tikzpicture}
