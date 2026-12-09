@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=.17cm,font=\small,>=stealth]
+\draw[->] (0,-4)--(0,10) node[above] {$u_C/\mathrm V$};
+\draw[->] (0,0)--(6.45,0) node[right] {$t/\mathrm s$};
+\foreach \p in {1,...,6}{\draw (\p,-.18)--(\p,.18) node[below=2pt] {$\p$};}
+\node[below left] at (0,0) {$0$};
+\node[left] at (0,8) {$8$};\fill (0,8) circle (1.4pt);
+\draw[thick,domain=0:6,samples=181] plot (\x,{exp(-\x)*(8*cos(deg(sqrt(3)*\x))-8/sqrt(3)*sin(deg(sqrt(3)*\x)))});
+\end{tikzpicture}

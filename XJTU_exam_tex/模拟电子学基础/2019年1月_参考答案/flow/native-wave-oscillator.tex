@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=5.2cm,y=.15cm,font=\small,>=stealth]
+% 示意占空比 0.4；电容曲线以各自半周归一化时间表示。
+\def\duty{.4}
+\begin{scope}[yshift=3.35cm]
+\draw[->] (-.1,-10)--(-.1,10) node[above] {$u_o/\mathrm V$};
+\draw[->] (-.1,-10)--(2.1,-10);
+\foreach \v in {-8,8}{\draw[densely dashed,gray] (-.1,\v) node[left,black] {$\v$}--(2.05,\v);}
+\foreach \x in {0,.4,1,1.4,2}{\draw[densely dotted,gray] (\x,-10)--(\x,10);}
+\draw[thick] (0,8)--(.4,8)--(.4,-8)--(1,-8)--(1,8)--(1.4,8)--(1.4,-8)--(2,-8)--(2,8);
+\end{scope}
+\draw[->] (-.1,-6)--(-.1,6) node[above] {$u_C/\mathrm V$};
+\draw[->] (-.1,-6)--(2.1,-6) node[right] {$t$};
+\foreach \v in {-4,4}{\draw[densely dashed,gray] (-.1,\v) node[left,black] {$\v$}--(2.05,\v);}
+\foreach \p/\lab in {0/0,.4/t_+,1/T,1.4/T+t_+,2/2T}{\draw[densely dotted,gray] (\p,-6)--(\p,6);\node[below] at (\p,-6) {$\lab$};}
+\foreach \k in {0,1}{
+\draw[thick,domain=0:1,samples=50] plot ({\k+.4*\x},{8-12*exp(-ln(3)*\x)});
+\draw[thick,domain=0:1,samples=50] plot ({\k+.4+.6*\x},{-8+12*exp(-ln(3)*\x)});}
+\end{tikzpicture}
