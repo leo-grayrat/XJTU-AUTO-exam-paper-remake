@@ -3,7 +3,9 @@
 \begin{scope}[xshift=\shift cm]
 \foreach \v/\w/\ang/\innerlab in {a/f/90/0,b/g/18/-65,c/h/-54/200,d/i/-126/-75,e/j/162/75}{
 \node[vertex,label=\ang:$\v$] (\v) at (\ang:2.05) {};
-\node[vertex,label=\innerlab:$\w$] (\w) at (\ang:1.22) {};
+\def\labelangle{\innerlab}
+\ifnum\tag=2 \ifnum\ang=90 \def\labelangle{180}\fi\fi
+\node[vertex,label=\labelangle:$\w$] (\w) at (\ang:1.22) {};
 \draw (\v)--(\w);}
 \draw (a)--(b)--(c)--(d)--(e)--(a) (f)--(h)--(j)--(g)--(i)--(f);
 \ifnum\tag=1
