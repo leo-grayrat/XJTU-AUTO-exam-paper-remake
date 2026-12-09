@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small,>=stealth,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4pt}]
+\foreach \v/\x in {a/0,b/1.5,c/3,d/4.5}{\node[vertex,label=below:$\v$] (\v) at (\x,0) {};\draw[->] (\v) edge[loop above,min distance=8mm,looseness=6] (\v);}
+\draw[->] (a) to[bend left=28] (b);
+\draw[->] (b) to[bend left=28] (a);
+\end{tikzpicture}

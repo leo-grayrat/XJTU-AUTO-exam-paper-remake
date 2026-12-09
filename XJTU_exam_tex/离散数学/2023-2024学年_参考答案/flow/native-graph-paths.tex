@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\foreach \shift/\tag in {0/a,7/b}{
+\begin{scope}[xshift=\shift cm]
+\foreach \v/\x/\y/\lab in {a/0/0/left,b/1/0/above,c/2/1/above,d/2/-1/below,e/4/1/above,f/4/-1/below,g/5.1/0/right}{\node[vertex,label=\lab:$\v$] (\v) at (\x,\y) {};}
+\ifnum\shift=0
+\draw (a)--node[above] {5} (b)--node[above left] {1} (c)--node[above] {5} (e)--node[above right] {6} (g)--node[below right] {7} (f)--node[below] {1} (d)--node[below left] {3} (b);
+\draw (c)--node[left] {2} (d) (c)--node[above right] {7} (f) (e)--node[right] {2} (f);
+\else
+\draw (a)--(b)--(c)--(e)--(g)--(f)--(d)--(b) (c)--(d) (c)--(f) (e)--(f);
+\fi
+\node at (2.55,-1.9) {图 (\tag)};
+\end{scope}}
+\end{tikzpicture}

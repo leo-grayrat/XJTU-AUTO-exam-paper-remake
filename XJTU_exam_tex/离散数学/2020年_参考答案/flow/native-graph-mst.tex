@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,vertex/.style={circle,draw,inner sep=0pt,minimum size=3.4pt,fill=white},every edge/.style={draw}]
+\node[vertex,label=above left:$v_1$] (v1) at (0,2.4) {};
+\node[vertex,label=above:$v_2$] (v2) at (2,2.4) {};
+\node[vertex,label=right:$v_3$] (v3) at (3,1.2) {};
+\node[vertex,label=below:$v_4$] (v4) at (2,0) {};
+\node[vertex,label=below:$v_5$] (v5) at (0,0) {};
+\node[vertex,label=left:$v_6$] (v6) at (-1,1.2) {};
+\draw (v1)--node[above] {15} (v2)--node[above right] {8} (v3)--node[below right] {10} (v4);
+\draw (v1)--node[right] {20} (v5)--node[below left] {16} (v6);
+\end{tikzpicture}
