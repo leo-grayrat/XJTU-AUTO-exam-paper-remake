@@ -28,3 +28,34 @@
 }
 \newcommand{\ExamPaperStyle}[1]{\ExamSetPageStyle{#1}{试题}}
 \newcommand{\ExamAnswerStyle}[1]{\ExamSetPageStyle{#1}{参考答案与解析}}
+
+% Native cover fields: values remain ordinary LaTeX text.
+\newcommand{\ExamField}[2]{\makebox[#1][c]{\strut #2}\kern-#1\rule[-2pt]{#1}{0.4pt}}
+\newcommand{\ExamCheck}[1]{\begingroup\setlength{\fboxsep}{1pt}\fbox{\rule[-.25ex]{0pt}{1.6ex}\makebox[1.5ex]{#1}}\endgroup}
+% Course, department, date, subtitle, exam type (as printed).
+\newcommand{\ExamCover}[5]{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \begin{minipage}[t]{.70\linewidth}
+      \vspace{0pt}\centering{\Large\bfseries 西安交通大学考试题\par}
+      \if\relax\detokenize{#4}\relax\else{\small #4\par}\fi
+    \end{minipage}\hfill
+    \begin{minipage}[t]{.26\linewidth}
+      \vspace{0pt}\raggedleft
+      \begin{tabular}{|c|c|}\hline
+        \rule[-8pt]{0pt}{26pt}\textbf{成绩}&\makebox[32pt]{}\\\hline
+      \end{tabular}
+    \end{minipage}\par\smallskip
+    {\small
+    \noindent\makebox[4.5em][l]{课\quad 程}\ExamField{.30\linewidth}{\textbf{#1}}\par\smallskip
+    \noindent\makebox[4.5em][l]{学\quad 院}\ExamField{.32\linewidth}{#2}\hfill
+    考试日期\enspace\ExamField{.29\linewidth}{#3}\par\smallskip
+    \noindent\makebox[4.5em][l]{专业班号}\ExamField{.32\linewidth}{}\par\smallskip
+    \noindent\makebox[4.5em][l]{姓\quad 名}\ExamField{.23\linewidth}{}\enspace
+    学号\enspace\ExamField{.20\linewidth}{}\hfill #5\par
+    }
+  \end{minipage}\par\medskip
+}
+\newcommand{\ExamAnswerTitle}[2]{%
+  \par\noindent{\centering\large\bfseries #1\par}
+  {\centering\small #2\par}\smallskip
+}
