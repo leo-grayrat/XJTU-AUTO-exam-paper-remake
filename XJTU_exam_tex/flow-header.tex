@@ -30,12 +30,14 @@
   \ExamSetPageStyle{#1}{试题}{0pt}%
   % Moderate Chinese text leading; answer sheets retain their existing spacing.
   \linespread{1.15}%
-  \ifdefined\ExamSubquestionSkip
-    \setlength{\ExamSubquestionSkip}{6pt plus 1pt minus 1pt}%
-  \fi
-  \ifdefined\ExamFigureGap
-    \setlength{\ExamFigureGap}{5pt plus 1pt minus 1pt}%
-  \fi
+  \AtBeginDocument{%
+    \ifdefined\ExamSubquestionSkip
+      \setlength{\ExamSubquestionSkip}{6pt plus 1pt minus 1pt}%
+    \fi
+    \ifdefined\ExamFigureGap
+      \setlength{\ExamFigureGap}{5pt plus 1pt minus 1pt}%
+    \fi
+  }%
   \setlength{\footskip}{36pt}%
   \AddToHook{shipout/background}{%
     \begin{tikzpicture}[remember picture,overlay]
