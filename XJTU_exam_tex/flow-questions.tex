@@ -4,6 +4,21 @@
 \setlength{\ExamQuestionIndent}{2.4em}
 \newlength{\ExamSubquestionSkip}
 \setlength{\ExamSubquestionSkip}{\smallskipamount}
+\newif\ifExamSpacedOptions
+\newlength{\ExamOptionGap}
+\setlength{\ExamOptionGap}{\smallskipamount}
+% Only question papers opt into the roomier option layout.
+\newcommand{\ExamOptionTableStyle}{%
+  \ifExamSpacedOptions\renewcommand{\arraystretch}{1.25}\fi
+}
+\newcommand{\ExamOptionText}[2]{%
+  \ifExamSpacedOptions
+    \hangindent=1.55em\hangafter=1\relax
+    \makebox[1.55em][l]{\textnormal{#1.}}#2%
+  \else
+    \textnormal{#1.}\enspace#2%
+  \fi
+}
 % 标签和题干分离，保留各卷原有编号标点。
 \newcommand{\ExamNumbered}[3]{%
   \par\smallskip
@@ -27,42 +42,51 @@
   \par\medskip\noindent\textbf{#1\enspace#2}\par\nobreak\smallskip\nobreak}
 % 多选项按原字母、原次序排为两列。长选项允许自然换行。
 \newcommand{\ExamMultiOptions}[1]{%
-  \par\smallskip\noindent\hspace*{\ExamQuestionIndent}%
+  \par\addvspace{\ExamOptionGap}%
+  \begingroup\ExamOptionTableStyle
+  \noindent\hspace*{\ExamQuestionIndent}%
   \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQ@{}}
     #1
   \end{tabularx}\par
+  \endgroup
 }
-\newcommand{\ExamOption}[2]{\textnormal{#1.}\enspace#2}
+\newcommand{\ExamOption}[2]{\ExamOptionText{#1}{#2}}
 
 \newcommand{\ExamBlank}[1][3em]{\leavevmode\mbox{\rule[-0.4ex]{#1}{0.4pt}}}
 \newcolumntype{Q}{>{\raggedright\arraybackslash}X}
-\newcommand{\ExamChoiceCell}[2]{\textnormal{#1.}\enspace#2}
+\newcommand{\ExamChoiceCell}[2]{\ExamOptionText{#1}{#2}}
 \newcommand{\ExamChoiceTableFour}[4]{%
+  \begingroup\ExamOptionTableStyle
   \noindent\hspace*{\ExamQuestionIndent}%
   \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQQQ@{}}%
     \ExamChoiceCell{A}{#1}&\ExamChoiceCell{B}{#2}&\ExamChoiceCell{C}{#3}&\ExamChoiceCell{D}{#4}
   \end{tabularx}\par
+  \endgroup
 }
 \newcommand{\ExamChoiceTableTwo}[4]{%
+  \begingroup\ExamOptionTableStyle
   \noindent\hspace*{\ExamQuestionIndent}%
   \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}QQ@{}}%
     \ExamChoiceCell{A}{#1}&\ExamChoiceCell{B}{#2}\\
     \ExamChoiceCell{C}{#3}&\ExamChoiceCell{D}{#4}
   \end{tabularx}\par
+  \endgroup
 }
 \newcommand{\ExamChoiceTableOne}[4]{%
+  \begingroup\ExamOptionTableStyle
   \noindent\hspace*{\ExamQuestionIndent}%
   \begin{tabularx}{\dimexpr\linewidth-\ExamQuestionIndent\relax}{@{}Q@{}}%
     \ExamChoiceCell{A}{#1}\\\ExamChoiceCell{B}{#2}\\
     \ExamChoiceCell{C}{#3}\\\ExamChoiceCell{D}{#4}
   \end{tabularx}\par
+  \endgroup
 }
 % 单道短选择题的题干和选项作为整体分页，题间仍允许分页。
 \newcommand{\ExamMC}[7]{%
   \par\smallskip\noindent
   \begin{minipage}[t]{\linewidth}%
     \ExamQuestion{#2}{#3\enspace\mbox{（\hspace{1em}）}}%
-    \smallskip
+    \addvspace{\ExamOptionGap}%
     \csname ExamChoiceTable#1\endcsname{#4}{#5}{#6}{#7}%
   \end{minipage}\par
 }
