@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.4pt}]
+\foreach \n/\ang in {1/90,2/18,3/-54,4/-126,5/162}{\node[v] (o\n) at (\ang:1.7) {};\node[v] (m\n) at (\ang:1.42) {};\node[v] (i\n) at (\ang:1.0) {};}
+\draw (o1)--(o2)--(o3)--(o4)--(o5)--(o1) (i1)--(i2)--(i3)--(i4)--(i5)--(i1) (o1)--(m1)--(i1);
+\foreach \a/\b in {1/2,2/3,3/4,4/5,5/1}{\path (m\a)--coordinate[midway] (midpoint) (m\b);\node[v] (mid\a) at (midpoint) {};\draw (m\a)--(mid\a)--(m\b);}
+\node at (0,-2.15) {图 1};
+\begin{scope}[xshift=5.7cm,yshift=-1.35cm]
+\foreach \vtx/\x/\y in {A/0/2.4,B/2.4/2.4,C/2.4/0,D/0/0,E/.8/3.2,F/3.2/3.2,G/3.2/.8,H/.8/.8}{\node[v] (\vtx) at (\x,\y) {};}
+\draw (A)--(B)--(C)--(D)--(A) (E)--(F)--(G)--(H)--(E) (A)--(E) (B)--(F) (C)--(G) (D)--(H) (E)--(C) (H)--(B);
+\node at (1.6,-.65) {图 2};
+\end{scope}
+\end{tikzpicture}
